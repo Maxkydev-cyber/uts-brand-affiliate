@@ -693,7 +693,7 @@
 
     /* Loyalty Points Wallet, U-Stamp Card & Voucher Vault */
     .pts-hero-card {
-      background: linear-gradient(135deg, #0b3d24 0%, #16653c 60%, #1c7c4a 100%);
+      background: linear-gradient(135deg, #0C2152 0%, #16653c 60%, #1c7c4a 100%);
       color: #fff;
       border-radius: var(--radius-lg);
       padding: 24px;
@@ -987,7 +987,7 @@
             <div>
               <small>📦 ประวัติการสั่งซื้อของฉัน</small>
               <strong id="mKpiMyOrders">0 ออเดอร์</strong>
-              <div class="kpi-sub-meta" id="mKpiMyOrdersSub">รวม 0 ขวด • กำลังจัดส่ง 0</div>
+              <div class="kpi-sub-meta" id="mKpiMyOrdersSub">รวม 0 กล่อง • กำลังจัดส่ง 0</div>
             </div>
             <span class="kpi-cta-pill">ติดตามพัสดุ →</span>
           </button>
@@ -1021,7 +1021,7 @@
         <div class="share-card">
           <div>
             <small style="color:#f4d88c; font-weight:700; letter-spacing:0.06em;">✦ VIP GIFT VOUCHER • ลิงก์แนะนำส่วนตัวแบบ Win-Win</small>
-            <h2 style="font-size:1.28rem; margin-top:4px;">แชร์ให้เพื่อนลดทันที <span id="mShareDisc">฿100</span>/ขวด • คุณรับ <span id="mShareComm">฿100</span>/ขวด</h2>
+            <h2 style="font-size:1.28rem; margin-top:4px;">แชร์ให้เพื่อนลดทันที <span id="mShareDisc">฿100</span>/กล่อง • คุณรับ <span id="mShareComm">฿100</span>/กล่อง</h2>
             <div class="share-code-pill" id="mRefCodeBig">UTS-XXXX</div>
             <p style="margin:0 0 12px; font-size:0.84rem; color:#cce7d7;">แชร์ลิงก์เข้า LINE จะขึ้นแบนเนอร์การ์ดเวาเชอร์สวยหรูอัตโนมัติ หรือกดบันทึกภาพการ์ดส่วนตัวที่มีชื่อและโค้ดของคุณส่งให้เพื่อนได้ทันที</p>
             <div style="font-size:0.76rem; color:#a4d4b9; margin-bottom:5px;">ลิงก์แนะนำส่วนตัวของคุณ:</div>
@@ -1632,7 +1632,7 @@
             <div>
               <strong style="font-family:'Prompt',sans-serif; font-size:1rem; color:var(--green-950);">${esc(o.order_id)}</strong>
               <span style="color:var(--ink-500); font-size:0.8rem; margin-left:8px;">${esc(o.created_at)}</span>
-              <div style="font-size:0.86rem; color:var(--ink-700); margin-top:2px;">${esc(o.package_name)} • <strong>${o.bottles} ขวด</strong></div>
+              <div style="font-size:0.86rem; color:var(--ink-700); margin-top:2px;">${esc(o.package_name)} • <strong>${o.bottles} กล่อง</strong></div>
             </div>
             <div style="text-align:right;">
               ${orderStatusLabel(o.order_status)}
@@ -1709,7 +1709,7 @@
         `<span class="kpi-inline-tok">• รออนุมัติ ${fmtBaht(s.pendingCommBaht)}</span>`
       ].join(' ');
       document.getElementById('mKpiMyOrders').textContent = `${s.myOrdersCount} ออเดอร์`;
-      document.getElementById('mKpiMyOrdersSub').innerHTML = `<span class="kpi-inline-tok">รวม ${s.myTotalBottles} ขวด</span> <span class="kpi-inline-tok">• กำลังส่ง ${s.myShippingCount}</span>`;
+      document.getElementById('mKpiMyOrdersSub').innerHTML = `<span class="kpi-inline-tok">รวม ${s.myTotalBottles} กล่อง</span> <span class="kpi-inline-tok">• กำลังส่ง ${s.myShippingCount}</span>`;
       document.getElementById('mKpiClicks').textContent = `${s.refClicks} คลิก`;
       document.getElementById('mKpiConv').innerHTML = `<span class="kpi-inline-tok">เพื่อนสั่ง ${s.refOrdersCount} ออเดอร์</span> <span class="kpi-inline-tok">(Conv ${s.conversionRate}%)</span>`;
 
@@ -1902,7 +1902,7 @@
               <td><strong>${esc(c.orderId)}</strong><div style="font-size:0.74rem; color:var(--ink-500);">${esc(c.createdAt)}</div></td>
               <td>${esc(c.friendName)}</td>
               <td style="font-size:0.8rem;">${esc(c.packageName)}</td>
-              <td>${c.bottles} ขวด</td>
+              <td>${c.bottles} กล่อง</td>
               <td><strong style="color:var(--green-800);">+${fmtBaht(c.commissionBaht)}</strong></td>
               <td>${orderStatusLabel(c.orderStatus)}</td>
               <td>
@@ -1998,7 +1998,7 @@
       const m = memberPayload.member;
       const s = memberPayload.summary;
       const link = buildMyShareUrl(m.referralCode, m.name);
-      return `แนะนำเลยครับ! คลอโรฟิลล์ พลัส Synergy กดลิงก์นี้รับคูปองส่วนลดทันที ฿${s.discountPerBottle || 100}/ขวด (รหัส ${m.referralCode}) 👉 ${link}`;
+      return `แนะนำเลยครับ! คลอโรฟิลล์ พลัส Synergy กดลิงก์นี้รับคูปองส่วนลดทันที ฿${s.discountPerBottle || 100}/กล่อง (รหัส ${m.referralCode}) 👉 ${link}`;
     }
 
     document.getElementById('mCopyShareBtn').addEventListener('click', async () => {
