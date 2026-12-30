@@ -892,12 +892,12 @@
   <section class="auth-gate" id="memberAuthGate" aria-label="เข้าสู่ระบบสมาชิก">
     <div class="auth-card">
       <div class="auth-logo">👤</div>
-      <h1>พอร์ทัลสมาชิก Synergy</h1>
-      <p class="auth-sub">เช็กประวัติสั่งซื้อ ติดตามเลขพัสดุ รายงานค่าคอมมิชชั่น และยืนยันตัวตน KYC</p>
+      <h1>พอร์ทัลพาร์ทเนอร์ UTS Brand</h1>
+      <p class="auth-sub">สมัครพาร์ทเนอร์เพื่อรับลิงก์แนะนำ การ์ด VIP ส่วนตัว เช็กประวัติสั่งซื้อ รายงานค่าคอมมิชชั่น และยืนยันตัวตน KYC</p>
 
       <div class="auth-tabs">
         <button type="button" class="auth-tab active" data-auth-mode="login">เข้าสู่ระบบ</button>
-        <button type="button" class="auth-tab" data-auth-mode="register">สมัครสมาชิกใหม่</button>
+        <button type="button" class="auth-tab" data-auth-mode="register">สมัครพาร์ทเนอร์</button>
       </div>
 
       <!-- Login Form -->
@@ -935,7 +935,7 @@
           <input id="regPass" type="password" placeholder="ตั้งรหัสผ่านของคุณ" required />
         </div>
         <div class="auth-error" id="regErr"></div>
-        <button type="submit" class="btn btn-gold" style="width:100%; padding:12px;">สมัครสมาชิก & รับลิงก์แนะนำทันที →</button>
+        <button type="submit" class="btn btn-gold" style="width:100%; padding:12px;">สมัครพาร์ทเนอร์ & รับลิงก์แนะนำ + การ์ด VIP ทันที →</button>
       </form>
 
       <!-- Demo Quick Login Helpers -->
@@ -1991,10 +1991,10 @@
         res = await window.SynergyDemoStore.memberRegister(name, phone, password);
       }
       if (res && res.ok) {
-        showToast(`สมัครสมาชิกสำเร็จ! รหัสแนะนำของคุณคือ ${res.referralCode}`);
+        showToast(`สมัครพาร์ทเนอร์สำเร็จ! รหัสแนะนำของคุณคือ ${res.referralCode}`);
                 loadMemberState();
       } else {
-        err.textContent = (res && res.error) || 'ไม่สามารถสมัครสมาชิกได้ กรุณาตรวจสอบข้อมูล';
+        err.textContent = (res && res.error) || 'ไม่สามารถสมัครพาร์ทเนอร์ได้ กรุณาตรวจสอบข้อมูล';
         err.classList.add('show');
       }
     });
