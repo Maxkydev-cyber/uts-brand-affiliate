@@ -15,7 +15,7 @@ window.SynergyDemoStore = (function () {
   const MEMBER_SESSION_TTL_MS = 8 * 60 * 60 * 1000; // 8 hours Member session timeout
   const AUTH_SALT = 'synergy-pabop-2026';
   const ADMIN_USER = 'admin';
-  const ADMIN_HASH = 'bc7c3e8c18782d241a3825fa7197ba92c597b619e150c354c0fc39e6b01935cc';
+  const ADMIN_HASH = 'ed5d72c1959ccb2a606f1f6791e5ed88e2f444ef47a7069c1cdabb953d891d92';
   const DEMO_MEMBER_HASH = 'c129a1e223c5149850b8cb31ed1440a10daf0a97bff03a7ffcca93b898b56cf3';
 
   function maskIdCard(raw) {
@@ -931,7 +931,7 @@ window.SynergyDemoStore = (function () {
                 sku: p.sku || `SYN-PRD-${String(idx + 1).padStart(2, '0')}`,
                 category: p.category || cats[0],
                 bottles: Math.max(1, Number(p.bottles) || 1),
-                unitLabel: p.unitLabel || `${Math.max(1, Number(p.bottles) || 1)} ชิ้น/ขวด`,
+                unitLabel: p.unitLabel || `${Math.max(1, Number(p.bottles) || 1)} กล่อง`,
                 name: String(p.name || 'สินค้าใหม่').trim(),
                 sub: String(p.sub || '').trim(),
                 price: Math.max(0, Number(p.price) || 0),
@@ -966,7 +966,7 @@ window.SynergyDemoStore = (function () {
             sku: String(p.sku || `SYN-PRD-${String(idx + 1).padStart(2, '0')}`).trim().toUpperCase(),
             category: cat,
             bottles: Math.max(1, Number(p.bottles) || 1),
-            unitLabel: p.unitLabel || `${Math.max(1, Number(p.bottles) || 1)} ชิ้น/ขวด`,
+            unitLabel: p.unitLabel || `${Math.max(1, Number(p.bottles) || 1)} กล่อง`,
             name: String(p.name || 'สินค้าใหม่').trim(),
             sub: String(p.sub || '').trim(),
             price: Math.max(0, Number(p.price) || 0),
@@ -1143,15 +1143,27 @@ window.SynergyDemoStore = (function () {
     }
 
     const st = getSettings();
-    const matchedPkg = (st.packages || []).find((p) => (payload.productId && p.id === payload.productId) || p.name === payload.product);
-    const prodDisc = matchedPkg && matchedPkg.discountBaht !== undefined ? Number(matchedPkg.discountBaht) : (bottles * st.discountPerBottle);
-    const prodComm = matchedPkg && matchedPkg.commissionBaht !== undefined ? Number(matchedPkg.commissionBaht) : (bottles * st.commissionPerBottle);
+    const pid = payload.productId || payload.packageId;
+    const matchedPkg = (st.packages || []).find((p) => (pid && p.id === pid) || p.name === payload.product);
+    const matchedBundle = matchedPkg && Array.isArray(matchedPkg.bundleOptions)
+      ? matchedPkg.bundleOptions.find((b) => Number(b.qty) === bottles)
+      : null;
+    const pkgBaseUnits = Math.max(1, Number((matchedPkg && matchedPkg.bottles) || 1));
+    const unitMult = Math.max(1, Math.round(bottles / pkgBaseUnits));
+    const prodDisc = matchedBundle && matchedBundle.discount_baht !== undefined
+      ? Number(matchedBundle.discount_baht)
+      : (matchedPkg && matchedPkg.discountBaht !== undefined ? Number(matchedPkg.discountBaht) * unitMult : (bottles * st.discountPerBottle));
+    const prodComm = matchedBundle && matchedBundle.commission_baht !== undefined
+      ? Number(matchedBundle.commission_baht)
+      : (matchedPkg && matchedPkg.commissionBaht !== undefined ? Number(matchedPkg.commissionBaht) * unitMult : (bottles * st.commissionPerBottle));
     const discount = refCode && !blocked ? Math.max(0, prodDisc) : 0;
     const commission = refCode && !blocked ? Math.max(0, prodComm) : 0;
     const commStatus = refCode ? (blocked ? 'blocked_self_ref' : (commission > 0 ? 'pending' : 'none')) : 'none';
     const orderId = `ORD-${String(Date.now()).slice(-6)}`;
     const createdAt = nowStr();
-    const pointsEarned = matchedPkg && matchedPkg.pointsEarn !== undefined ? Math.max(0, Number(matchedPkg.pointsEarn) || 0) : (bottles * 240);
+    const pointsEarned = matchedBundle && matchedBundle.points_earn !== undefined
+      ? Math.max(0, Number(matchedBundle.points_earn) || 0)
+      : (matchedPkg && matchedPkg.pointsEarn !== undefined ? Math.max(0, Number(matchedPkg.pointsEarn) || 0) * unitMult : (bottles * 120));
 
     db.vouchers = db.vouchers || [];
     db.pointTransactions = db.pointTransactions || [];

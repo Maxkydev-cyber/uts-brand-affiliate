@@ -60,7 +60,7 @@
       background:
         radial-gradient(circle at 86% 14%, rgba(47, 176, 106, 0.22), transparent 38%),
         radial-gradient(circle at 12% 88%, rgba(212, 160, 58, 0.16), transparent 36%),
-        linear-gradient(160deg, #062114 0%, #0C2152 55%, #072617 100%);
+        linear-gradient(160deg, #040D24 0%, #0C2152 55%, #071535 100%);
     }
     .auth-gate.hidden { display: none; }
     .auth-card {
@@ -352,7 +352,7 @@
       background: #f6fcf8;
     }
     button.kpi-card.primary.kpi-clickable:hover {
-      background: linear-gradient(135deg, #0b3a22, #186b40);
+      background: linear-gradient(135deg, #0C2152, #1C48A6);
       border-color: #7ee2ab;
       box-shadow: 0 12px 26px rgba(13, 66, 39, 0.28);
     }
@@ -436,7 +436,7 @@
 
     /* Share Card */
     .share-card {
-      background: linear-gradient(135deg, #072617, #114e2f);
+      background: linear-gradient(135deg, #071535, #14347D);
       color: #fff;
       border-radius: var(--radius-md);
       padding: 24px;
@@ -693,7 +693,7 @@
 
     /* Loyalty Points Wallet, U-Stamp Card & Voucher Vault */
     .pts-hero-card {
-      background: linear-gradient(135deg, #0C2152 0%, #16653c 60%, #1c7c4a 100%);
+      background: linear-gradient(135deg, #0C2152 0%, #14347D 60%, #1C48A6 100%);
       color: #fff;
       border-radius: var(--radius-lg);
       padding: 24px;
@@ -772,7 +772,7 @@
     }
     .stamp-slot.filled {
       border: 2.5px solid #b88728;
-      background: linear-gradient(135deg, #1C48A6, #0e4a2b);
+      background: linear-gradient(135deg, #1C48A6, #0C2152);
       color: #ffe396;
       box-shadow: 0 6px 14px rgba(13, 66, 39, 0.2);
       transform: scale(1.03);
@@ -953,7 +953,7 @@
         </div>
         <div class="top-btns">
           <a href="index.html" class="btn btn-outline btn-sm" id="backToSalesPageBtn">🏠 กลับหน้าเซลล์เพจ</a>
-          <a href="index.html#order" class="btn btn-primary btn-sm" id="memberShopMoreBtn">🛒 สั่งซื้อเพิ่ม</a>
+          <a href="index.html#catalog" class="btn btn-sm" id="memberShopMoreBtn" style="background:linear-gradient(135deg,#FFF2BD 0%,#F2CB63 52%,#D49F2A 100%);color:#071535;border:1.5px solid #FFF8DC;border-bottom:3px solid #966B12;font-weight:700;box-shadow:0 8px 20px rgba(242,203,99,0.36);display:inline-flex;align-items:center;gap:6px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#071535" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1.5"/><circle cx="20" cy="21" r="1.5"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span>สั่งซื้อเพิ่ม</span></a>
           <button type="button" class="btn btn-danger-soft btn-sm" id="memberLogoutBtn">🚪 ออกจากระบบ</button>
         </div>
       </div>
@@ -1023,8 +1023,8 @@
             <small style="color:#f4d88c; font-weight:700; letter-spacing:0.06em;">✦ VIP GIFT VOUCHER • ลิงก์แนะนำส่วนตัวแบบ Win-Win</small>
             <h2 style="font-size:1.28rem; margin-top:4px;">แชร์ให้เพื่อนลดทันที <span id="mShareDisc">฿100</span>/กล่อง • คุณรับ <span id="mShareComm">฿100</span>/กล่อง</h2>
             <div class="share-code-pill" id="mRefCodeBig">UTS-XXXX</div>
-            <p style="margin:0 0 12px; font-size:0.84rem; color:#cce7d7;">แชร์ลิงก์เข้า LINE จะขึ้นแบนเนอร์การ์ดเวาเชอร์สวยหรูอัตโนมัติ หรือกดบันทึกภาพการ์ดส่วนตัวที่มีชื่อและโค้ดของคุณส่งให้เพื่อนได้ทันที</p>
-            <div style="font-size:0.76rem; color:#a4d4b9; margin-bottom:5px;">ลิงก์แนะนำส่วนตัวของคุณ:</div>
+            <p style="margin:0 0 12px; font-size:0.84rem; color:#DBEAFE;">แชร์ลิงก์เข้า LINE จะขึ้นแบนเนอร์การ์ดเวาเชอร์สวยหรูอัตโนมัติ หรือกดบันทึกภาพการ์ดส่วนตัวที่มีชื่อและโค้ดของคุณส่งให้เพื่อนได้ทันที</p>
+            <div style="font-size:0.76rem; color:#93C5FD; margin-bottom:5px;">ลิงก์แนะนำส่วนตัวของคุณ:</div>
             <div class="share-link-box" id="mShareLinkText"></div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button type="button" class="btn btn-line btn-sm" id="mShareLineBtn">💬 แชร์การ์ด & ลิงก์เข้า LINE</button>
@@ -1037,7 +1037,7 @@
             <div class="voucher-preview-frame">
               <canvas id="memberVoucherCanvas" aria-label="การ์ด VIP Gift Voucher ส่วนตัว"></canvas>
             </div>
-            <div style="font-size:0.74rem; color:#b8dec8; text-align:center;">ภาพความละเอียดสูง HD (1200×675) พร้อมชื่อและรหัสคูปองของคุณ</div>
+            <div style="font-size:0.74rem; color:#BFDBFE; text-align:center;">ภาพความละเอียดสูง HD (1200×675) พร้อมชื่อและรหัสคูปองของคุณ</div>
           </div>
         </div>
 
@@ -1998,7 +1998,7 @@
       const m = memberPayload.member;
       const s = memberPayload.summary;
       const link = buildMyShareUrl(m.referralCode, m.name);
-      return `แนะนำเลยครับ! คลอโรฟิลล์ พลัส Synergy กดลิงก์นี้รับคูปองส่วนลดทันที ฿${s.discountPerBottle || 100}/กล่อง (รหัส ${m.referralCode}) 👉 ${link}`;
+      return `แนะนำเลยครับ! ผลิตภัณฑ์เสริมอาหาร UTS Brand (พัฒนาโดยทีมเภสัชกร) กดลิงก์นี้รับคูปองส่วนลดทันที ฿${s.discountPerBottle || 100}/กล่อง (รหัส ${m.referralCode}) 👉 ${link}`;
     }
 
     document.getElementById('mCopyShareBtn').addEventListener('click', async () => {

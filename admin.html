@@ -2049,6 +2049,9 @@
         <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:12px 20px; font-size:0.96rem;">
           เข้าสู่ระบบหลังบ้าน →
         </button>
+        <button type="button" id="adminDemoFillBtn" onclick="document.getElementById('loginUsername').value='admin';document.getElementById('loginPassword').value='uts2026';" style="width:100%;margin-top:8px;padding:9px 14px;border-radius:12px;border:1px dashed var(--gold-500);background:var(--gold-100);color:#7A540A;font-family:'Prompt',sans-serif;font-size:0.82rem;font-weight:600;cursor:pointer;">
+          🔑 เติมรหัสทดสอบสำหรับรีวิว (admin / uts2026)
+        </button>
       </form>
 
       <div class="login-footer">
@@ -2110,7 +2113,7 @@
     <!-- KPI Row -->
     <section class="kpi-grid" aria-label="สรุปตัวเลขหลัก">
       <div class="kpi-card highlight">
-        <div class="kpi-label">ออเดอร์ทั้งหมด (ขวดรวม)</div>
+        <div class="kpi-label">ออเดอร์ทั้งหมด (กล่องรวม)</div>
         <div class="kpi-value" id="kpiOrders">-</div>
         <div class="kpi-sub" id="kpiOrdersSplit">จากลิงก์แนะนำ - | ตรง -</div>
       </div>
@@ -2201,12 +2204,12 @@
         <div class="rev-card">
           <small id="revTodayLabel">📅 ยอดขายสุทธิวันนี้</small>
           <strong id="revTodayVal">฿0</strong>
-          <span id="revTodaySub">0 ออเดอร์ • 0 ขวด</span>
+          <span id="revTodaySub">0 ออเดอร์ • 0 กล่อง</span>
         </div>
         <div class="rev-card">
           <small id="revMonthLabel">🗓️ ยอดขายสุทธิเดือนนี้</small>
           <strong id="revMonthVal">฿0</strong>
-          <span id="revMonthSub">0 ออเดอร์ • 0 ขวด</span>
+          <span id="revMonthSub">0 ออเดอร์ • 0 กล่อง</span>
         </div>
         <div class="rev-card grand">
           <small id="revTotalLabel">💰 ยอดขายสุทธิรวมทั้งหมด (Grand Total)</small>
@@ -2230,7 +2233,7 @@
             <tr>
               <th id="salesPeriodColHead">วันที่</th>
               <th>ออเดอร์</th>
-              <th>จำนวนขวด</th>
+              <th>จำนวนกล่อง</th>
               <th>ยอดขายก่อนส่วนลด</th>
               <th>ส่วนลดคูปอง</th>
               <th>ยอดขายสุทธิ</th>
@@ -2432,7 +2435,7 @@
               <th>สถานะ KYC & บัญชีรับโอน</th>
               <th>คลิกลิงก์</th>
               <th>ออเดอร์สำเร็จ</th>
-              <th>จำนวนขวด</th>
+              <th>จำนวนกล่อง</th>
               <th>รออนุมัติ</th>
               <th>พร้อมโอน</th>
               <th>โอนแล้ว</th>
@@ -3336,7 +3339,7 @@
         <div class="settings-grid-2">
           <div class="f-group">
             <label for="coNameInput">ชื่อบริษัท / ร้านค้าผู้ออกเอกสาร</label>
-            <input id="coNameInput" type="text" placeholder="บริษัท ซินเนอร์จี เฮลท์แคร์ จำกัด" />
+            <input id="coNameInput" type="text" placeholder="บริษัท ยูทีเอส โปรดัก อินเตอร์ กรุ๊ป จำกัด" />
           </div>
           <div class="f-group">
             <label for="coTaxIdInput">เลขประจำตัวผู้เสียภาษีผู้ขาย (13 หลัก)</label>
@@ -3347,7 +3350,7 @@
         <div class="settings-grid-2">
           <div class="f-group">
             <label for="coAddrInput">ที่อยู่ / เบอร์โทรผู้ออกเอกสาร</label>
-            <input id="coAddrInput" type="text" placeholder="99/1 ถ.พระราม 9 ห้วยขวาง กรุงเทพฯ 10310 โทร 089-999-8888" />
+            <input id="coAddrInput" type="text" placeholder="1213/365 ซอยลาดพร้าว 94 (ปัญจมิตร) แขวงพลับพลา เขตวังทองหลาง กรุงเทพฯ 10310 โทร 02-934-8274" />
           </div>
           <div class="f-group" id="buyerTaxGroup">
             <label for="buyerTaxIdInput">เลขประจำตัวผู้เสียภาษีลูกค้า / สาขา (กรณีออกใบกำกับภาษี)</label>
@@ -4034,7 +4037,7 @@
 
     function renderAll() {
       const s = latestData.summary;
-      document.getElementById('kpiOrders').textContent = `${s.totalOrders} ออเดอร์ (${s.totalBottles} ขวด)`;
+      document.getElementById('kpiOrders').textContent = `${s.totalOrders} ออเดอร์ (${s.totalBottles} กล่อง)`;
       document.getElementById('kpiOrdersSplit').textContent = `ผ่านลิงก์แนะนำ ${s.referralOrders} | ซื้อตรง ${s.organicOrders}`;
       document.getElementById('kpiClicks').textContent = `${s.totalClicks} คลิก`;
       document.getElementById('kpiConv').textContent = `Conversion Rate: ${s.conversionRate}%`;
@@ -4503,7 +4506,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'synergy_bonus_payout_report.csv';
+      a.download = 'uts_brand_commission_payout_report.csv';
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -4853,7 +4856,7 @@
       const sub = pick(['sub', 'description', 'desc', 'detail', 'รายละเอียด', 'คำอธิบาย', 'จุดเด่น']);
       const badge = pick(['badge', 'tag', 'label', 'ป้ายกำกับ', 'แท็ก']);
       const image = pick(['image', 'imageurl', 'photo', 'img', 'รูปภาพ', 'urlรูปภาพ', 'ลิงก์รูปภาพ']);
-      const bottlesRaw = pick(['bottles', 'units', 'communit', 'หน่วยคำนวณค่าคอม', 'จำนวนขวด']);
+      const bottlesRaw = pick(['bottles', 'units', 'communit', 'หน่วยคำนวณค่าคอม', 'จำนวนกล่อง']);
       const statusRaw = pick(['status', 'สถานะ']).toLowerCase();
 
       return {
@@ -4916,41 +4919,41 @@
 
       if (!cat) {
         if (/คลอโรฟิล|chlorophyll|ดีท็อก|detox|อัลฟัลฟ่า|บาร์เลย์/.test(nameLower)) {
-          cat = 'คลอโรฟิลล์ & ดีท็อกซ์';
+          cat = 'ลำไส้ & ขับถ่าย';
           prefix = 'CHL';
           if (!img) img = 'assets/images/products/syn-biota-14.png';
           if (!autoSub) autoSub = 'สูตรเข้มข้นจากธรรมชาติ ช่วยปรับสมดุลร่างกาย สดชื่นดื่มง่ายทุกวัน';
         } else if (/คอลลาเจน|collagen|ผิว|กลูต้า|gluta|เซรั่ม|ครีม|coq10|แอสตาแซนธิน/.test(nameLower)) {
           cat = 'บำรุงผิว & สุขภาพองค์รวม';
           prefix = 'SKN';
-          if (!img) img = 'prod-collagen.png';
+          if (!img) img = 'assets/images/products/pure-collagen-tripeptide.png';
           if (!autoSub) autoSub = 'สารสกัดพรีเมียมช่วยบำรุงผิวพรรณให้กระจ่างใส ชุ่มชื้น และดูอ่อนเยาว์';
         } else if (/โพรไบโอติก|probiotic|ไฟเบอร์|fiber|ลำไส้|ขับถ่าย|ดีท็อกซ์พุง/.test(nameLower)) {
           cat = 'วิตามิน & อาหารเสริม';
           prefix = 'BIO';
-          if (!img) img = 'prod-probiotic.png';
+          if (!img) img = 'assets/images/products/syn-biota-14.png';
           if (!autoSub) autoSub = 'เสริมจุลินทรีย์ดีและใยอาหารธรรมชาติ ช่วยปรับสมดุลลำไส้และระบบขับถ่าย';
         } else if (/ชุด|เซต|set|ของขวัญ|gift|โปร|แพ็กคู่|combo|bundle/.test(nameLower)) {
           cat = 'ชุดเซตสุดคุ้ม & ของขวัญ';
           prefix = 'SET';
-          if (!img) img = '300786_0.jpg';
+          if (!img) img = 'assets/images/products/lutein-complex-plus.png';
           if (!autoSub) autoSub = 'ชุดเซตจัดเต็มสุดคุ้ม ประหยัดกว่าซื้อแยก พร้อมสิทธิ์คูปองส่วนลดแนะนำเพื่อน';
-        } else if (/วิตามิน|vitamin|omega|โอเมก้า|zinc|ซิงค์|แมกนีเซียม|โปรตีน|protein|proargi|แอล-อาร์จินีน/.test(nameLower)) {
+        } else if (/วิตามิน|vitamin|omega|โอเมก้า|zinc|ซิงค์|แมกนีเซียม|โปรตีน|protein|แอล-อาร์จินีน/.test(nameLower)) {
           cat = 'วิตามิน & อาหารเสริม';
           prefix = 'VIT';
-          if (!img) img = 'prod-proargi.png';
+          if (!img) img = 'assets/images/products/larch-arabinogalactan.png';
           if (!autoSub) autoSub = 'วิตามินและสารอาหารเข้มข้นมาตรฐานสากล เสริมพลังงานและภูมิคุ้มกันประจำวัน';
         } else {
           cat = 'วิตามิน & อาหารเสริม';
           prefix = 'SYN';
-          if (!img) img = 'prod-proargi.png';
+          if (!img) img = 'assets/images/products/larch-arabinogalactan.png';
           if (!autoSub) autoSub = 'ผลิตภัณฑ์ดูแลสุขภาพคัดสรรคุณภาพ มาตรฐาน GMP พร้อมส่งทั่วประเทศ';
         }
       } else {
         if (!img) {
-          if (cat.includes('ผิว')) img = 'prod-collagen.png';
-          else if (cat.includes('วิตามิน')) img = 'prod-proargi.png';
-          else if (cat.includes('เซต') || cat.includes('ของขวัญ')) img = '300786_0.jpg';
+          if (cat.includes('ผิว')) img = 'assets/images/products/pure-collagen-tripeptide.png';
+          else if (cat.includes('วิตามิน')) img = 'assets/images/products/larch-arabinogalactan.png';
+          else if (cat.includes('เซต') || cat.includes('ของขวัญ')) img = 'assets/images/products/lutein-complex-plus.png';
           else img = 'assets/images/products/syn-biota-14.png';
         }
         if (!autoSub) autoSub = `สินค้าคุณภาพหมวด ${cat} ของแท้รับประกันมาตรฐาน พร้อมสิทธิ์คูปองแนะนำเพื่อน`;
@@ -4960,7 +4963,7 @@
       const comparePrice = row.comparePrice > row.price
         ? row.comparePrice
         : (row.price > 0 ? Math.round((row.price * 1.2) / 10) * 10 : 0);
-      const unitLabel = row.unitLabel || (row.bottles > 1 ? `${row.bottles} ชิ้น / ชุดสุดคุ้ม` : '1 กล่อง / ขวด (มาตรฐาน)');
+      const unitLabel = row.unitLabel || (row.bottles > 1 ? `${row.bottles} ชิ้น / ชุดสุดคุ้ม` : '1 กล่อง (มาตรฐาน)');
       const badge = row.badge || (row.comparePrice > row.price || comparePrice > row.price ? 'สินค้าใหม่แนะนำ' : '');
 
       return {
@@ -5098,7 +5101,7 @@
     // Download Real Excel (.xlsx) Template
     document.getElementById('downloadExcelTemplateBtn').addEventListener('click', () => {
       const sampleRows = [
-        { SKU: 'SYN-SET-05', 'ชื่อสินค้า': 'ชุดโปรองค์กร / ออฟฟิศ (5 ขวด)', 'หมวดหมู่': 'ชุดเซตสุดคุ้ม & ของขวัญ', 'ราคาขาย': 5490, 'ราคาปกติ': 7250, 'สต็อกคงเหลือ': 25, 'ขั้นต่ำ': 10, 'ขนาดบรรจุ': '5 ขวด • 3,650 มล.', 'รายละเอียด': 'อัปเดตเติมสต็อกชุดโปรองค์กร', 'ป้ายกำกับ': 'สุดคุ้ม VIP', 'URL รูปภาพ': '300787_0.jpg' },
+        { SKU: 'UTS-SYN-14', 'ชื่อสินค้า': 'ซินไบโอต้า 14 (เซต 3 กล่อง)', 'หมวดหมู่': 'ชุดเซตสุดคุ้ม & ของขวัญ', 'ราคาขาย': 5490, 'ราคาปกติ': 7250, 'สต็อกคงเหลือ': 25, 'ขั้นต่ำ': 10, 'ขนาดบรรจุ': '3 กล่อง • 90 แคปซูล', 'รายละเอียด': 'อัปเดตเติมสต็อกชุดโปรองค์กร', 'ป้ายกำกับ': 'สุดคุ้ม VIP', 'URL รูปภาพ': 'assets/images/products/syn-biota-14.png' },
         { SKU: '', 'ชื่อสินค้า': 'Synergy Omega-3 Fish Oil น้ำมันปลาบริสุทธิ์', 'หมวดหมู่': '', 'ราคาขาย': 1350, 'ราคาปกติ': 0, 'สต็อกคงเหลือ': 35, 'ขั้นต่ำ': 10, 'ขนาดบรรจุ': '60 ซอฟต์เจล', 'รายละเอียด': '', 'ป้ายกำกับ': '', 'URL รูปภาพ': '' },
         { SKU: '', 'ชื่อสินค้า': 'Synergy Gluta Berry Plus กลูต้าผิวใส', 'หมวดหมู่': '', 'ราคาขาย': 990, 'ราคาปกติ': 0, 'สต็อกคงเหลือ': 40, 'ขั้นต่ำ': 10, 'ขนาดบรรจุ': '30 แคปซูล', 'รายละเอียด': '', 'ป้ายกำกับ': '', 'URL รูปภาพ': '' }
       ];
@@ -5128,7 +5131,7 @@
     // 1-Click Sample Excel Loader for instant live test
     document.getElementById('loadSampleExcelBtn').addEventListener('click', () => {
       const sample = [
-        { SKU: 'SYN-SET-05', 'ชื่อสินค้า': 'ชุดโปรองค์กร / ออฟฟิศ (5 ขวด)', 'หมวดหมู่': 'ชุดเซตสุดคุ้ม & ของขวัญ', 'ราคาขาย': 5490, 'สต็อกคงเหลือ': 20, 'ขั้นต่ำ': 10 },
+        { SKU: 'UTS-SYN-14', 'ชื่อสินค้า': 'ซินไบโอต้า 14 (เซต 3 กล่อง)', 'หมวดหมู่': 'ชุดเซตสุดคุ้ม & ของขวัญ', 'ราคาขาย': 5490, 'สต็อกคงเหลือ': 20, 'ขั้นต่ำ': 10 },
         { SKU: '', 'ชื่อสินค้า': 'Synergy Omega-3 Fish Oil น้ำมันปลาบริสุทธิ์', 'หมวดหมู่': '', 'ราคาขาย': 1350, 'สต็อกคงเหลือ': 35, 'ขั้นต่ำ': 10 },
         { SKU: '', 'ชื่อสินค้า': 'Synergy Gluta Berry Plus กลูต้าบำรุงผิวใส', 'หมวดหมู่': '', 'ราคาขาย': 990, 'สต็อกคงเหลือ': 40, 'ขั้นต่ำ': 10 },
         { SKU: '', 'ชื่อสินค้า': 'Synergy Prebiotic Fiber ดีท็อกซ์ลำไส้ไฟเบอร์สูง', 'หมวดหมู่': '', 'ราคาขาย': 890, 'สต็อกคงเหลือ': 28, 'ขั้นต่ำ': 10 }
@@ -5260,11 +5263,11 @@
 
       document.getElementById('revTodayLabel').textContent = `📅 ยอดขายสุทธิวันนี้ (${formatThaiPeriod(s.todayDate, 'daily')})`;
       document.getElementById('revTodayVal').textContent = fmtBaht(today.netBaht);
-      document.getElementById('revTodaySub').textContent = `${today.orders} ออเดอร์ • ${today.bottles} ขวด`;
+      document.getElementById('revTodaySub').textContent = `${today.orders} ออเดอร์ • ${today.bottles} กล่อง`;
 
       document.getElementById('revMonthLabel').textContent = `🗓️ ยอดขายสุทธิเดือนนี้ (${formatThaiPeriod(s.currentMonth, 'monthly')})`;
       document.getElementById('revMonthVal').textContent = fmtBaht(month.netBaht);
-      document.getElementById('revMonthSub').textContent = `${month.orders} ออเดอร์ • ${month.bottles} ขวด`;
+      document.getElementById('revMonthSub').textContent = `${month.orders} ออเดอร์ • ${month.bottles} กล่อง`;
 
       const revTotalLbl = document.getElementById('revTotalLabel');
       if (revTotalLbl) {
@@ -5370,7 +5373,7 @@
           <tr>
             <td><strong>${esc(formatThaiPeriod(r.period, currentSalesPeriod))}</strong> <span style="color:var(--ink-500); font-size:0.76rem;">(${esc(r.period)})</span></td>
             <td>${r.orders} ออเดอร์</td>
-            <td>${r.bottles} ขวด</td>
+            <td>${r.bottles} กล่อง</td>
             <td>${fmtBaht(r.grossBaht)}</td>
             <td style="color:var(--gold-600);">-${fmtBaht(r.discountBaht)}</td>
             <td><strong style="color:var(--green-800);">${fmtBaht(r.netBaht)}</strong></td>
@@ -5384,7 +5387,7 @@
       if (topStrip) {
         topStrip.innerHTML = `
           <span class="summary-chip">รวม <strong>${rows.length} ${currentSalesPeriod === 'monthly' ? 'เดือน' : 'วัน'}</strong></span>
-          <span class="summary-chip">ออเดอร์รวม <strong>${sumOrders} (${sumBottles} ขวด)</strong></span>
+          <span class="summary-chip">ออเดอร์รวม <strong>${sumOrders} (${sumBottles} กล่อง)</strong></span>
           <span class="summary-chip accent">ยอดขายสุทธิ <strong>${fmtBaht(sumNet)}</strong></span>
           <span class="summary-chip gold">ส่วนลดคูปอง <strong>-${fmtBaht(sumDisc)}</strong></span>
           <span class="summary-chip blue">ค่าแนะนำ <strong>${fmtBaht(sumComm)}</strong></span>
@@ -5396,7 +5399,7 @@
         <tr>
           <td>รวมทั้งหมด (${rows.length} รายการ)</td>
           <td>${sumOrders} ออเดอร์</td>
-          <td>${sumBottles} ขวด</td>
+          <td>${sumBottles} กล่อง</td>
           <td>${fmtBaht(sumGross)}</td>
           <td>-${fmtBaht(sumDisc)}</td>
           <td>${fmtBaht(sumNet)}</td>
@@ -5542,7 +5545,7 @@
           </td>
           <td>${r.clicks}</td>
           <td><strong>${r.orders}</strong></td>
-          <td>${r.bottles} ขวด</td>
+          <td>${r.bottles} กล่อง</td>
           <td style="color:var(--gold-600); font-weight:600;">${fmtBaht(r.pendingBaht)}</td>
           <td style="color:var(--green-700); font-weight:700;">${fmtBaht(r.approvedBaht)}</td>
           <td style="color:var(--blue-600); font-weight:700;">${fmtBaht(r.paidBaht)}</td>
@@ -5555,7 +5558,7 @@
         topStrip.innerHTML = `
           <span class="summary-chip">แสดง <strong>${list.length} ผู้แนะนำ</strong>${hasRange ? ` (${dateFrom || 'เริ่มต้น'} ถึง ${dateTo || 'ปัจจุบัน'})` : ''}</span>
           <span class="summary-chip">คลิกรวม <strong>${sClicks.toLocaleString('th-TH')}</strong></span>
-          <span class="summary-chip">ออเดอร์รวม <strong>${sOrders.toLocaleString('th-TH')} (${sBottles.toLocaleString('th-TH')} ขวด)</strong></span>
+          <span class="summary-chip">ออเดอร์รวม <strong>${sOrders.toLocaleString('th-TH')} (${sBottles.toLocaleString('th-TH')} กล่อง)</strong></span>
           <span class="summary-chip gold">รออนุมัติ <strong>${fmtBaht(sPending)}</strong></span>
           <span class="summary-chip accent">พร้อมโอน <strong>${fmtBaht(sApproved)}</strong></span>
           <span class="summary-chip blue">โอนแล้ว <strong>${fmtBaht(sPaid)}</strong></span>
@@ -5569,7 +5572,7 @@
             <td colspan="3">รวมยอดผู้แนะนำทั้งหมด (${list.length} รายการ)</td>
             <td>${sClicks.toLocaleString('th-TH')}</td>
             <td>${sOrders.toLocaleString('th-TH')}</td>
-            <td>${sBottles.toLocaleString('th-TH')} ขวด</td>
+            <td>${sBottles.toLocaleString('th-TH')} กล่อง</td>
             <td>${fmtBaht(sPending)}</td>
             <td>${fmtBaht(sApproved)}</td>
             <td>${fmtBaht(sPaid)}</td>
@@ -5675,7 +5678,7 @@
             ${o.payment_slip_data ? `<div style="margin-top:4px; display:flex; align-items:center; gap:6px; flex-wrap:wrap;"><button type="button" class="btn btn-xs" style="background:#e0f2fe; color:#0369a1; border:1px solid #bae6fd;" data-open-slip="${esc(o.order_id)}">🧾 ดูสลิปโอนเงิน</button>${o.payment_verified ? '<span class="badge b-delivered" style="font-size:0.68rem;">✓ ยืนยันยอดแล้ว</span>' : '<span class="badge b-pending" style="font-size:0.68rem;">⏳ รอตรวจสลิป</span>'}${window.SynergySlipGuard ? window.SynergySlipGuard.renderRiskBadgeHtml(o) : ''}</div>` : ''}
           </td>
           <td class="col-pkg">
-            <strong>${o.bottles} ขวด</strong>
+            <strong>${o.bottles} กล่อง</strong>
             <div style="font-size:0.72rem; color:var(--ink-500);">${esc(o.package_name)}</div>
             ${Number(o.points_earned || 0) > 0 ? `<div style="font-size:0.7rem; color:#b45309; font-weight:600; margin-top:2px;">⭐ +${Number(o.points_earned).toLocaleString('th-TH')} แต้ม${o.order_status === 'delivered' ? ' (เข้าแล้ว)' : ' (รอส่งสำเร็จ)'}</div>` : ''}
           </td>
@@ -5742,7 +5745,7 @@
       if (topStrip) {
         topStrip.innerHTML = `
           <span class="summary-chip">แสดง <strong>${filtered.length} ออเดอร์</strong>${rangeBadge}</span>
-          <span class="summary-chip">ขวดรวม <strong>${sumBottles.toLocaleString('th-TH')} ขวด</strong></span>
+          <span class="summary-chip">กล่องรวม <strong>${sumBottles.toLocaleString('th-TH')} กล่อง</strong></span>
           <span class="summary-chip accent">ยอดสุทธิรวม <strong>${fmtBaht(sumNet)}</strong></span>
           <span class="summary-chip gold">ส่วนลดรวม <strong>${fmtBaht(sumDisc)}</strong></span>
           <span class="summary-chip blue">ค่าแนะนำรวม <strong>${fmtBaht(sumComm)}</strong></span>
@@ -5753,7 +5756,7 @@
         tfoot.innerHTML = `
           <tr>
             <td colspan="2">รวมทั้งหมด (${filtered.length} ออเดอร์ • ใช้งาน ${sumActiveOrders})</td>
-            <td>${sumBottles.toLocaleString('th-TH')} ขวด</td>
+            <td>${sumBottles.toLocaleString('th-TH')} กล่อง</td>
             <td>${fmtBaht(sumNet)}</td>
             <td>-</td>
             <td>${fmtBaht(sumDisc)}</td>
@@ -5784,7 +5787,7 @@
       document.getElementById('shipOrderId').value = o.order_id;
       document.getElementById('shipOrderInfo').innerHTML = `
         <strong>ออเดอร์ ${esc(o.order_id)}</strong> • ${esc(o.customer_name)} (${esc(o.customer_phone)})<br/>
-        <span>ที่อยู่จัดส่ง: ${esc(o.customer_address)} • ${o.bottles} ขวด (${esc(o.payment_method)})</span>
+        <span>ที่อยู่จัดส่ง: ${esc(o.customer_address)} • ${o.bottles} กล่อง (${esc(o.payment_method)})</span>
       `;
       const knownCarriers = ['Flash Express', 'J&T Express', 'KEX / Kerry Express', 'ไปรษณีย์ไทย (EMS)', 'SPX Express', 'Ninja Van'];
       if (o.shipping_carrier && knownCarriers.includes(o.shipping_carrier)) {
@@ -5949,7 +5952,7 @@
           </div>
           <div class="lbl-meta-row">
             <div class="lbl-items">
-              <strong>รายการแพ็ก:</strong> ${o.bottles} ขวด (${esc(o.package_name)})<br/>
+              <strong>รายการแพ็ก:</strong> ${o.bottles} กล่อง (${esc(o.package_name)})<br/>
               ${o.note ? `<strong>หมายเหตุลูกค้า:</strong> ${esc(o.note)}` : '<span>กรุณาถ่ายวิดีโอขณะแกะกล่องพัสดุ</span>'}
             </div>
             <div class="lbl-pay-box ${isCod ? 'cod' : ''}">
@@ -6006,7 +6009,7 @@
 
     document.getElementById('copyAddressBtn').addEventListener('click', async () => {
       const text = currentPrintOrders.map((o) =>
-        `[${o.order_id}] ผู้รับ: ${o.customer_name} | โทร: ${o.customer_phone}\nที่อยู่: ${o.customer_address}\nสินค้า: ${o.bottles} ขวด (${o.payment_method})${o.note ? `\nหมายเหตุ: ${o.note}` : ''}`
+        `[${o.order_id}] ผู้รับ: ${o.customer_name} | โทร: ${o.customer_phone}\nที่อยู่: ${o.customer_address}\nสินค้า: ${o.bottles} กล่อง (${o.payment_method})${o.note ? `\nหมายเหตุ: ${o.note}` : ''}`
       ).join('\n\n---\n\n');
       try {
         await navigator.clipboard.writeText(text);
@@ -6064,13 +6067,13 @@
         const raw = localStorage.getItem(COMPANY_STORAGE_KEY);
         if (raw) {
           const p = JSON.parse(raw);
-          coNameInput.value = p.name || 'บริษัท ซินเนอร์จี เฮลท์แคร์ (ประเทศไทย) จำกัด';
+          coNameInput.value = p.name || 'บริษัท ยูทีเอส โปรดัก อินเตอร์ กรุ๊ป จำกัด';
           coTaxIdInput.value = p.taxId || '0-1055-68001-23-4 (สำนักงานใหญ่)';
           coAddrInput.value = p.addr || '99/1 ถ.พระราม 9 แขวงห้วยขวาง เขตห้วยขวาง กรุงเทพฯ 10310 โทร 089-999-8888';
           return;
         }
       } catch { /* ignore */ }
-      coNameInput.value = 'บริษัท ซินเนอร์จี เฮลท์แคร์ (ประเทศไทย) จำกัด';
+      coNameInput.value = 'บริษัท ยูทีเอส โปรดัก อินเตอร์ กรุ๊ป จำกัด';
       coTaxIdInput.value = '0-1055-68001-23-4 (สำนักงานใหญ่)';
       coAddrInput.value = '99/1 ถ.พระราม 9 แขวงห้วยขวาง เขตห้วยขวาง กรุงเทพฯ 10310 โทร 089-999-8888';
     }
@@ -6151,7 +6154,7 @@
                   <strong>${esc(o.product || 'UTS Brand')}</strong><br/>
                   <span style="color:#4b5563;">${esc(o.package_name)}</span>
                 </td>
-                <td style="text-align:center;">${o.bottles} ขวด</td>
+                <td style="text-align:center;">${o.bottles} กล่อง</td>
                 <td style="text-align:right;">${fmt2(gross)}</td>
               </tr>
               ${disc > 0 ? `
@@ -6514,7 +6517,7 @@
               ${m.promptpay ? `<div style="font-size:0.72rem; color:var(--blue-600);">PromptPay: ${esc(m.promptpay)}</div>` : ''}
             </td>
             <td>
-              <div style="font-size:0.78rem;">ซื้อเอง: <strong>${Number(m.myOrdersCount || 0)} ออเดอร์</strong> (${Number(m.myTotalBottles || 0)} ขวด)</div>
+              <div style="font-size:0.78rem;">ซื้อเอง: <strong>${Number(m.myOrdersCount || 0)} ออเดอร์</strong> (${Number(m.myTotalBottles || 0)} กล่อง)</div>
               <div style="font-size:0.78rem; color:var(--green-800);">ค่าคอมรวม: <strong>${fmtBaht(m.totalEarnedBaht || 0)}</strong></div>
               <div style="font-size:0.74rem; color:#b45309; font-weight:600;">⭐ แต้มสะสม: ${Number(m.availablePoints || 0).toLocaleString('th-TH')} แต้ม (฿${(Number(m.availablePoints || 0) / 20).toLocaleString('th-TH', { maximumFractionDigits: 2 })})</div>
               <div style="font-size:0.72rem; color:var(--ink-500);">โอนแล้ว ${fmtBaht(m.paidBaht || 0)} • พร้อมโอน ${fmtBaht(m.approvedBaht || 0)}</div>
@@ -6539,7 +6542,7 @@
             <td>คลิก ${sumMemClicks.toLocaleString('th-TH')} ครั้ง</td>
             <td>KYC ผ่าน ${sumMemKycOk} คน</td>
             <td>ผูกบัญชี ${sumMemBank} คน</td>
-            <td>สั่งซื้อ ${sumMemOrders} (${sumMemBottles} ขวด) • ค่าคอม ${fmtBaht(sumMemEarned)}</td>
+            <td>สั่งซื้อ ${sumMemOrders} (${sumMemBottles} กล่อง) • ค่าคอม ${fmtBaht(sumMemEarned)}</td>
             <td>โอนแล้ว ${fmtBaht(sumMemPaid)} • พร้อมโอน ${fmtBaht(sumMemApproved)}</td>
           </tr>
         `;
@@ -6881,16 +6884,16 @@
       }
     });
 
-    let editableCategories = ['คลอโรฟิลล์ & ดีท็อกซ์', 'ชุดเซตสุดคุ้ม & ของขวัญ', 'วิตามิน & อาหารเสริม', 'บำรุงผิว & สุขภาพองค์รวม'];
+    let editableCategories = ['ลำไส้ & ขับถ่าย', 'ภูมิคุ้มกัน & ฟื้นฟู', 'ผิวพรรณ & ชะลอวัย', 'ดวงตา & หน้าจอ', 'กระดูก & ข้อเข่า', 'การนอน & เฉพาะทาง'];
     const PRESET_PRODUCT_IMAGES = [
-      { label: 'คลอโรฟิลล์ ขวดหลัก (300788)', url: 'assets/images/products/syn-biota-14.png' },
-      { label: 'ประโยชน์ 7 ประการ (300526)', url: '300526_0.jpg' },
-      { label: 'ProArgi-9+ วิตามิน (prod-proargi)', url: 'prod-proargi.png' },
-      { label: 'Biome Probiotic ลำไส้ (prod-probiotic)', url: 'prod-probiotic.png' },
-      { label: 'Glow Collagen+ ผิวใส (prod-collagen)', url: 'prod-collagen.png' },
-      { label: 'เม็ดเลือดแดง & ออกซิเจน (300786)', url: '300786_0.jpg' },
-      { label: 'เสริมภูมิคุ้มกัน (300787)', url: '300787_0.jpg' },
-      { label: 'บำรุงผิวพรรณ (300785)', url: '300785_0.jpg' }
+      { label: 'ซินไบโอต้า 14 (Syn Biota 14)', url: 'assets/images/products/syn-biota-14.png' },
+      { label: 'แคลซี (Calsea)', url: 'assets/images/products/calsea.png' },
+      { label: 'ลาร์ซ อะราบิโนกาแล็คแทน (Larch)', url: 'assets/images/products/larch-arabinogalactan.png' },
+      { label: 'ซินไบโอต้า 14 (Syn Biota 14)', url: 'assets/images/products/syn-biota-14.png' },
+      { label: 'เพียวคอลลาเจน ไตรเปปไทด์ (Pure Collagen)', url: 'assets/images/products/pure-collagen-tripeptide.png' },
+      { label: 'ลูทีนคอมเพล็ก พลัส (Lutein Complex Plus)', url: 'assets/images/products/lutein-complex-plus.png' },
+      { label: 'ไฟเบอร์ นูทรีเอส (Nutri S)', url: 'assets/images/products/syn-biota-14.png' },
+      { label: 'ดีไนท์ (Dee-Nigh)', url: 'assets/images/products/dee-nigh.png' }
     ];
 
     function compressImageToDataUrl(file, targetW = 800, targetH = 600, quality = 0.84) {
@@ -7038,7 +7041,7 @@
 
           <div class="f-group">
             <label>ชื่อสินค้า *</label>
-            <input type="text" data-field="name" value="${esc(p.name)}" placeholder="เช่น Synergy ProArgi-9+ หรือ คอลลาเจนเปปไทด์" required />
+            <input type="text" data-field="name" value="${esc(p.name)}" placeholder="เช่น ซินไบโอต้า 14 หรือ ลูทีนคอมเพล็ก พลัส" required />
           </div>
 
           <div class="f-row-2">
@@ -7339,7 +7342,7 @@
       document.getElementById('stCommission').value = st.commissionPerBottle ?? 100;
       editableCategories = Array.isArray(st.categories) && st.categories.length
         ? [...st.categories]
-        : ['คลอโรฟิลล์ & ดีท็อกซ์', 'ชุดเซตสุดคุ้ม & ของขวัญ', 'วิตามิน & อาหารเสริม', 'บำรุงผิว & สุขภาพองค์รวม'];
+        : ['ลำไส้ & ขับถ่าย', 'ภูมิคุ้มกัน & ฟื้นฟู', 'ผิวพรรณ & ชะลอวัย', 'ดวงตา & หน้าจอ', 'กระดูก & ข้อเข่า', 'การนอน & เฉพาะทาง'];
       editablePackages = Array.isArray(st.packages) && st.packages.length ? st.packages.map((p) => ({ ...p })) : [];
       document.getElementById('adminProdSearch').value = '';
       document.getElementById('adminProdCatFilter').value = 'all';
@@ -8150,7 +8153,7 @@
             </td>
             <td>
               <div style="font-size:0.78rem; color:var(--ink-900);">${esc(o.package_name)}</div>
-              <small style="color:var(--ink-500);">${o.bottles} ขวด • ${orderStatusBadge(o.order_status)}</small>
+              <small style="color:var(--ink-500);">${o.bottles} กล่อง • ${orderStatusBadge(o.order_status)}</small>
             </td>
             <td style="white-space:nowrap;">
               <span class="badge ${isTransfer ? 'b-paid' : 'b-none'}">${isTransfer ? '📲 โอน/พร้อมเพย์' : '🚚 COD'}</span>
@@ -8425,7 +8428,7 @@
             <td>
               <strong style="font-size:0.78rem;">${esc(o.customer_name)}</strong>
               <div style="font-size:0.7rem; color:var(--ink-500);">${esc(o.customer_phone)}</div>
-              <div style="font-size:0.7rem; color:var(--ink-500); margin-top:2px;">${esc(o.package_name)} (${o.bottles} ขวด)</div>
+              <div style="font-size:0.7rem; color:var(--ink-500); margin-top:2px;">${esc(o.package_name)} (${o.bottles} กล่อง)</div>
             </td>
             <td>
               ${orderStatusBadge(o.order_status)}
@@ -8445,7 +8448,7 @@
         tfoot.innerHTML = `
           <tr>
             <td colspan="2">รวมทั้งหมด (${rows.length} รายการ)</td>
-            <td colspan="2">รวม ${sumBottles} ขวด</td>
+            <td colspan="2">รวม ${sumBottles} กล่อง</td>
             <td style="text-align:right;">${fmtBaht(sumComm)}</td>
             <td></td>
           </tr>

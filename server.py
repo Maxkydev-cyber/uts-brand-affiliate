@@ -34,7 +34,7 @@ DISCOUNT_PER_BOTTLE = 100
 COMMISSION_PER_BOTTLE = 100
 AUTH_SALT = "synergy-pabop-2026"
 DEFAULT_ADMIN_USER = "admin"
-DEFAULT_ADMIN_HASH = "bc7c3e8c18782d241a3825fa7197ba92c597b619e150c354c0fc39e6b01935cc"
+DEFAULT_ADMIN_HASH = "ed5d72c1959ccb2a606f1f6791e5ed88e2f444ef47a7069c1cdabb953d891d92"
 SESSION_COOKIE = "synergy_admin_session"
 MEMBER_SESSION_COOKIE = "synergy_member_session"
 ADMIN_SESSION_TTL_SECONDS = 30 * 60  # 30 minutes idle timeout (OWASP Admin standard)
@@ -730,7 +730,7 @@ STAMP_TARGET = 10
 
 
 def _enrich_product_item(p, idx, default_cats):
-    fallback_imgs = ["assets/images/products/syn-biota-14.png", "300526_0.jpg", "300786_0.jpg", "300787_0.jpg", "300785_0.jpg"]
+    fallback_imgs = ["assets/images/products/syn-biota-14.png", "assets/images/products/lutein-complex-plus.png", "assets/images/products/calsea.png", "assets/images/products/pure-collagen-tripeptide.png", "assets/images/products/dee-nigh.png"]
     bottles = max(1, int(p.get("bottles") or 1))
     price = max(0, int(p.get("price") or 0))
     compare_price = max(0, int(p.get("comparePrice") or 0))
@@ -753,7 +753,7 @@ def _enrich_product_item(p, idx, default_cats):
         "sku": sku,
         "category": cat,
         "bottles": bottles,
-        "unitLabel": str(p.get("unitLabel") or f"{bottles} ชิ้น/ขวด").strip(),
+        "unitLabel": str(p.get("unitLabel") or f"{bottles} กล่อง").strip(),
         "name": str(p.get("name") or f"สินค้า #{idx + 1}").strip(),
         "sub": str(p.get("sub") or "").strip(),
         "price": price,
@@ -2243,7 +2243,7 @@ class ReferralHandler(SimpleHTTPRequestHandler):
                     status = "active"
                 name = str(p.get("name") or f"สินค้า #{idx + 1}").strip()
                 sub = str(p.get("sub") or "").strip()
-                unit_label = str(p.get("unitLabel") or f"{bottles} ชิ้น/ขวด").strip()
+                unit_label = str(p.get("unitLabel") or f"{bottles} กล่อง").strip()
                 badge = str(p.get("badge") or "").strip()
                 image = str(p.get("image") or "").strip() or "assets/images/products/syn-biota-14.png"
                 category = str(p.get("category") or active_cats[0]).strip()
@@ -2548,20 +2548,34 @@ class ReferralHandler(SimpleHTTPRequestHandler):
         settings = load_settings(conn)
         disc_rate = int(settings.get("discountPerBottle", DISCOUNT_PER_BOTTLE))
         comm_rate = int(settings.get("commissionPerBottle", COMMISSION_PER_BOTTLE))
-        prod_id = str(payload.get("productId") or "").strip()
+        prod_id = str(payload.get("productId") or payload.get("packageId") or "").strip()
         matched_pkg = None
         for pkg in settings.get("packages", []):
             if (prod_id and pkg.get("id") == prod_id) or (pkg.get("name") == product):
                 matched_pkg = pkg
                 break
 
+        matched_bundle = None
+        if matched_pkg is not None:
+            for bopt in (matched_pkg.get("bundleOptions") or []):
+                if int(bopt.get("qty") or 0) == bottles:
+                    matched_bundle = bopt
+                    break
+
+        pkg_base_units = max(1, int((matched_pkg or {}).get("bottles") or 1))
+        unit_mult = max(1, round(bottles / pkg_base_units))
+
         if ref_code and not self_ref_blocked:
-            if matched_pkg is not None and matched_pkg.get("discountBaht") is not None:
-                discount = max(0, int(matched_pkg.get("discountBaht") or 0))
+            if matched_bundle is not None and matched_bundle.get("discount_baht") is not None:
+                discount = max(0, int(matched_bundle.get("discount_baht") or 0))
+            elif matched_pkg is not None and matched_pkg.get("discountBaht") is not None:
+                discount = max(0, int(matched_pkg.get("discountBaht") or 0) * unit_mult)
             else:
                 discount = bottles * disc_rate
-            if matched_pkg is not None and matched_pkg.get("commissionBaht") is not None:
-                commission = max(0, int(matched_pkg.get("commissionBaht") or 0))
+            if matched_bundle is not None and matched_bundle.get("commission_baht") is not None:
+                commission = max(0, int(matched_bundle.get("commission_baht") or 0))
+            elif matched_pkg is not None and matched_pkg.get("commissionBaht") is not None:
+                commission = max(0, int(matched_pkg.get("commissionBaht") or 0) * unit_mult)
             else:
                 commission = bottles * comm_rate
             comm_status = "pending" if commission > 0 else "none"
@@ -2573,11 +2587,13 @@ class ReferralHandler(SimpleHTTPRequestHandler):
         order_id = f"ORD-{int(time.time() * 1000) % 1000000:06d}"
         created_at = now_iso()
 
-        # Per-SKU manual loyalty points (credited upon delivery)
-        if matched_pkg is not None and matched_pkg.get("pointsEarn") is not None:
-            points_earned = max(0, int(matched_pkg.get("pointsEarn") or 0))
+        # Per-SKU manual loyalty points (bundle-aware, credited upon delivery)
+        if matched_bundle is not None and matched_bundle.get("points_earn") is not None:
+            points_earned = max(0, int(matched_bundle.get("points_earn") or 0))
+        elif matched_pkg is not None and matched_pkg.get("pointsEarn") is not None:
+            points_earned = max(0, int(matched_pkg.get("pointsEarn") or 0) * unit_mult)
         else:
-            points_earned = bottles * 240
+            points_earned = bottles * 120
 
         # Optional Points Voucher redemption at checkout (20 แต้ม = 1 บาท)
         voucher_code = str(payload.get("voucherCode") or "").strip().upper()

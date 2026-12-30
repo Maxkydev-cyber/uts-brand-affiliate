@@ -331,25 +331,51 @@
     .hero-eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 6px 15px;
+      gap: 9px;
+      padding: 8px 18px;
       border-radius: 999px;
-      background: linear-gradient(90deg, rgba(212, 169, 72, 0.2), rgba(255, 255, 255, 0.07));
-      border: 1px solid rgba(231, 203, 130, 0.58);
-      color: #FCE9B2;
-      font-size: 12px;
+      background: linear-gradient(110deg, rgba(255, 228, 148, 0.26) 0%, rgba(12, 33, 82, 0.72) 55%, rgba(255, 228, 148, 0.24) 100%);
+      border: 1.5px solid #FFE494;
+      color: #FFFFFF;
+      font-family: 'Prompt', sans-serif;
+      font-size: 12.5px;
       font-weight: 600;
-      margin-bottom: 14px;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+      margin-bottom: 16px;
+      backdrop-filter: blur(12px);
+      box-shadow: inset 0 1px 0 rgba(255, 252, 232, 0.75), 0 0 28px rgba(255, 224, 130, 0.28), 0 10px 24px rgba(0, 0, 0, 0.26);
+    }
+    .hero-eyebrow .eyebrow-gem {
+      display: inline-grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #FFF6CE 0%, #F0C654 100%);
+      color: #071535;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
     }
     .hero-serif-kicker {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
-      font-size: 19px;
-      color: #E7CB82;
-      margin-bottom: 4px;
-      letter-spacing: 0.06em;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Prompt', 'Noto Sans Thai', sans-serif;
+      font-style: normal;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: #FFF6CC;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      margin-bottom: 10px;
+      letter-spacing: 0.14em;
+    }
+    .hero-serif-kicker::after {
+      content: '';
+      height: 2px;
+      width: 56px;
+      background: linear-gradient(90deg, #FFE494 0%, transparent 100%);
+      display: inline-block;
     }
     .hero h1 {
       margin: 0 0 14px;
@@ -359,9 +385,10 @@
       color: #FFFFFF;
     }
     .hero h1 .gold-grad {
-      background: linear-gradient(90deg, #FFF7DA 0%, #F2D382 48%, #C99B3B 100%);
+      background: linear-gradient(90deg, #FFFFFF 0%, #FFF3B8 42%, #FAD46B 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(250, 212, 107, 0.28));
     }
     .hero-sub {
       margin: 0 0 20px;
@@ -408,26 +435,26 @@
     .hero-prestige-text strong {
       display: block;
       font-family: 'Prompt', sans-serif;
-      font-size: 13.5px;
-      color: #FCE9B2;
+      font-size: 14px;
+      color: #FFF4C2;
       line-height: 1.3;
     }
     .hero-prestige-text span {
       display: block;
       font-size: 12px;
-      color: #D5E2F5;
+      color: #E8F0FC;
       margin-top: 2px;
     }
     .hero-prestige-pill {
       margin-left: auto;
-      padding: 6px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(252, 233, 178, 0.16);
-      border: 1px solid rgba(252, 233, 178, 0.5);
-      color: #FCE9B2;
+      background: linear-gradient(135deg, #FFF2BD 0%, #F0C95F 100%);
+      border: 1px solid #FFF8DC;
+      color: #071535;
       font-family: 'Prompt', sans-serif;
       font-size: 11.5px;
-      font-weight: 600;
+      font-weight: 700;
       white-space: nowrap;
       flex-shrink: 0;
     }
@@ -437,11 +464,11 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
       padding-top: 16px;
-      border-top: 1px solid rgba(231, 203, 130, 0.24);
+      border-top: 1px solid rgba(255, 226, 138, 0.32);
     }
     .hero-trust-item {
-      background: rgba(255, 255, 255, 0.065);
-      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 226, 138, 0.3);
       border-radius: 14px;
       padding: 10px 12px;
       backdrop-filter: blur(8px);
@@ -449,11 +476,11 @@
     .hero-trust-item strong {
       display: block;
       font-family: 'Prompt', sans-serif;
-      font-size: 14px;
-      color: #FBE6AE;
+      font-size: 14.5px;
+      color: #FFF4C2;
       font-weight: 700;
     }
-    .hero-trust-item span { font-size: 11.5px; color: #CBD5E1; }
+    .hero-trust-item span { font-size: 11.5px; color: #E2ECFA; }
 
     /* Hero Right: Flagship 3D Stage + Curated Pedestals */
     .hero-showcase {
@@ -476,9 +503,9 @@
     }
     .showcase-head .label {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 16.5px;
+      font-size: 17px;
       font-weight: 700;
-      color: #FCE9B2;
+      color: #FFF4C2;
       letter-spacing: 0.1em;
       text-transform: uppercase;
     }
@@ -1599,7 +1626,7 @@
       <div class="nav-actions">
         <a href="member.html" class="nav-pill-link"><span>👤</span><span>สมาชิก<span class="lbl-long">/ตัวแทน</span></span></a>
         <a href="admin.html" class="nav-pill-link hide-xs"><span>⚙️</span><span>หลังบ้าน</span></a>
-        <a href="#order" class="btn-primary" style="padding:9px 18px;font-size:13px;">🛒 สั่งซื้อ</a>
+        <a href="#catalog" class="btn-primary" style="padding:9px 18px;font-size:13px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1.5"/><circle cx="20" cy="21" r="1.5"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span>สั่งซื้อ</span></a>
       </div>
     </div>
   </header>
@@ -1610,8 +1637,8 @@
       <div class="hero-grid">
         <div>
           <div class="hero-eyebrow" id="heroGoalBadge">
-            <span>🛡️</span>
-            <span>Official Affiliate Store • เลข อย. ครบทั้ง 14 สูตร</span>
+            <span class="eyebrow-gem">✦</span>
+            <span>Official Affiliate Store • <strong style="color:#FFF2B2;">เลข อย. ครบทั้ง 14 สูตร</strong></span>
           </div>
           <div class="hero-serif-kicker">Pharmacist-Formulated Wellness Collection</div>
           <h1 id="heroHeadline">
@@ -2245,6 +2272,7 @@
       function readRouteParams() {
         const url = new URL(window.location.href);
         const qRef = url.searchParams.get('ref');
+        const qBy = (url.searchParams.get('by') || '').trim();
         const qGoal = url.searchParams.get('goal');
         const pathMatchGoal = window.location.pathname.match(/\/c\/([a-z0-9-]+)/i);
         const pathMatchGo = window.location.pathname.match(/\/go\/([a-z0-9_-]+)/i);
@@ -2254,7 +2282,14 @@
           activeRefCode = foundRef;
           localStorage.setItem('uts_ref_code', foundRef);
           const refRec = window.SynergyDemoStore.lookupReferrer ? window.SynergyDemoStore.lookupReferrer(foundRef) : null;
-          activeRefOwner = (refRec && refRec.name) ? refRec.name : (foundRef === 'UTS-SOMCHAI' ? 'คุณสมชาย ใจดี' : `พาร์ทเนอร์ ${foundRef}`);
+          activeRefOwner = qBy || (refRec && refRec.name) || (foundRef === 'UTS-SOMCHAI' ? 'คุณสมชาย ใจดี' : `พาร์ทเนอร์ ${foundRef}`);
+          // Also resolve latest partner name from live backend when running on server.py
+          fetch(`/api/referrers/${encodeURIComponent(foundRef)}`).then((r) => r.ok ? r.json() : null).then((d) => {
+            if (d && d.ok && d.referrer && d.referrer.name) {
+              activeRefOwner = d.referrer.name;
+              renderTopAffiliateBar();
+            }
+          }).catch(() => {});
         }
 
         const foundGoal = (qGoal || (pathMatchGoal && pathMatchGoal[1]) || '').trim().toLowerCase();
@@ -2702,8 +2737,10 @@
         }
         const payload = {
           product: `${st.p.nameTh || st.p.name} (${st.p.nameEn || st.p.sku})`,
-          packageName: `${st.p.nameTh} • ${st.b.label} × ${st.qty}`,
+          productId: st.p.id,
           packageId: st.p.id,
+          package: `${st.p.nameTh} • ${st.b.label} × ${st.qty} • ฿${st.subtotal.toLocaleString('th-TH')}`,
+          packageName: `${st.p.nameTh} • ${st.b.label} × ${st.qty} • ฿${st.subtotal.toLocaleString('th-TH')}`,
           bottles: st.b.qty * st.qty,
           unitPrice: st.b.price,
           totalPrice: st.subtotal,
@@ -2712,9 +2749,11 @@
           customerAddress,
           paymentMethod: selectedPayMethod === 'cod' ? 'เก็บเงินปลายทาง (COD)' : 'โอนผ่าน PromptPay QR',
           referralCode: st.refCode,
+          voucherCode: (document.getElementById('pointsVoucherInput').value || '').trim().toUpperCase(),
           voucherCodeUsed: (document.getElementById('pointsVoucherInput').value || '').trim().toUpperCase(),
           paymentSlipData: uploadedSlipData,
           paymentSlipName: uploadedSlipName,
+          slipRawHash: uploadedSlipGuard ? uploadedSlipGuard.sha256 : '',
           slipSha256: uploadedSlipGuard ? uploadedSlipGuard.sha256 : '',
           slipTransRef: uploadedSlipGuard ? uploadedSlipGuard.transRef : '',
           slipSendingBank: uploadedSlipGuard ? uploadedSlipGuard.sendingBank : '',
@@ -2740,17 +2779,19 @@
           return;
         }
         const ord = res.order || {};
+        const createdId = res.orderId || ord.order_id || ord.orderId || 'UTS-NEW';
+        const isSelfRefBlocked = Boolean(res.selfReferralBlocked || ord.self_referral_blocked);
         document.getElementById('orderSuccessBody').innerHTML = `
           <div style="text-align:center;margin-bottom:16px;">
             <div style="width:56px;height:56px;border-radius:999px;background:var(--health-green-soft);color:var(--health-green);display:grid;place-items:center;font-size:28px;margin:0 auto 10px;">✓</div>
-            <h4 style="margin:0;font-family:'Prompt',sans-serif;font-size:19px;color:var(--green-950);">เลขที่คำสั่งซื้อ ${ord.order_id || ord.orderId || 'UTS-NEW'}</h4>
+            <h4 style="margin:0;font-family:'Prompt',sans-serif;font-size:19px;color:var(--green-950);">เลขที่คำสั่งซื้อ ${createdId}</h4>
             <p style="margin:4px 0 0;font-size:13.5px;color:var(--ink-soft);">บันทึกข้อมูลเข้าสู่ระบบ UTS Affiliate เรียบร้อยแล้ว</p>
           </div>
           <div style="background:var(--cream);border:1px solid var(--border);border-radius:14px;padding:14px;font-size:13.5px;margin-bottom:16px;">
             <div><strong>สินค้า:</strong> ${payload.packageName}</div>
             <div><strong>ผู้รับ:</strong> ${customerName} (${customerPhone})</div>
             <div><strong>ยอดสุทธิ:</strong> ฿${st.netTotal.toLocaleString('th-TH')} (${payload.paymentMethod})</div>
-            ${ord.self_referral_blocked ? `<div style="color:#B91C1C;margin-top:6px;">⚠️ ตรวจพบการใช้โค้ดแนะนำของตนเอง ระบบจึงงดส่วนลดและค่าคอมมิชชั่นตามเงื่อนไข</div>` : ''}
+            ${isSelfRefBlocked ? `<div style="color:#B91C1C;margin-top:6px;">⚠️ ตรวจพบการใช้โค้ดแนะนำของตนเอง ระบบจึงงดส่วนลดและค่าคอมมิชชั่นตามเงื่อนไข</div>` : ''}
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <a href="member.html#orders" class="btn-primary" style="flex:1;">ดูสถานะออเดอร์ในพอร์ทัลสมาชิก</a>
