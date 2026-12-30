@@ -341,6 +341,7 @@
     }
     .btn-line:hover { filter: brightness(1.05); transform: translateY(-1px); }
 
+    #catalog, #referral, #trust, #faq { scroll-margin-top: 84px; }
     /* ===== 3. LUXURY CLINICAL SAPPHIRE HERO (FLAGSHIP EDITION) ===== */
     .hero {
       position: relative;
@@ -2271,7 +2272,7 @@
   <script src="promptpay-qr.js"></script>
   <script src="slip-guard.js"></script>
   <script src="line-plugin.js"></script>
-  <script src="voucher-card.js?v=20261231a"></script>
+  <script src="voucher-card.js?v=20261231b"></script>
   <script src="demo-store.js?v=20261231a"></script>
   <script>
     (function () {
@@ -2700,8 +2701,9 @@
         document.getElementById('generatedRefLink').value = link;
 
         const goalProduct = goal === 'all' ? products[0] : (products.find((p) => p.goalSlug === goal) || products[0]);
+        let renderPromise = Promise.resolve();
         if (window.SynergyVoucherCard) {
-          window.SynergyVoucherCard.renderToCanvas(document.getElementById('vipVoucherCanvas'), {
+          renderPromise = window.SynergyVoucherCard.renderToCanvas(document.getElementById('vipVoucherCanvas'), {
             owner: name,
             code,
             discountPerBottle: goalProduct ? goalProduct.discountBaht : 50,
@@ -2710,7 +2712,7 @@
             imageSrc: goalProduct ? goalProduct.image : 'assets/images/products/syn-biota-14.png'
           });
         }
-        return { name, phone, code, link };
+        return { name, phone, code, link, renderPromise };
       }
 
       async function bindMemberAutoFill() {
@@ -2896,15 +2898,17 @@
         catch { showToast('กรุณาคัดลอกจากช่องลิงก์'); }
       });
 
-      document.getElementById('downloadVoucherBtn').addEventListener('click', () => {
+      document.getElementById('downloadVoucherBtn').addEventListener('click', async () => {
         const info = updateVoucherPreview();
-        window.SynergyVoucherCard.downloadCanvas(document.getElementById('vipVoucherCanvas'), info.code);
-        showToast('กำลังดาวน์โหลดการ์ด VIP PNG ความละเอียด HD');
+        if (info.renderPromise) await info.renderPromise;
+        await window.SynergyVoucherCard.downloadCanvas(document.getElementById('vipVoucherCanvas'), info.code);
+        showToast('ดาวน์โหลดการ์ด VIP PNG ความละเอียด HD เรียบร้อยแล้ว ✓');
       });
 
-      document.getElementById('shareVoucherLineBtn').addEventListener('click', () => {
+      document.getElementById('shareVoucherLineBtn').addEventListener('click', async () => {
         const info = updateVoucherPreview();
-        window.SynergyVoucherCard.shareCardToLine(document.getElementById('vipVoucherCanvas'), {
+        if (info.renderPromise) await info.renderPromise;
+        await window.SynergyVoucherCard.shareCardToLine(document.getElementById('vipVoucherCanvas'), {
           code: info.code,
           message: `🎁 สิทธิ์ส่วนลดพิเศษ UTS Brand จาก ${info.name}\nใช้รหัส ${info.code} รับส่วนลดเพิ่มทันที:\n${info.link}`,
           onToast: showToast

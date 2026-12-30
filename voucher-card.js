@@ -40,7 +40,7 @@ window.SynergyVoucherCard = (function () {
     const productTitle = String(opts.productTitle || 'UTS Brand 14 สูตรเฉพาะทาง').trim();
     const fdaTag = String(opts.fdaTag || 'มาตรฐาน GHPs • HACCP • อย. ครบทุกสูตร').trim();
 
-    function drawFittedText(text, x, y, maxW, weight, startSize, family = '"Prompt", "Noto Sans Thai", sans-serif') {
+    function drawFittedText(ctx, text, x, y, maxW, weight, startSize, family = '"Prompt", "Noto Sans Thai", sans-serif') {
       let sz = startSize;
       ctx.font = `${weight} ${sz}px ${family}`;
       while (sz > 13 && ctx.measureText(text).width > maxW) {
@@ -52,20 +52,28 @@ window.SynergyVoucherCard = (function () {
 
     const W = 1200;
     const H = 675;
-    canvas.width = W;
-    canvas.height = H;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    const renderSeq = (canvas._utsRenderSeq || 0) + 1;
+    canvas._utsRenderSeq = renderSeq;
 
-    try {
-      if (document.fonts && document.fonts.ready) {
-        await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 800))]);
-      }
-    } catch { /* ignore */ }
+    const doRender = (async () => {
+      try {
+        if (document.fonts && document.fonts.ready) {
+          await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 800))]);
+        }
+      } catch { /* ignore */ }
 
-    const img = await loadProductImage(opts.imageSrc || 'assets/images/products/syn-biota-14.png');
+      const img = await loadProductImage(opts.imageSrc || 'assets/images/products/syn-biota-14.png');
 
-    // 1. Clean Clinical Royal Navy Background
+      // Abort if a newer render started while we were awaiting fonts/image
+      if (canvas._utsRenderSeq !== renderSeq) return;
+
+      // Only resize if dimensions differ (resizing wipes the canvas; we always repaint the full opaque card right after)
+      if (canvas.width !== W) canvas.width = W;
+      if (canvas.height !== H) canvas.height = H;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      // 1. Clean Clinical Royal Navy Background
     const bgGrad = ctx.createLinearGradient(0, 0, W, H);
     bgGrad.addColorStop(0, '#071535');
     bgGrad.addColorStop(0.5, '#133175');
@@ -172,7 +180,7 @@ window.SynergyVoucherCard = (function () {
     ctx.lineWidth = 1;
     ctx.stroke();
     ctx.fillStyle = '#EFF6FF';
-    drawFittedText(fdaTag, 230, 524, 316, '600', 15);
+    drawFittedText(ctx, fdaTag, 230, 524, 316, '600', 15);
     ctx.restore();
 
     // Right Column
@@ -192,17 +200,17 @@ window.SynergyVoucherCard = (function () {
 
     ctx.fillStyle = '#E0EEFF';
     const inviterText = `แนะนำโดย ${owner}`;
-    drawFittedText(inviterText, rx, 160, rw, '600', 25);
+    drawFittedText(ctx, inviterText, rx, 160, rw, '600', 25);
 
     const goldTextGrad = ctx.createLinearGradient(rx, 175, rx, 275);
     goldTextGrad.addColorStop(0, '#FFF8DC');
     goldTextGrad.addColorStop(0.5, '#F5D278');
     goldTextGrad.addColorStop(1, '#C9972C');
     ctx.fillStyle = goldTextGrad;
-    drawFittedText(`ลดเพิ่ม ฿${discount.toLocaleString('th-TH')} / กล่อง`, rx, 240, rw, '800', 58);
+    drawFittedText(ctx, `ลดเพิ่ม ฿${discount.toLocaleString('th-TH')} / กล่อง`, rx, 240, rw, '800', 58);
 
     ctx.fillStyle = '#93C5FD';
-    drawFittedText(`${productTitle} • เซต 3 กล่อง ลดสูงสุด ฿${maxDisc.toLocaleString('th-TH')}`, rx, 290, rw, '600', 20);
+    drawFittedText(ctx, `${productTitle} • เซต 3 กล่อง ลดสูงสุด ฿${maxDisc.toLocaleString('th-TH')}`, rx, 290, rw, '600', 20);
 
     // Code Ticket Box
     const boxY = 324, boxH = 128;
@@ -216,10 +224,10 @@ window.SynergyVoucherCard = (function () {
     ctx.setLineDash([]);
 
     ctx.fillStyle = '#BFDBFE';
-    drawFittedText('รหัสผู้แนะนำ (รับราคาสมาชิก + ส่วนลดพิเศษอัตโนมัติ)', rx + 24, boxY + 38, rw - 216, '600', 16);
+    drawFittedText(ctx, 'รหัสผู้แนะนำ (รับราคาสมาชิก + ส่วนลดพิเศษอัตโนมัติ)', rx + 24, boxY + 38, rw - 216, '600', 16);
 
     ctx.fillStyle = '#FFE599';
-    drawFittedText(code, rx + 24, boxY + 96, rw - 216, '800', 44, '"Prompt", monospace');
+    drawFittedText(ctx, code, rx + 24, boxY + 96, rw - 216, '800', 44, '"Prompt", monospace');
 
     roundRectPath(ctx, rx + rw - 178, boxY + 38, 154, 52, 12);
     ctx.fillStyle = goldStroke;
@@ -231,13 +239,13 @@ window.SynergyVoucherCard = (function () {
 
     ctx.textAlign = 'left';
     ctx.fillStyle = '#DBEAFE';
-    drawFittedText('✓ พัฒนาสูตรโดยทีมเภสัชกร • โรงงานมาตรฐาน GHPs / HACCP', rx, 502, rw, '500', 16);
-    drawFittedText('✓ บจก. ยูทีเอส โปรดัก อินเตอร์ กรุ๊ป • จำสิทธิ์พาร์ทเนอร์นาน 30 วัน', rx, 532, rw, '500', 16);
+    drawFittedText(ctx, '✓ พัฒนาสูตรโดยทีมเภสัชกร • โรงงานมาตรฐาน GHPs / HACCP', rx, 502, rw, '500', 16);
+    drawFittedText(ctx, '✓ บจก. ยูทีเอส โปรดัก อินเตอร์ กรุ๊ป • จำสิทธิ์พาร์ทเนอร์นาน 30 วัน', rx, 532, rw, '500', 16);
 
     ctx.fillStyle = 'rgba(219, 234, 254, 0.25)';
     ctx.fillRect(rx, 558, rw, 1.5);
     ctx.fillStyle = '#93C5FD';
-    drawFittedText('ผลิตภัณฑ์เสริมอาหาร ไม่มีผลในการป้องกันหรือรักษาโรค • สั่งซื้อผ่านลิงก์รับส่วนลดทันที', rx, 592, rw, '500', 14);
+    drawFittedText(ctx, 'ผลิตภัณฑ์เสริมอาหาร ไม่มีผลในการป้องกันหรือรักษาโรค • สั่งซื้อผ่านลิงก์รับส่วนลดทันที', rx, 592, rw, '500', 14);
     ctx.restore();
 
     // Ticket Side Notches
@@ -252,6 +260,10 @@ window.SynergyVoucherCard = (function () {
       ctx.stroke();
       ctx.restore();
     });
+    })();
+
+    canvas._utsRenderPromise = doRender;
+    return doRender;
   }
 
   function isInAppBrowser() {
@@ -332,9 +344,13 @@ window.SynergyVoucherCard = (function () {
     }
   }
 
-  function downloadCanvas(canvas, code) {
+  async function downloadCanvas(canvas, code) {
     if (!canvas) return false;
     try {
+      // Always wait for any in-flight render so we NEVER export a blank/white canvas
+      if (canvas._utsRenderPromise) {
+        try { await canvas._utsRenderPromise; } catch { /* ignore */ }
+      }
       const safeCode = String(code || 'UTSBRAND').toUpperCase();
       const dataUrl = canvas.toDataURL('image/png');
 
@@ -344,23 +360,26 @@ window.SynergyVoucherCard = (function () {
         return true;
       }
 
-      // Standard browsers (Chrome / Safari / Edge / Firefox): prefer Blob URL download for high reliability
+      // Standard browsers (Chrome / Brave / Safari / Edge / Firefox): prefer Blob URL download for high reliability
       if (canvas.toBlob) {
-        canvas.toBlob((blob) => {
-          if (!blob) {
-            openInAppSaveModal(dataUrl, safeCode, canvas);
-            return;
-          }
-          const blobUrl = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = blobUrl;
-          a.download = `UTS-VIP-Voucher-${safeCode}.png`;
-          document.body.appendChild(a);
-          a.click();
-          setTimeout(() => a.remove(), 200);
-          setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
-        }, 'image/png');
-        return true;
+        return await new Promise((resolve) => {
+          canvas.toBlob((blob) => {
+            if (!blob || blob.size < 2048) {
+              openInAppSaveModal(dataUrl, safeCode, canvas);
+              resolve(true);
+              return;
+            }
+            const blobUrl = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = blobUrl;
+            a.download = `UTS-VIP-Voucher-${safeCode}.png`;
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => a.remove(), 200);
+            setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+            resolve(true);
+          }, 'image/png');
+        });
       }
 
       const a = document.createElement('a');
@@ -368,7 +387,7 @@ window.SynergyVoucherCard = (function () {
       a.download = `UTS-VIP-Voucher-${safeCode}.png`;
       document.body.appendChild(a);
       a.click();
-      a.remove();
+      setTimeout(() => a.remove(), 200);
       return true;
     } catch {
       return false;
@@ -376,6 +395,9 @@ window.SynergyVoucherCard = (function () {
   }
 
   async function shareCardToLine(canvas, { code, message, onToast }) {
+    if (canvas && canvas._utsRenderPromise) {
+      try { await canvas._utsRenderPromise; } catch { /* ignore */ }
+    }
     if (canvas && navigator.share && navigator.canShare) {
       try {
         const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));

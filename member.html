@@ -1409,7 +1409,7 @@
   <script src="demo-store.js?v=20261231a"></script>
   <script src="theme-engine.js"></script>
   <script src="line-plugin.js"></script>
-  <script src="voucher-card.js?v=20261231a"></script>
+  <script src="voucher-card.js?v=20261231b"></script>
   <script>
     let memberServerAvailable = false;
     let memberPayload = null;
@@ -2031,10 +2031,10 @@
       window.open(`https://line.me/R/msg/text/?${encodeURIComponent(getShareText())}`, '_blank', 'noopener,noreferrer');
     });
 
-    document.getElementById('mDownloadVoucherBtn').addEventListener('click', () => {
+    document.getElementById('mDownloadVoucherBtn').addEventListener('click', async () => {
       const mVoucherCanvas = document.getElementById('memberVoucherCanvas');
-      const code = memberPayload && memberPayload.member ? memberPayload.member.referralCode : 'SYNERGY';
-      if (window.SynergyVoucherCard && window.SynergyVoucherCard.downloadCanvas(mVoucherCanvas, code)) {
+      const code = memberPayload && memberPayload.member ? memberPayload.member.referralCode : 'UTSBRAND';
+      if (window.SynergyVoucherCard && await window.SynergyVoucherCard.downloadCanvas(mVoucherCanvas, code)) {
         showToast(`บันทึกภาพการ์ด VIP Voucher (${code}) เรียบร้อย! ส่งให้เพื่อนใน LINE ได้เลยครับ`);
       }
     });
