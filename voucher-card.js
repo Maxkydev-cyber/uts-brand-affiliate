@@ -37,8 +37,18 @@ window.SynergyVoucherCard = (function () {
     const code = String(opts.code || 'UTS-PARTNER1').trim().toUpperCase();
     const discount = Math.max(0, Number(opts.discountPerBottle ?? 50) || 50);
     const maxDisc = discount * 3;
-    const productTitle = String(opts.productTitle || 'UTS Brand 14 สูตรเฉพาะทาง • พัฒนาโดยทีมเภสัชกร').trim();
+    const productTitle = String(opts.productTitle || 'UTS Brand 14 สูตรเฉพาะทาง').trim();
     const fdaTag = String(opts.fdaTag || 'มาตรฐาน GHPs • HACCP • อย. ครบทุกสูตร').trim();
+
+    function drawFittedText(text, x, y, maxW, weight, startSize, family = '"Prompt", "Noto Sans Thai", sans-serif') {
+      let sz = startSize;
+      ctx.font = `${weight} ${sz}px ${family}`;
+      while (sz > 13 && ctx.measureText(text).width > maxW) {
+        sz -= 1;
+        ctx.font = `${weight} ${sz}px ${family}`;
+      }
+      ctx.fillText(text, x, y, maxW);
+    }
 
     const W = 1200;
     const H = 675;
@@ -162,13 +172,12 @@ window.SynergyVoucherCard = (function () {
     ctx.lineWidth = 1;
     ctx.stroke();
     ctx.fillStyle = '#EFF6FF';
-    ctx.font = '600 15px "Prompt", "Noto Sans Thai", sans-serif';
-    ctx.fillText(fdaTag, 230, 524);
+    drawFittedText(fdaTag, 230, 524, 316, '600', 15);
     ctx.restore();
 
     // Right Column
     const rx = 476;
-    const rw = W - rx - 66;
+    const rw = W - rx - 72;
     ctx.save();
     roundRectPath(ctx, rx, 72, 415, 40, 20);
     ctx.fillStyle = 'rgba(247, 220, 145, 0.16)';
@@ -179,24 +188,21 @@ window.SynergyVoucherCard = (function () {
     ctx.fillStyle = '#FCE6A6';
     ctx.font = '700 15px "Prompt", "Noto Sans Thai", sans-serif';
     ctx.textAlign = 'left';
-    ctx.fillText('✦  UTS PRIVILEGE VOUCHER • สิทธิ์ส่วนลดพาร์ทเนอร์  ✦', rx + 18, 98);
+    ctx.fillText('✦  UTS PRIVILEGE VOUCHER • สิทธิ์ส่วนลดพาร์ทเนอร์  ✦', rx + 18, 98, 380);
 
     ctx.fillStyle = '#E0EEFF';
-    ctx.font = '600 25px "Prompt", "Noto Sans Thai", sans-serif';
     const inviterText = `แนะนำโดย ${owner}`;
-    ctx.fillText(inviterText.length > 34 ? `${inviterText.slice(0, 33)}…` : inviterText, rx, 160);
+    drawFittedText(inviterText, rx, 160, rw, '600', 25);
 
     const goldTextGrad = ctx.createLinearGradient(rx, 175, rx, 275);
     goldTextGrad.addColorStop(0, '#FFF8DC');
     goldTextGrad.addColorStop(0.5, '#F5D278');
     goldTextGrad.addColorStop(1, '#C9972C');
     ctx.fillStyle = goldTextGrad;
-    ctx.font = '800 58px "Prompt", "Noto Sans Thai", sans-serif';
-    ctx.fillText(`ลดเพิ่ม ฿${discount.toLocaleString('th-TH')} / กล่อง`, rx, 240);
+    drawFittedText(`ลดเพิ่ม ฿${discount.toLocaleString('th-TH')} / กล่อง`, rx, 240, rw, '800', 58);
 
     ctx.fillStyle = '#93C5FD';
-    ctx.font = '600 20px "Prompt", "Noto Sans Thai", sans-serif';
-    ctx.fillText(`${productTitle} • เซต 3 กล่อง ลดสูงสุด ฿${maxDisc.toLocaleString('th-TH')}`, rx, 290);
+    drawFittedText(`${productTitle} • เซต 3 กล่อง ลดสูงสุด ฿${maxDisc.toLocaleString('th-TH')}`, rx, 290, rw, '600', 20);
 
     // Code Ticket Box
     const boxY = 324, boxH = 128;
@@ -210,12 +216,10 @@ window.SynergyVoucherCard = (function () {
     ctx.setLineDash([]);
 
     ctx.fillStyle = '#BFDBFE';
-    ctx.font = '600 16px "Prompt", "Noto Sans Thai", sans-serif';
-    ctx.fillText('รหัสผู้แนะนำ (รับราคาสมาชิก + ส่วนลดพิเศษอัตโนมัติ)', rx + 24, boxY + 38);
+    drawFittedText('รหัสผู้แนะนำ (รับราคาสมาชิก + ส่วนลดพิเศษอัตโนมัติ)', rx + 24, boxY + 38, rw - 216, '600', 16);
 
     ctx.fillStyle = '#FFE599';
-    ctx.font = '800 44px "Prompt", monospace';
-    ctx.fillText(code, rx + 24, boxY + 96);
+    drawFittedText(code, rx + 24, boxY + 96, rw - 216, '800', 44, '"Prompt", monospace');
 
     roundRectPath(ctx, rx + rw - 178, boxY + 38, 154, 52, 12);
     ctx.fillStyle = goldStroke;
@@ -227,15 +231,13 @@ window.SynergyVoucherCard = (function () {
 
     ctx.textAlign = 'left';
     ctx.fillStyle = '#DBEAFE';
-    ctx.font = '500 16px "Noto Sans Thai", sans-serif';
-    ctx.fillText('✓ พัฒนาสูตรโดยทีมเภสัชกร • โรงงานมาตรฐาน GHPs / HACCP', rx, 502);
-    ctx.fillText('✓ บจก. ยูทีเอส โปรดัก อินเตอร์ กรุ๊ป • จำสิทธิ์พาร์ทเนอร์นาน 30 วัน', rx, 532);
+    drawFittedText('✓ พัฒนาสูตรโดยทีมเภสัชกร • โรงงานมาตรฐาน GHPs / HACCP', rx, 502, rw, '500', 16);
+    drawFittedText('✓ บจก. ยูทีเอส โปรดัก อินเตอร์ กรุ๊ป • จำสิทธิ์พาร์ทเนอร์นาน 30 วัน', rx, 532, rw, '500', 16);
 
     ctx.fillStyle = 'rgba(219, 234, 254, 0.25)';
     ctx.fillRect(rx, 558, rw, 1.5);
     ctx.fillStyle = '#93C5FD';
-    ctx.font = '500 14px "Prompt", "Noto Sans Thai", sans-serif';
-    ctx.fillText('ผลิตภัณฑ์เสริมอาหาร ไม่มีผลในการป้องกันหรือรักษาโรค • สั่งซื้อผ่านลิงก์รับส่วนลดทันที', rx, 592);
+    drawFittedText('ผลิตภัณฑ์เสริมอาหาร ไม่มีผลในการป้องกันหรือรักษาโรค • สั่งซื้อผ่านลิงก์รับส่วนลดทันที', rx, 592, rw, '500', 14);
     ctx.restore();
 
     // Ticket Side Notches
