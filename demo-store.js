@@ -152,6 +152,35 @@ window.SynergyDemoStore = (function () {
             "checkReceiverAccount": true
         }
     },
+    "linePlugin": {
+        "enabled": true,
+        "oaChat": {
+            "enabled": true,
+            "oaId": "@kwd9624f",
+            "prefillTemplate": "สนใจ {product} ({bundle}) จากหมวด {goal}{refPart} ขอคำแนะนำเพิ่มเติมครับ"
+        },
+        "lineLogin": {
+            "enabled": true,
+            "channelId": "",
+            "channelSecret": "",
+            "callbackUrl": "",
+            "demoSandboxWhenNoKey": true
+        },
+        "liff": {
+            "enabled": false,
+            "liffId": "",
+            "autoBindProfile": true
+        },
+        "messagingApi": {
+            "enabled": false,
+            "channelAccessToken": "",
+            "adminTargetId": "",
+            "notifyNewOrder": true,
+            "notifySlipUploaded": true,
+            "notifyShipped": true,
+            "notifyCommissionPaid": true
+        }
+    },
     "categories": [
         "ลำไส้ & ขับถ่าย",
         "ภูมิคุ้มกัน & ฟื้นฟู",
@@ -924,6 +953,14 @@ window.SynergyDemoStore = (function () {
               ...((parsed.payment && parsed.payment.slipVerify) || {})
             }
           },
+          linePlugin: {
+            ...DEFAULT_SETTINGS.linePlugin,
+            ...(parsed.linePlugin && typeof parsed.linePlugin === 'object' ? parsed.linePlugin : {}),
+            oaChat: { ...DEFAULT_SETTINGS.linePlugin.oaChat, ...((parsed.linePlugin && parsed.linePlugin.oaChat) || {}) },
+            lineLogin: { ...DEFAULT_SETTINGS.linePlugin.lineLogin, ...((parsed.linePlugin && parsed.linePlugin.lineLogin) || {}) },
+            liff: { ...DEFAULT_SETTINGS.linePlugin.liff, ...((parsed.linePlugin && parsed.linePlugin.liff) || {}) },
+            messagingApi: { ...DEFAULT_SETTINGS.linePlugin.messagingApi, ...((parsed.linePlugin && parsed.linePlugin.messagingApi) || {}) }
+          },
           categories: cats,
           packages: (Array.isArray(parsed.packages) && parsed.packages.length >= 1)
             ? parsed.packages.map((p, idx) => ({
@@ -1003,6 +1040,31 @@ window.SynergyDemoStore = (function () {
           ...DEFAULT_SETTINGS.payment.slipVerify,
           ...((cur.payment && cur.payment.slipVerify) || {}),
           ...((next.payment && next.payment.slipVerify) || {})
+        }
+      },
+      linePlugin: {
+        ...DEFAULT_SETTINGS.linePlugin,
+        ...(cur.linePlugin || {}),
+        ...(next.linePlugin && typeof next.linePlugin === 'object' ? next.linePlugin : {}),
+        oaChat: {
+          ...DEFAULT_SETTINGS.linePlugin.oaChat,
+          ...((cur.linePlugin && cur.linePlugin.oaChat) || {}),
+          ...((next.linePlugin && next.linePlugin.oaChat) || {})
+        },
+        lineLogin: {
+          ...DEFAULT_SETTINGS.linePlugin.lineLogin,
+          ...((cur.linePlugin && cur.linePlugin.lineLogin) || {}),
+          ...((next.linePlugin && next.linePlugin.lineLogin) || {})
+        },
+        liff: {
+          ...DEFAULT_SETTINGS.linePlugin.liff,
+          ...((cur.linePlugin && cur.linePlugin.liff) || {}),
+          ...((next.linePlugin && next.linePlugin.liff) || {})
+        },
+        messagingApi: {
+          ...DEFAULT_SETTINGS.linePlugin.messagingApi,
+          ...((cur.linePlugin && cur.linePlugin.messagingApi) || {}),
+          ...((next.linePlugin && next.linePlugin.messagingApi) || {})
         }
       },
       categories: cats,

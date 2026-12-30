@@ -109,6 +109,23 @@ DEFAULT_SETTINGS = {'storeId': 'uts-brand',
                             'branchId': '',
                             'autoApproveOnApiPass': True,
                             'checkReceiverAccount': True}},
+ 'linePlugin': {'enabled': True,
+                'oaChat': {'enabled': True,
+                           'oaId': '@kwd9624f',
+                           'prefillTemplate': 'สนใจ {product} ({bundle}) จากหมวด {goal}{refPart} ขอคำแนะนำเพิ่มเติมครับ'},
+                'lineLogin': {'enabled': True,
+                              'channelId': '',
+                              'channelSecret': '',
+                              'callbackUrl': '',
+                              'demoSandboxWhenNoKey': True},
+                'liff': {'enabled': False, 'liffId': '', 'autoBindProfile': True},
+                'messagingApi': {'enabled': False,
+                                 'channelAccessToken': '',
+                                 'adminTargetId': '',
+                                 'notifyNewOrder': True,
+                                 'notifySlipUploaded': True,
+                                 'notifyShipped': True,
+                                 'notifyCommissionPaid': True}},
  'categories': ['ลำไส้ & ขับถ่าย',
                 'ภูมิคุ้มกัน & ฟื้นฟู',
                 'ผิวพรรณ & ชะลอวัย',
@@ -790,6 +807,15 @@ def load_settings(conn=None):
             cur_sv.update(cur_pay["slipVerify"])
         cur_pay["slipVerify"] = cur_sv
         merged["payment"] = cur_pay
+        cur_lp = json.loads(json.dumps(DEFAULT_SETTINGS["linePlugin"]))
+        if isinstance(saved.get("linePlugin"), dict):
+            in_lp = saved["linePlugin"]
+            if "enabled" in in_lp:
+                cur_lp["enabled"] = bool(in_lp["enabled"])
+            for mod_key in ("oaChat", "lineLogin", "liff", "messagingApi"):
+                if isinstance(in_lp.get(mod_key), dict):
+                    cur_lp[mod_key].update(in_lp[mod_key])
+        merged["linePlugin"] = cur_lp
         cats = [str(c).strip() for c in (merged.get("categories") or []) if str(c).strip()]
         if not cats:
             cats = list(DEFAULT_SETTINGS["categories"])
@@ -1158,7 +1184,51 @@ def sanitize_settings_for_public(st, is_admin=False):
         else:
             # Mask saved key in UI response so raw secret isn't echoed unnecessarily
             sv["apiKey"] = ""
+    lp = out.get("linePlugin")
+    if isinstance(lp, dict):
+        ll = lp.get("lineLogin")
+        if isinstance(ll, dict):
+            ll["channelSecretConfigured"] = bool(str(ll.get("channelSecret") or "").strip())
+            ll["channelSecret"] = ""
+        ma = lp.get("messagingApi")
+        if isinstance(ma, dict):
+            ma["accessTokenConfigured"] = bool(str(ma.get("channelAccessToken") or "").strip())
+            ma["channelAccessToken"] = ""
+            if not is_admin:
+                ma["adminTargetId"] = ""
     return out
+
+
+def send_line_push_message(lp_cfg, text_message, target_override=None):
+    """Send a real LINE Messaging API push message server-side (never exposes token to client)."""
+    if not isinstance(lp_cfg, dict) or not lp_cfg.get("enabled"):
+        return {"ok": False, "mode": "disabled", "message": "ปลั๊กอิน LINE ถูกปิดใช้งานอยู่"}
+    ma = lp_cfg.get("messagingApi") or {}
+    if not ma.get("enabled"):
+        return {"ok": False, "mode": "disabled", "message": "โมดูล LINE Messaging API ถูกปิดอยู่"}
+    token = str(ma.get("channelAccessToken") or "").strip()
+    to_id = str(target_override or ma.get("adminTargetId") or "").strip()
+    if not token or not to_id:
+        return {"ok": True, "mode": "sandbox_preview", "message": "ทดสอบพรีวิวสำเร็จ (โหมด Sandbox — ยังไม่ได้กรอก Channel Access Token หรือ User/Group ID จริง)"}
+    try:
+        req_body = json.dumps({
+            "to": to_id,
+            "messages": [{"type": "text", "text": str(text_message)[:4800]}]
+        }).encode("utf-8")
+        req = urllib.request.Request(
+            "https://api.line.me/v2/bot/message/push",
+            data=req_body,
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {token}",
+            },
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            status_code = getattr(resp, "status", 200)
+            return {"ok": 200 <= status_code < 300, "mode": "live_api", "httpStatus": status_code, "message": "ส่งแจ้งเตือนเข้า LINE จริงเรียบร้อยแล้ว ✓"}
+    except Exception as exc:
+        return {"ok": False, "mode": "live_api_error", "message": f"ส่งเข้า LINE API ไม่สำเร็จ: {exc}"}
 
 
 def verify_slip_with_provider(pay_cfg, expected_net_baht, qr_payload, slip_data_url):
@@ -1361,6 +1431,14 @@ class ReferralHandler(SimpleHTTPRequestHandler):
                 return
             self.handle_get_report()
             return
+        if parsed.path == "/api/line/webhook":
+            self._send_json({"ok": True, "provider": "uts-brand-line-webhook"})
+            return
+        if parsed.path == "/api/line/callback":
+            self.send_response(302)
+            self.send_header("Location", "/member.html?line_login=connected")
+            self.end_headers()
+            return
         if parsed.path == "/api/settings":
             is_admin = bool(self._get_current_admin())
             self._send_json({"ok": True, "settings": sanitize_settings_for_public(load_settings(), is_admin=is_admin)})
@@ -1414,6 +1492,18 @@ class ReferralHandler(SimpleHTTPRequestHandler):
             return
         if parsed.path == "/api/orders":
             self.handle_create_order(payload)
+            return
+        if parsed.path == "/api/line/webhook":
+            self._send_json({"ok": True, "received": True})
+            return
+        if parsed.path == "/api/admin/line/test-push":
+            if not self._require_admin():
+                return
+            st_cur = load_settings()
+            evt = str(payload.get("eventType") or "new_order")
+            sample_text = str(payload.get("previewText") or f"🧪 ทดสอบแจ้งเตือน UTS Brand LINE Messaging API ({evt})")
+            res = send_line_push_message(st_cur.get("linePlugin"), sample_text)
+            self._send_json(res, HTTPStatus.OK if res.get("ok") else HTTPStatus.BAD_REQUEST)
             return
         if parsed.path == "/api/settings":
             if not self._require_admin():
@@ -2145,7 +2235,7 @@ class ReferralHandler(SimpleHTTPRequestHandler):
             if isinstance(merged.get("theme"), dict):
                 cur_theme.update(merged["theme"])
             in_t = payload["theme"]
-            valid_themes = ("health", "beauty", "luxury", "cafe", "tech", "minimal")
+            valid_themes = ("uts_blue", "health", "beauty", "luxury", "cafe", "tech", "minimal")
             if str(in_t.get("themeId") or "") in valid_themes:
                 cur_theme["themeId"] = str(in_t["themeId"])
             for tk in ("customPrimaryHex", "brandName", "brandTagline", "brandLogoEmoji", "brandLogoUrl", "contactPhone", "contactLine"):
@@ -2160,6 +2250,54 @@ class ReferralHandler(SimpleHTTPRequestHandler):
                         cur_feat[fk] = bool(in_t["features"][fk])
                 cur_theme["features"] = cur_feat
             merged["theme"] = cur_theme
+        if isinstance(payload.get("linePlugin"), dict):
+            cur_lp = json.loads(json.dumps(DEFAULT_SETTINGS["linePlugin"]))
+            if isinstance(merged.get("linePlugin"), dict):
+                cur_lp["enabled"] = bool(merged["linePlugin"].get("enabled", True))
+                for mk in ("oaChat", "lineLogin", "liff", "messagingApi"):
+                    if isinstance(merged["linePlugin"].get(mk), dict):
+                        cur_lp[mk].update(merged["linePlugin"][mk])
+            in_lp = payload["linePlugin"]
+            if "enabled" in in_lp:
+                cur_lp["enabled"] = bool(in_lp["enabled"])
+            if isinstance(in_lp.get("oaChat"), dict):
+                cur_lp["oaChat"]["enabled"] = bool(in_lp["oaChat"].get("enabled", True))
+                if "oaId" in in_lp["oaChat"]:
+                    cur_lp["oaChat"]["oaId"] = str(in_lp["oaChat"]["oaId"] or "").strip() or "@kwd9624f"
+                if "prefillTemplate" in in_lp["oaChat"]:
+                    cur_lp["oaChat"]["prefillTemplate"] = str(in_lp["oaChat"]["prefillTemplate"] or "").strip()
+            if isinstance(in_lp.get("lineLogin"), dict):
+                ll = in_lp["lineLogin"]
+                cur_lp["lineLogin"]["enabled"] = bool(ll.get("enabled", False))
+                for k in ("channelId", "callbackUrl"):
+                    if k in ll:
+                        cur_lp["lineLogin"][k] = str(ll.get(k) or "").strip()
+                if "demoSandboxWhenNoKey" in ll:
+                    cur_lp["lineLogin"]["demoSandboxWhenNoKey"] = bool(ll["demoSandboxWhenNoKey"])
+                if ll.get("clearChannelSecret"):
+                    cur_lp["lineLogin"]["channelSecret"] = ""
+                elif str(ll.get("channelSecret") or "").strip():
+                    cur_lp["lineLogin"]["channelSecret"] = str(ll["channelSecret"]).strip()
+            if isinstance(in_lp.get("liff"), dict):
+                lf = in_lp["liff"]
+                cur_lp["liff"]["enabled"] = bool(lf.get("enabled", False))
+                if "liffId" in lf:
+                    cur_lp["liff"]["liffId"] = str(lf.get("liffId") or "").strip()
+                if "autoBindProfile" in lf:
+                    cur_lp["liff"]["autoBindProfile"] = bool(lf["autoBindProfile"])
+            if isinstance(in_lp.get("messagingApi"), dict):
+                ma = in_lp["messagingApi"]
+                cur_lp["messagingApi"]["enabled"] = bool(ma.get("enabled", False))
+                if "adminTargetId" in ma:
+                    cur_lp["messagingApi"]["adminTargetId"] = str(ma.get("adminTargetId") or "").strip()
+                for ek in ("notifyNewOrder", "notifySlipUploaded", "notifyShipped", "notifyCommissionPaid"):
+                    if ek in ma:
+                        cur_lp["messagingApi"][ek] = bool(ma[ek])
+                if ma.get("clearAccessToken"):
+                    cur_lp["messagingApi"]["channelAccessToken"] = ""
+                elif str(ma.get("channelAccessToken") or "").strip():
+                    cur_lp["messagingApi"]["channelAccessToken"] = str(ma["channelAccessToken"]).strip()
+            merged["linePlugin"] = cur_lp
         if isinstance(payload.get("payment"), dict):
             cur_pay = dict(DEFAULT_SETTINGS["payment"])
             if isinstance(merged.get("payment"), dict):

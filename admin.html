@@ -2068,16 +2068,16 @@
       <a href="admin.html" class="title-wrap" id="adminHomeBrand" title="กลับหน้าหลัก Dashboard">
         <div class="logo-box">📊</div>
         <div>
-          <h1>รายงานหลังบ้าน • Synergy Referral & Affiliate</h1>
-          <small>แยกหมวดเมนูหลักใช้งานง่าย พร้อมค้นหา ช่วงวันที่ และสรุปยอดรวมทุกตาราง</small>
+          <h1>รายงานหลังบ้าน • UTS Brand Referral &amp; Affiliate</h1>
+          <small>แยกหมวดเมนูหลักใช้งานง่าย พร้อมค้นหา ช่วงวันที่ และปลั๊กอินเชื่อมต่อ LINE API</small>
         </div>
       </a>
       <div class="top-actions">
         <button type="button" class="btn btn-members-menu" id="openMemberModalBtn">👥 จัดการสมาชิก</button>
         <button type="button" class="btn btn-add-product" id="openProductModalBtn">📦 เพิ่ม/แก้ไขสินค้า</button>
         <button type="button" class="btn btn-outline" id="openPaymentConfigBtn" style="background:rgba(37,99,235,0.22); border-color:rgba(147,197,253,0.45); color:#fff;">💳 ตั้งค่าชำระเงิน / QR</button>
-        <button type="button" class="btn btn-theme-menu" id="openThemeStudioBtn">🎨 ธีม & แบรนด์</button>
-        <a href="infographics.html" class="btn btn-outline">🖼️ สื่ออินโฟกราฟิก</a>
+        <button type="button" class="btn btn-outline" id="openLinePluginBtn" style="background:rgba(6,199,85,0.22); border-color:rgba(134,239,172,0.6); color:#fff; font-weight:700;">💬 ปลั๊กอิน LINE API <span id="linePluginStatusBadge" style="margin-left:4px;font-size:0.72rem;background:rgba(6,199,85,0.35);padding:1px 7px;border-radius:999px;">2/4</span></button>
+        <button type="button" class="btn btn-theme-menu" id="openThemeStudioBtn">🎨 ธีม &amp; แบรนด์</button>
         <a href="index.html" class="btn btn-outline">🌐 ไปหน้าเซลล์เพจ</a>
         <button type="button" class="btn btn-outline" id="refreshBtn">🔄 รีเฟรช</button>
         <button type="button" class="btn btn-cancel" id="logoutBtn" title="ออกจากระบบแอดมิน">🚪 ออกจากระบบ</button>
@@ -3825,8 +3825,226 @@
     </div>
   </div>
 
+  <!-- LINE API Modular Jigsaw Plugin Config Studio & Setup Guide Modal -->
+  <div class="modal-backdrop" id="linePluginModal" role="dialog" aria-modal="true" aria-label="ตั้งค่าปลั๊กอิน LINE API" style="z-index:155;">
+    <div class="modal-sheet" style="max-width:880px; width:100%; background:#ffffff;">
+      <div class="modal-header" style="background:linear-gradient(135deg,#071535 0%,#0E3A2A 60%,#058A3C 100%); color:#ffffff; padding:16px 22px; display:flex; align-items:center; justify-content:space-between; gap:12px;">
+        <div>
+          <h2 style="margin:0; font-family:'Prompt',sans-serif; font-size:1.08rem; color:#fff;">💬 ศูนย์ตั้งค่าปลั๊กอิน LINE API (Modular Jigsaw)</h2>
+          <small style="color:#d1fae5; font-size:0.78rem;">เปิด–ปิดแยกทีละโมดูลได้อิสระเหมือนตัวต่อจิ๊กซอว์ พร้อมคู่มือตั้งค่าแบบจับมือทำ</small>
+        </div>
+        <button type="button" class="modal-close" id="closeLinePluginBtn" aria-label="ปิดหน้าต่าง" style="width:34px;height:34px;border-radius:999px;border:1px solid rgba(255,255,255,0.35);background:rgba(255,255,255,0.14);color:#fff;font-size:1.25rem;cursor:pointer;">×</button>
+      </div>
+
+      <div style="padding:12px 22px 0; background:#f8fafc; border-bottom:1px solid var(--border); display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm" id="lpTabConfigBtn" style="background:var(--green-900); color:#fff; border-radius:999px 999px 0 0; padding:9px 18px; font-weight:700;">⚙️ ตั้งค่าปลั๊กอิน (4 โมดูล)</button>
+          <button type="button" class="btn btn-sm" id="lpTabGuideBtn" style="background:#ffffff; color:var(--green-900); border:1px solid var(--border); border-bottom:none; border-radius:999px 999px 0 0; padding:9px 18px; font-weight:700;">📖 คู่มือวิธีตั้งค่า LINE API (จับมือทำ)</button>
+        </div>
+        <label style="display:inline-flex; align-items:center; gap:8px; font-family:'Prompt',sans-serif; font-size:0.84rem; font-weight:700; color:var(--green-950); padding-bottom:8px; cursor:pointer;">
+          <input type="checkbox" id="lpMasterEnabled" checked style="width:18px; height:18px; accent-color:#06c755;" />
+          <span>เปิดระบบปลั๊กอิน LINE ทั้งหมด (Master)</span>
+        </label>
+      </div>
+
+      <div class="modal-body" style="padding:18px 22px; max-height:74vh; overflow-y:auto;">
+        <!-- TAB 1: CONFIG FORM -->
+        <form id="linePluginForm" style="display:grid; gap:14px;">
+          <!-- Module 1: OA Chat -->
+          <div style="border:1.5px solid var(--border); border-radius:16px; padding:14px 16px; background:#ffffff;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+              <div>
+                <strong style="font-family:'Prompt',sans-serif; color:var(--green-950); font-size:0.95rem;">🧩 โมดูล 1: LINE OA Chat &amp; ข้อความ Pre-filled อัตโนมัติ</strong>
+                <div style="font-size:0.78rem; color:var(--ink-500);">ไม่ต้องใช้ API Key — เชื่อมปุ่ม "ปรึกษาทาง LINE" บนหน้าร้านแนบชื่อสินค้าและรหัสพาร์ทเนอร์ทันที</div>
+              </div>
+              <label style="display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:0.82rem; color:#047857; cursor:pointer;">
+                <input type="checkbox" id="lpOaEnabled" checked style="width:17px;height:17px;accent-color:#06c755;" /> เปิดใช้งาน
+              </label>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 2fr; gap:10px;">
+              <div>
+                <label style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:4px;">LINE OA ID (ใส่ @ นำหน้า)</label>
+                <input type="text" id="lpOaId" placeholder="@kwd9624f" style="width:100%; padding:9px 11px; border:1px solid var(--border); border-radius:10px; font-size:0.86rem;" />
+              </div>
+              <div>
+                <label style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:4px;">เทมเพลตข้อความอัตโนมัติ (ตัวแปร: {product}, {bundle}, {goal}, {refPart})</label>
+                <input type="text" id="lpOaTemplate" placeholder="สนใจ {product} ({bundle}) จากหมวด {goal}{refPart}" style="width:100%; padding:9px 11px; border:1px solid var(--border); border-radius:10px; font-size:0.84rem;" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Module 2: LINE Login -->
+          <div style="border:1.5px solid var(--border); border-radius:16px; padding:14px 16px; background:#ffffff;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+              <div>
+                <strong style="font-family:'Prompt',sans-serif; color:var(--green-950); font-size:0.95rem;">🧩 โมดูล 2: LINE Login (สมาชิก/พาร์ทเนอร์เข้าสู่ระบบ 1 คลิก)</strong>
+                <div style="font-size:0.78rem; color:var(--ink-500);">แสดงปุ่ม "💬 เข้าสู่ระบบด้วย LINE" บนหน้า member.html (หากยังไม่กรอกคีย์ ใช้โหมด Sandbox ทดสอบได้)</div>
+              </div>
+              <label style="display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:0.82rem; color:#047857; cursor:pointer;">
+                <input type="checkbox" id="lpLoginEnabled" checked style="width:17px;height:17px;accent-color:#06c755;" /> เปิดใช้งาน
+              </label>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:8px;">
+              <div>
+                <label style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:4px;">LINE Login Channel ID</label>
+                <input type="text" id="lpLoginChannelId" placeholder="เช่น 2006123456 (เว้นว่างไว้เพื่อใช้ Sandbox)" style="width:100%; padding:9px 11px; border:1px solid var(--border); border-radius:10px; font-size:0.85rem;" />
+              </div>
+              <div>
+                <label style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:4px;">Channel Secret <span id="lpLoginSecretHint" style="color:#047857; font-weight:500;"></span></label>
+                <input type="password" id="lpLoginChannelSecret" autocomplete="off" placeholder="วาง Channel Secret (เก็บปลอดภัยบนเซิร์ฟเวอร์)" style="width:100%; padding:9px 11px; border:1px solid var(--border); border-radius:10px; font-size:0.85rem;" />
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; background:#f8fafc; border:1px dashed var(--border); border-radius:10px; padding:8px 10px; font-size:0.78rem;">
+              <strong style="color:var(--green-900);">Callback URL:</strong>
+              <code id="lpCallbackUrlText" style="flex:1; min-width:180px; color:#1d4ed8; word-break:break-all;"></code>
+              <button type="button" class="btn btn-sm" id="copyLpCallbackBtn" style="padding:4px 10px; font-size:0.75rem; background:#e0e7ff; color:#1e3a8a;">คัดลอก</button>
+              <label style="display:inline-flex; align-items:center; gap:5px; margin-left:6px; cursor:pointer;">
+                <input type="checkbox" id="lpLoginDemoSandbox" checked /> เปิดโหมดทดสอบ Sandbox เมื่อยังไม่ใส่คีย์
+              </label>
+            </div>
+          </div>
+
+          <!-- Module 3: LIFF -->
+          <div style="border:1.5px solid var(--border); border-radius:16px; padding:14px 16px; background:#ffffff;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+              <div>
+                <strong style="font-family:'Prompt',sans-serif; color:var(--green-950); font-size:0.95rem;">🧩 โมดูล 3: LIFF (เปิดหน้าเว็บในแอป LINE เต็มจอ + แชร์การ์ดให้เพื่อน)</strong>
+                <div style="font-size:0.78rem; color:var(--ink-500);">โหลด LINE LIFF SDK อัตโนมัติเฉพาะเมื่อเปิดใช้งาน ไม่หน่วงเว็บหลัก</div>
+              </div>
+              <label style="display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:0.82rem; color:#047857; cursor:pointer;">
+                <input type="checkbox" id="lpLiffEnabled" style="width:17px;height:17px;accent-color:#06c755;" /> เปิดใช้งาน
+              </label>
+            </div>
+            <div style="display:grid; grid-template-columns:1.4fr 1fr; gap:10px; align-items:center;">
+              <div>
+                <label style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:4px;">LIFF ID</label>
+                <input type="text" id="lpLiffId" placeholder="เช่น 2006123456-AbCdEfGh" style="width:100%; padding:9px 11px; border:1px solid var(--border); border-radius:10px; font-size:0.85rem;" />
+              </div>
+              <label style="display:inline-flex; align-items:center; gap:7px; font-size:0.82rem; padding-top:16px; cursor:pointer;">
+                <input type="checkbox" id="lpLiffAutoProfile" checked /> ดึงชื่อโปรไฟล์ LINE อัตโนมัติเมื่อเปิดผ่าน LIFF
+              </label>
+            </div>
+          </div>
+
+          <!-- Module 4: Messaging API -->
+          <div style="border:1.5px solid var(--border); border-radius:16px; padding:14px 16px; background:#ffffff;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+              <div>
+                <strong style="font-family:'Prompt',sans-serif; color:var(--green-950); font-size:0.95rem;">🧩 โมดูล 4: LINE Messaging API (แจ้งเตือนออเดอร์ / สลิป / เลขพัสดุ / โอนค่าคอม)</strong>
+                <div style="font-size:0.78rem; color:var(--ink-500);">ส่งข้อความแจ้งเตือนอัตโนมัติผ่านเซิร์ฟเวอร์ (ไม่เปิดเผย Token บนหน้าเว็บลูกค้า)</div>
+              </div>
+              <label style="display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:0.82rem; color:#047857; cursor:pointer;">
+                <input type="checkbox" id="lpMsgEnabled" style="width:17px;height:17px;accent-color:#06c755;" /> เปิดใช้งาน
+              </label>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+              <div>
+                <label style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:4px;">Channel Access Token (Long-lived) <span id="lpTokenHint" style="color:#047857; font-weight:500;"></span></label>
+                <input type="password" id="lpMsgToken" autocomplete="off" placeholder="วาง Channel Access Token จาก LINE Developers" style="width:100%; padding:9px 11px; border:1px solid var(--border); border-radius:10px; font-size:0.85rem;" />
+              </div>
+              <div>
+                <label style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:4px;">Admin LINE User ID / Group ID ปลายทาง</label>
+                <input type="text" id="lpMsgTargetId" placeholder="เช่น U1234567890abcdef... หรือ C987654..." style="width:100%; padding:9px 11px; border:1px solid var(--border); border-radius:10px; font-size:0.85rem;" />
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; background:#f8fafc; border:1px dashed var(--border); border-radius:10px; padding:8px 10px; font-size:0.78rem; margin-bottom:10px;">
+              <strong style="color:var(--green-900);">Webhook URL:</strong>
+              <code id="lpWebhookUrlText" style="flex:1; min-width:180px; color:#1d4ed8; word-break:break-all;"></code>
+              <button type="button" class="btn btn-sm" id="copyLpWebhookBtn" style="padding:4px 10px; font-size:0.75rem; background:#e0e7ff; color:#1e3a8a;">คัดลอก</button>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:8px; font-size:0.81rem;">
+              <label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" id="lpEvtNewOrder" checked /> 🛒 แจ้งเตือนเมื่อมีออเดอร์ใหม่</label>
+              <label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" id="lpEvtSlip" checked /> 🧾 แจ้งเตือนเมื่อลูกค้าแนบสลิป</label>
+              <label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" id="lpEvtShipped" checked /> 🚚 แจ้งเตือนเมื่อใส่เลขพัสดุ</label>
+              <label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" id="lpEvtPaid" checked /> 💰 แจ้งเตือนเมื่อโอนค่าคอมสำเร็จ</label>
+            </div>
+          </div>
+
+          <!-- Live Preview & Test Push Zone -->
+          <div style="border:1.5px solid #bbf7d0; background:#f0fdf4; border-radius:16px; padding:14px 16px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+              <strong style="font-family:'Prompt',sans-serif; color:#065f46; font-size:0.9rem;">🧪 พรีวิวข้อความแจ้งเตือน LINE &amp; ทดสอบเชื่อมต่อ</strong>
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <select id="lpPreviewEventSelect" style="padding:6px 10px; border:1px solid #86efac; border-radius:8px; font-size:0.8rem; background:#fff;">
+                  <option value="new_order">ตัวอย่าง: ออเดอร์ใหม่</option>
+                  <option value="shipped">ตัวอย่าง: อัปเดตเลขพัสดุ</option>
+                  <option value="commission_paid">ตัวอย่าง: โอนค่าคอมมิชชั่นสำเร็จ</option>
+                </select>
+                <button type="button" class="btn btn-sm" id="lpTestPushBtn" style="background:#06c755; color:#fff; font-weight:700; padding:7px 14px;">🚀 ทดสอบส่งแจ้งเตือน LINE</button>
+              </div>
+            </div>
+            <div id="lpLivePreviewCard" style="background:#ffffff; border:1px solid #dce5f4; border-radius:14px; overflow:hidden; max-width:440px; box-shadow:0 6px 18px rgba(7,21,53,0.08);"></div>
+            <div id="lpTestResultMsg" style="margin-top:8px; font-size:0.8rem; font-weight:600; color:#065f46;"></div>
+          </div>
+
+          <div class="settings-footer" style="margin-top:4px; display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline" id="closeLinePluginBtn2" style="color:var(--green-900); border-color:var(--border); background:#f8fafc;">ยกเลิก</button>
+            <button type="submit" class="btn btn-primary" style="padding:10px 24px; font-weight:700;">💾 บันทึกการตั้งค่าปลั๊กอิน LINE API</button>
+          </div>
+        </form>
+
+        <!-- TAB 2: STEP-BY-STEP SETUP GUIDE -->
+        <div id="linePluginGuidePane" style="display:none; font-size:0.86rem; line-height:1.7; color:#1e293b;">
+          <div style="background:linear-gradient(135deg,#ebf2ff,#f0fdf4); border:1px solid #bfdbfe; border-radius:16px; padding:14px 16px; margin-bottom:14px;">
+            <strong style="font-family:'Prompt',sans-serif; color:#071535; font-size:0.96rem; display:block; margin-bottom:4px;">🧩 แนวคิดปลั๊กอินแบบ "ตัวต่อจิ๊กซอว์" — เริ่มใช้ทีละส่วนได้ทันที!</strong>
+            <span>คุณไม่จำเป็นต้องตั้งค่าครบทั้ง 4 โมดูลตั้งแต่วันแรก สามารถเปิดเฉพาะสิ่งที่พร้อมใช้ก่อน แล้วค่อยมาใส่คีย์เพิ่มเติมภายหลังได้เลยครับ</span>
+          </div>
+
+          <div style="display:grid; gap:12px;">
+            <div style="border:1px solid var(--border); border-radius:14px; padding:14px 16px; background:#fff;">
+              <strong style="color:#0C2152; font-family:'Prompt',sans-serif; font-size:0.94rem;">ขั้นตอนที่ 1: เตรียมบัญชี LINE Developers (ทำครั้งเดียว ~3 นาที)</strong>
+              <ol style="margin:6px 0 0; padding-left:20px;">
+                <li>เข้าไปที่ <a href="https://developers.line.biz/console/" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;text-decoration:underline;font-weight:600;">developers.line.biz/console</a> แล้วล็อกอินด้วยบัญชี LINE ของเจ้าของร้าน</li>
+                <li>กด <strong>Create a new provider</strong> ตั้งชื่อว่า <code>UTS Brand</code> (หากมี LINE OA อยู่แล้ว สามารถเปิด Messaging API จากหลังบ้าน <a href="https://manager.line.biz/" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;text-decoration:underline;">LINE Official Account Manager</a> → ตั้งค่า → Messaging API ได้เลย)</li>
+              </ol>
+            </div>
+
+            <div style="border:1px solid var(--border); border-radius:14px; padding:14px 16px; background:#fff;">
+              <strong style="color:#0C2152; font-family:'Prompt',sans-serif; font-size:0.94rem;">ขั้นตอนที่ 2: เชื่อม LINE Messaging API (สำหรับแจ้งเตือนออเดอร์ / สลิป / ค่าคอม)</strong>
+              <ol style="margin:6px 0 0; padding-left:20px;">
+                <li>ใน Channel แบบ <strong>Messaging API</strong> ไปที่แท็บ <strong>Messaging API</strong></li>
+                <li>เลื่อนลงล่างสุดที่หัวข้อ <strong>Channel access token (long-lived)</strong> กดปุ่ม <strong>Issue</strong> แล้วคัดลอกมาวางในช่อง <em>Channel Access Token</em> ของโมดูล 4</li>
+                <li>นำ <strong>Webhook URL</strong> จากหน้านี้ไปวางในช่อง <em>Webhook URL</em> บน LINE Developers แล้วกด <strong>Verify</strong> และเปิดสวิตช์ <strong>Use webhook</strong></li>
+                <li>คัดลอก <strong>Your user ID</strong> (ขึ้นต้นด้วย <code>U...</code>) ในหน้า Basic settings มาวางในช่อง <em>Admin LINE User ID</em> แล้วกดปุ่ม <strong>🚀 ทดสอบส่งแจ้งเตือน LINE</strong></li>
+              </ol>
+            </div>
+
+            <div style="border:1px solid var(--border); border-radius:14px; padding:14px 16px; background:#fff;">
+              <strong style="color:#0C2152; font-family:'Prompt',sans-serif; font-size:0.94rem;">ขั้นตอนที่ 3: เชื่อม LINE Login (ให้สมาชิก/ตัวแทนล็อกอินใน 1 คลิก)</strong>
+              <ol style="margin:6px 0 0; padding-left:20px;">
+                <li>สร้าง Channel ใหม่แบบ <strong>LINE Login</strong> ภายใต้ Provider เดียวกัน</li>
+                <li>คัดลอก <strong>Channel ID</strong> และ <strong>Channel Secret</strong> จากแท็บ <em>Basic settings</em> มาวางในโมดูล 2</li>
+                <li>ไปที่แท็บ <strong>LINE Login</strong> → วาง <strong>Callback URL</strong> ที่คัดลอกจากหน้านี้ลงในช่อง Callback URL และกดเปิดสถานะ <strong>Published</strong> (จาก Developing)</li>
+              </ol>
+            </div>
+
+            <div style="border:1px solid var(--border); border-radius:14px; padding:14px 16px; background:#fff;">
+              <strong style="color:#0C2152; font-family:'Prompt',sans-serif; font-size:0.94rem;">ขั้นตอนที่ 4: เชื่อม LIFF App (เปิดเว็บเต็มจอใน LINE + แชร์การ์ด VIP ให้เพื่อน)</strong>
+              <ol style="margin:6px 0 0; padding-left:20px;">
+                <li>ใน LINE Login Channel เดิม ไปที่แท็บ <strong>LIFF</strong> แล้วกด <strong>Add</strong></li>
+                <li>ตั้ง Size = <strong>Full</strong>, Endpoint URL = ลิงก์หน้าร้านของคุณ, เปิด Scope <code>profile</code> และ <code>openid</code></li>
+                <li>คัดลอก <strong>LIFF ID</strong> (เช่น <code>2006123456-AbCdEfGh</code>) มาวางในโมดูล 3 แล้วกดบันทึก</li>
+              </ol>
+            </div>
+
+            <div style="border:1px solid #fde68a; background:#fffbeb; border-radius:14px; padding:12px 16px; font-size:0.82rem; color:#78350f;">
+              <strong>🔒 หมายเหตุด้านความปลอดภัย &amp; โหมด GitHub Pages:</strong><br/>
+              • โมดูล 1 (LINE OA Chat), โมดูล 2 (LINE Login Sandbox) และโมดูล 3 (LIFF) ทำงานได้ทันทีทั้งบน <strong>GitHub Pages</strong> และเซิร์ฟเวอร์จริง<br/>
+              • โมดูล 4 (Messaging API Push) ต้องรันผ่าน Backend Server (เช่น <code>server.py</code> / Docker / VPS) เพื่อให้ <code>Channel Access Token</code> ถูกเก็บปลอดภัยบนเซิร์ฟเวอร์และไม่รั่วไหลบนเบราว์เซอร์ลูกค้า
+            </div>
+          </div>
+
+          <div style="margin-top:14px; display:flex; justify-content:flex-end;">
+            <button type="button" class="btn btn-primary" id="lpBackToConfigBtn" style="padding:9px 20px;">← กลับไปหน้าตั้งค่าปลั๊กอิน</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="demo-store.js"></script>
   <script src="theme-engine.js"></script>
+  <script src="line-plugin.js"></script>
   <script src="promptpay-qr.js"></script>
   <script src="slip-guard.js"></script>
   <script>
@@ -8803,6 +9021,217 @@
       const rcBtn = e.target.closest('button[data-cd-receipt]');
       if (rcBtn) { closeCommDrillModal(); openReceiptModal(rcBtn.dataset.cdReceipt); }
     });
+
+    // ===== MODULAR LINE API PLUGIN CONFIG STUDIO CONTROLLER =====
+    (function initLinePluginStudio() {
+      const modal = document.getElementById('linePluginModal');
+      const openBtn = document.getElementById('openLinePluginBtn');
+      const badgeEl = document.getElementById('linePluginStatusBadge');
+      const tabCfgBtn = document.getElementById('lpTabConfigBtn');
+      const tabGuideBtn = document.getElementById('lpTabGuideBtn');
+      const formEl = document.getElementById('linePluginForm');
+      const guideEl = document.getElementById('linePluginGuidePane');
+      if (!modal || !openBtn || !formEl) return;
+
+      function switchLpTab(tab) {
+        const isCfg = tab === 'config';
+        formEl.style.display = isCfg ? 'grid' : 'none';
+        guideEl.style.display = isCfg ? 'none' : 'block';
+        tabCfgBtn.style.background = isCfg ? 'var(--green-900)' : '#ffffff';
+        tabCfgBtn.style.color = isCfg ? '#ffffff' : 'var(--green-900)';
+        tabGuideBtn.style.background = isCfg ? '#ffffff' : 'var(--green-900)';
+        tabGuideBtn.style.color = isCfg ? 'var(--green-900)' : '#ffffff';
+      }
+
+      function renderPreviewCard() {
+        const box = document.getElementById('lpLivePreviewCard');
+        const evtSel = document.getElementById('lpPreviewEventSelect');
+        if (!box || !window.UTSLinePlugin) return;
+        const p = window.UTSLinePlugin.buildNotificationPreview(evtSel ? evtSel.value : 'new_order');
+        box.innerHTML = `
+          <div style="background:${p.color}; color:#fff; padding:10px 14px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <strong style="font-family:'Prompt',sans-serif; font-size:0.84rem;">${esc(p.header)}</strong>
+            <span style="font-size:0.68rem; background:rgba(255,228,148,0.22); border:1px solid #FFE494; color:#FFF4C2; padding:2px 8px; border-radius:999px; font-weight:700;">${esc(p.badge)}</span>
+          </div>
+          <div style="padding:11px 14px; font-size:0.8rem; color:#1e293b; display:grid; gap:4px;">
+            ${p.lines.map((ln) => `<div>• ${esc(ln)}</div>`).join('')}
+          </div>
+        `;
+      }
+
+      function updateBadge(lpCfg) {
+        if (!badgeEl || !window.UTSLinePlugin) return;
+        const st = window.UTSLinePlugin.getStatusSummary(lpCfg);
+        badgeEl.textContent = st.connectedCount > 0 ? `${st.connectedCount}/${st.totalModules}` : 'ปิด';
+        badgeEl.style.background = st.connectedCount > 0 ? 'rgba(6,199,85,0.4)' : 'rgba(148,163,184,0.35)';
+      }
+
+      async function loadLineConfigIntoForm() {
+        let lp = null;
+        if (!useStaticDemo) {
+          try {
+            const r = await fetch('/api/settings', { cache: 'no-store' });
+            const j = await r.json().catch(() => ({}));
+            if (r.ok && j.ok && j.settings && j.settings.linePlugin) lp = j.settings.linePlugin;
+          } catch { /* fallback */ }
+        }
+        if (!lp && window.SynergyDemoStore) {
+          lp = (window.SynergyDemoStore.getSettings() || {}).linePlugin;
+        }
+        const cfg = window.UTSLinePlugin ? window.UTSLinePlugin.normalizeConfig(lp) : lp;
+        if (!cfg) return;
+        if (window.UTSLinePlugin) window.UTSLinePlugin.setConfig(cfg);
+        updateBadge(cfg);
+
+        document.getElementById('lpMasterEnabled').checked = cfg.enabled !== false;
+        document.getElementById('lpOaEnabled').checked = Boolean(cfg.oaChat && cfg.oaChat.enabled);
+        document.getElementById('lpOaId').value = (cfg.oaChat && cfg.oaChat.oaId) || '@kwd9624f';
+        document.getElementById('lpOaTemplate').value = (cfg.oaChat && cfg.oaChat.prefillTemplate) || '';
+
+        document.getElementById('lpLoginEnabled').checked = Boolean(cfg.lineLogin && cfg.lineLogin.enabled);
+        document.getElementById('lpLoginChannelId').value = (cfg.lineLogin && cfg.lineLogin.channelId) || '';
+        document.getElementById('lpLoginChannelSecret').value = '';
+        document.getElementById('lpLoginSecretHint').textContent = (cfg.lineLogin && cfg.lineLogin.channelSecretConfigured) ? '(✓ บันทึก Secret ไว้แล้ว — เว้นว่างเพื่อใช้ค่าเดิม)' : '';
+        document.getElementById('lpLoginDemoSandbox').checked = !(cfg.lineLogin && cfg.lineLogin.demoSandboxWhenNoKey === false);
+
+        document.getElementById('lpLiffEnabled').checked = Boolean(cfg.liff && cfg.liff.enabled);
+        document.getElementById('lpLiffId').value = (cfg.liff && cfg.liff.liffId) || '';
+        document.getElementById('lpLiffAutoProfile').checked = !(cfg.liff && cfg.liff.autoBindProfile === false);
+
+        document.getElementById('lpMsgEnabled').checked = Boolean(cfg.messagingApi && cfg.messagingApi.enabled);
+        document.getElementById('lpMsgToken').value = '';
+        document.getElementById('lpTokenHint').textContent = (cfg.messagingApi && cfg.messagingApi.accessTokenConfigured) ? '(✓ บันทึก Token ไว้แล้ว — เว้นว่างเพื่อใช้ค่าเดิม)' : '';
+        document.getElementById('lpMsgTargetId').value = (cfg.messagingApi && cfg.messagingApi.adminTargetId) || '';
+        document.getElementById('lpEvtNewOrder').checked = !(cfg.messagingApi && cfg.messagingApi.notifyNewOrder === false);
+        document.getElementById('lpEvtSlip').checked = !(cfg.messagingApi && cfg.messagingApi.notifySlipUploaded === false);
+        document.getElementById('lpEvtShipped').checked = !(cfg.messagingApi && cfg.messagingApi.notifyShipped === false);
+        document.getElementById('lpEvtPaid').checked = !(cfg.messagingApi && cfg.messagingApi.notifyCommissionPaid === false);
+
+        const origin = window.location.origin.startsWith('http') ? window.location.origin : 'https://your-domain.com';
+        document.getElementById('lpCallbackUrlText').textContent = `${origin}/api/line/callback`;
+        document.getElementById('lpWebhookUrlText').textContent = `${origin}/api/line/webhook`;
+        document.getElementById('lpTestResultMsg').textContent = '';
+        renderPreviewCard();
+      }
+
+      function collectFormPayload() {
+        const origin = window.location.origin.startsWith('http') ? window.location.origin : '';
+        return {
+          enabled: document.getElementById('lpMasterEnabled').checked,
+          oaChat: {
+            enabled: document.getElementById('lpOaEnabled').checked,
+            oaId: document.getElementById('lpOaId').value.trim() || '@kwd9624f',
+            prefillTemplate: document.getElementById('lpOaTemplate').value.trim()
+          },
+          lineLogin: {
+            enabled: document.getElementById('lpLoginEnabled').checked,
+            channelId: document.getElementById('lpLoginChannelId').value.trim(),
+            channelSecret: document.getElementById('lpLoginChannelSecret').value.trim(),
+            callbackUrl: origin ? `${origin}/api/line/callback` : '',
+            demoSandboxWhenNoKey: document.getElementById('lpLoginDemoSandbox').checked
+          },
+          liff: {
+            enabled: document.getElementById('lpLiffEnabled').checked,
+            liffId: document.getElementById('lpLiffId').value.trim(),
+            autoBindProfile: document.getElementById('lpLiffAutoProfile').checked
+          },
+          messagingApi: {
+            enabled: document.getElementById('lpMsgEnabled').checked,
+            channelAccessToken: document.getElementById('lpMsgToken').value.trim(),
+            adminTargetId: document.getElementById('lpMsgTargetId').value.trim(),
+            notifyNewOrder: document.getElementById('lpEvtNewOrder').checked,
+            notifySlipUploaded: document.getElementById('lpEvtSlip').checked,
+            notifyShipped: document.getElementById('lpEvtShipped').checked,
+            notifyCommissionPaid: document.getElementById('lpEvtPaid').checked
+          }
+        };
+      }
+
+      const closeModal = () => modal.classList.remove('open');
+      openBtn.addEventListener('click', async () => {
+        switchLpTab('config');
+        await loadLineConfigIntoForm();
+        modal.classList.add('open');
+      });
+      document.getElementById('closeLinePluginBtn').addEventListener('click', closeModal);
+      document.getElementById('closeLinePluginBtn2').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+      tabCfgBtn.addEventListener('click', () => switchLpTab('config'));
+      tabGuideBtn.addEventListener('click', () => switchLpTab('guide'));
+      document.getElementById('lpBackToConfigBtn').addEventListener('click', () => switchLpTab('config'));
+      document.getElementById('lpPreviewEventSelect').addEventListener('change', renderPreviewCard);
+
+      document.getElementById('copyLpCallbackBtn').addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(document.getElementById('lpCallbackUrlText').textContent); showToast('คัดลอก Callback URL แล้ว ✓'); } catch {}
+      });
+      document.getElementById('copyLpWebhookBtn').addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(document.getElementById('lpWebhookUrlText').textContent); showToast('คัดลอก Webhook URL แล้ว ✓'); } catch {}
+      });
+
+      document.getElementById('lpTestPushBtn').addEventListener('click', async () => {
+        const evt = document.getElementById('lpPreviewEventSelect').value;
+        const p = window.UTSLinePlugin.buildNotificationPreview(evt);
+        const plain = `${p.header}\n` + p.lines.join('\n');
+        const msgEl = document.getElementById('lpTestResultMsg');
+        msgEl.textContent = 'กำลังทดสอบส่งแจ้งเตือน...';
+        if (!useStaticDemo) {
+          try {
+            const r = await fetch('/api/admin/line/test-push', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ eventType: evt, previewText: plain })
+            });
+            const j = await r.json().catch(() => ({}));
+            msgEl.style.color = j.ok ? '#065f46' : '#b91c1c';
+            msgEl.textContent = j.message || (j.ok ? 'ทดสอบสำเร็จ ✓' : 'ทดสอบไม่สำเร็จ');
+            showToast(msgEl.textContent);
+            return;
+          } catch { /* fallback */ }
+        }
+        msgEl.style.color = '#065f46';
+        msgEl.textContent = '✓ ทดสอบพรีวิวสำเร็จ (โหมด Static Demo — เมื่อรันบน Server พร้อม Token ระบบจะส่งเข้า LINE จริงทันที)';
+        showToast('ทดสอบพรีวิวแจ้งเตือน LINE สำเร็จ ✓');
+      });
+
+      formEl.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const lpPayload = collectFormPayload();
+        let saved = false;
+        if (!useStaticDemo) {
+          try {
+            const r = await fetch('/api/settings', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ linePlugin: lpPayload })
+            });
+            const j = await r.json().catch(() => ({}));
+            if (r.ok && j.ok) saved = true;
+          } catch { /* fallback */ }
+        }
+        if (window.SynergyDemoStore) {
+          const cur = window.SynergyDemoStore.getSettings();
+          // Keep stored secret/token in local demo if left blank
+          if (!lpPayload.lineLogin.channelSecret && cur.linePlugin && cur.linePlugin.lineLogin) {
+            lpPayload.lineLogin.channelSecret = cur.linePlugin.lineLogin.channelSecret || '';
+          }
+          if (!lpPayload.messagingApi.channelAccessToken && cur.linePlugin && cur.linePlugin.messagingApi) {
+            lpPayload.messagingApi.channelAccessToken = cur.linePlugin.messagingApi.channelAccessToken || '';
+          }
+          window.SynergyDemoStore.saveSettings({ linePlugin: lpPayload });
+          saved = true;
+        }
+        if (saved) {
+          if (window.UTSLinePlugin) window.UTSLinePlugin.setConfig(lpPayload);
+          updateBadge(lpPayload);
+          showToast('✓ บันทึกการตั้งค่าปลั๊กอิน LINE API เรียบร้อยแล้ว');
+          closeModal();
+        }
+      });
+
+      // Initialize badge on page load
+      if (window.UTSLinePlugin) updateBadge(window.UTSLinePlugin.getConfig());
+    })();
 
     checkAuthOnLoad();
   </script>

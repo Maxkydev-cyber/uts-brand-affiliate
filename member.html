@@ -903,6 +903,12 @@
         </div>
         <div class="auth-error" id="loginErr"></div>
         <button type="submit" class="btn btn-primary" style="width:100%; padding:12px;">เข้าสู่ระบบสมาชิก →</button>
+        <div id="lineLoginWrap" style="display:none; margin-top:4px;">
+          <div style="text-align:center; font-size:0.75rem; color:var(--ink-500); margin:6px 0;">— หรือเข้าสู่ระบบแบบ 1 คลิก —</div>
+          <button type="button" id="lineLoginBtn" class="btn" style="width:100%; padding:11px 14px; background:linear-gradient(135deg,#06C755 0%,#05A948 100%); color:#fff; border:none; border-bottom:3px solid #047C35; font-weight:700; display:flex; align-items:center; justify-content:center; gap:8px;">
+            <span>💬</span><span>เข้าสู่ระบบด้วย LINE (LINE Login)</span>
+          </button>
+        </div>
       </form>
 
       <!-- Register Form -->
@@ -1402,6 +1408,7 @@
 
   <script src="demo-store.js"></script>
   <script src="theme-engine.js"></script>
+  <script src="line-plugin.js"></script>
   <script src="voucher-card.js?v=20261230c"></script>
   <script>
     let memberServerAvailable = false;
@@ -2237,6 +2244,35 @@
       if (st && st.theme && window.SynergyThemeEngine) {
         window.SynergyThemeEngine.applyTheme(st.theme, true);
       }
+      if (window.UTSLinePlugin) {
+        if (st && st.linePlugin) window.UTSLinePlugin.setConfig(st.linePlugin);
+        const llWrap = document.getElementById('lineLoginWrap');
+        if (llWrap) {
+          llWrap.style.display = window.UTSLinePlugin.isModuleActive('lineLogin') ? 'block' : 'none';
+        }
+        window.UTSLinePlugin.initLiffIfEnabled();
+      }
+    }
+
+    const lineLoginBtnEl = document.getElementById('lineLoginBtn');
+    if (lineLoginBtnEl) {
+      lineLoginBtnEl.addEventListener('click', () => {
+        if (!window.UTSLinePlugin) return;
+        const cfg = window.UTSLinePlugin.getConfig();
+        const oauthUrl = window.UTSLinePlugin.buildLineLoginUrl();
+        if (oauthUrl) {
+          window.location.href = oauthUrl;
+          return;
+        }
+        if (cfg.lineLogin && cfg.lineLogin.demoSandboxWhenNoKey !== false) {
+          document.getElementById('loginPhone').value = '0891234567';
+          document.getElementById('loginPass').value = '123456';
+          showToast('💬 จำลองเข้าสู่ระบบด้วย LINE (Sandbox) — เชื่อม Channel ID จริงได้ที่เมนู Admin → ปลั๊กอิน LINE API');
+          document.getElementById('memberLoginForm').requestSubmit();
+        } else {
+          showToast('กรุณาตั้งค่า LINE Login Channel ID ในหน้าหลังบ้านแอดมินก่อนใช้งาน');
+        }
+      });
     }
 
     syncMemberTheme();

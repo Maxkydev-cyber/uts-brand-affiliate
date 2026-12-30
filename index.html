@@ -2228,6 +2228,7 @@
 
   <script src="promptpay-qr.js"></script>
   <script src="slip-guard.js"></script>
+  <script src="line-plugin.js"></script>
   <script src="voucher-card.js?v=20261230c"></script>
   <script src="demo-store.js"></script>
   <script>
@@ -2549,14 +2550,27 @@
       function updateLineHandoffLinks() {
         const st = getCurrentCheckoutState();
         const hub = GOAL_HUBS.find((g) => g.slug === (activeGoal === 'all' ? st.p.goalSlug : activeGoal)) || GOAL_HUBS[0];
-        const refPart = st.refCode ? ` รหัสผู้แนะนำ: ${st.refCode}` : '';
-        const text = `สนใจ ${st.p.nameTh || st.p.name} (${st.b.label}) จากหมวด ${hub.label}${refPart} ขอคำแนะนำเพิ่มเติมครับ`;
-        const lineId = (settings.theme && settings.theme.contactLine) || '@kwd9624f';
-        const href = `https://line.me/R/oaMessage/${encodeURIComponent(lineId)}/?${encodeURIComponent(text)}`;
+        const oaActive = !window.UTSLinePlugin || window.UTSLinePlugin.isModuleActive('oaChat');
+        let href = '';
+        if (window.UTSLinePlugin) {
+          href = window.UTSLinePlugin.buildOaDeepLink({
+            product: st.p.nameTh || st.p.name,
+            bundle: st.b.label,
+            goal: hub.label,
+            refCode: st.refCode
+          });
+        } else {
+          const refPart = st.refCode ? ` รหัสผู้แนะนำ: ${st.refCode}` : '';
+          const text = `สนใจ ${st.p.nameTh || st.p.name} (${st.b.label}) จากหมวด ${hub.label}${refPart} ขอคำแนะนำเพิ่มเติมครับ`;
+          const lineId = (settings.theme && settings.theme.contactLine) || '@kwd9624f';
+          href = `https://line.me/R/oaMessage/${encodeURIComponent(lineId)}/?${encodeURIComponent(text)}`;
+        }
         const btn1 = document.getElementById('lineHandoffBtn');
         const btn2 = document.getElementById('mobileLineBtn');
+        const box1 = btn1 && btn1.closest('.line-handoff-box');
+        if (box1) box1.style.display = oaActive ? '' : 'none';
         if (btn1) btn1.href = href;
-        if (btn2) btn2.href = href;
+        if (btn2) { btn2.href = href; btn2.style.display = oaActive ? '' : 'none'; }
       }
 
       function recalcCheckout() {
@@ -2872,6 +2886,17 @@
       bindMemberAutoFill();
       recalcCheckout();
       updateVoucherPreview();
+      if (window.UTSLinePlugin) {
+        fetch('/api/settings').then((r) => r.ok ? r.json() : null).then((d) => {
+          if (d && d.ok && d.settings && d.settings.linePlugin) {
+            window.UTSLinePlugin.setConfig(d.settings.linePlugin);
+            updateLineHandoffLinks();
+            window.UTSLinePlugin.initLiffIfEnabled();
+          }
+        }).catch(() => {
+          window.UTSLinePlugin.initLiffIfEnabled();
+        });
+      }
     })();
   </script>
 </body>
