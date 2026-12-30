@@ -398,27 +398,50 @@ window.SynergyVoucherCard = (function () {
     if (canvas && canvas._utsRenderPromise) {
       try { await canvas._utsRenderPromise; } catch { /* ignore */ }
     }
-    if (canvas && navigator.share && navigator.canShare) {
+    const safeCode = String(code || 'UTSBRAND').toUpperCase();
+    let pngBlob = null;
+    if (canvas && canvas.toBlob) {
       try {
-        const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
-        if (blob) {
-          const file = new File([blob], `UTS-VIP-Voucher-${String(code || 'UTSBRAND').toUpperCase()}.png`, { type: 'image/png' });
-          if (navigator.canShare({ files: [file] })) {
-            await navigator.share({
-              title: `UTS Brand Privilege Voucher (${code})`,
-              text: message,
-              files: [file]
-            });
-            if (onToast) onToast('แชร์การ์ดส่วนลดพาร์ทเนอร์เรียบร้อยแล้ว ✓');
-            return true;
-          }
+        pngBlob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+      } catch { /* ignore */ }
+    }
+
+    // 1. Mobile Native Share Sheet (iOS / Android): attaches the exact personalized PNG card + link
+    if (pngBlob && navigator.share && navigator.canShare) {
+      try {
+        const file = new File([pngBlob], `UTS-VIP-Voucher-${safeCode}.png`, { type: 'image/png' });
+        if (navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            title: `UTS Brand Privilege Voucher (${safeCode})`,
+            text: message,
+            files: [file]
+          });
+          if (onToast) onToast('แชร์การ์ดส่วนลดพาร์ทเนอร์เรียบร้อยแล้ว ✓');
+          return true;
         }
       } catch (err) {
         if (err && err.name === 'AbortError') return false;
       }
     }
+
+    // 2. Desktop / LINE URL fallback: copy personalized PNG card to clipboard so user can ⌘V / Ctrl+V directly in LINE chat,
+    //    AND open LINE share URL (which now renders the official OG Rich Card preview automatically!)
+    let copiedImg = false;
+    if (pngBlob && navigator.clipboard && window.ClipboardItem) {
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': pngBlob })]);
+        copiedImg = true;
+      } catch { /* clipboard image permission optional */ }
+    }
+
     window.open(`https://line.me/R/msg/text/?${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
-    if (onToast) onToast('เปิดหน้าแชร์ LINE พร้อมข้อความและลิงก์พาร์ทเนอร์แล้วครับ');
+    if (onToast) {
+      onToast(
+        copiedImg
+          ? 'เปิดหน้าแชร์ LINE + คัดลอกภาพการ์ด VIP ลงคลิปบอร์ดแล้ว (กด ⌘V / Ctrl+V วางภาพการ์ดในแชท LINE ได้ทันที) ✓'
+          : 'เปิดหน้าแชร์ LINE พร้อมลิงก์การ์ดพรีวิวและรหัสพาร์ทเนอร์แล้วครับ'
+      );
+    }
     return true;
   }
 
