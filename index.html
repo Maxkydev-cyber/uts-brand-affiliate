@@ -260,24 +260,65 @@
     .btn-gold:active { transform: translateY(1px); }
 
     .btn-outline-lux {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      background: rgba(255, 255, 255, 0.08);
-      color: #FFFFFF;
-      border: 1px solid rgba(231, 203, 130, 0.55);
+      background: linear-gradient(180deg, #2A5BC2 0%, #173B8B 52%, #0E2866 100%);
+      color: #FFF3C4;
+      border: 1.5px solid #F2D37D;
+      border-bottom: 3.5px solid #B58222;
       border-radius: 999px;
-      padding: 11px 22px;
+      padding: 11.5px 23px;
       font-family: 'Prompt', sans-serif;
-      font-weight: 600;
-      font-size: 14px;
+      font-weight: 700;
+      font-size: 14.5px;
+      letter-spacing: 0.01em;
+      text-shadow: 0 1px 2px rgba(4, 14, 38, 0.72);
       cursor: pointer;
-      backdrop-filter: blur(8px);
-      transition: all .2s;
+      box-shadow:
+        0 10px 24px rgba(4, 12, 34, 0.52),
+        0 0 18px rgba(240, 204, 106, 0.28),
+        inset 0 1.5px 0 rgba(255, 248, 222, 0.48),
+        inset 0 -1px 0 rgba(242, 211, 125, 0.28);
+      transition: transform .16s ease, box-shadow .2s ease, border-color .2s ease, filter .2s ease;
       white-space: nowrap;
     }
-    .btn-outline-lux:hover { background: rgba(255, 255, 255, 0.16); border-color: #F7E1A4; }
+    .btn-outline-lux::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 22%, rgba(255, 245, 208, 0.24) 48%, transparent 74%);
+      transform: translateX(-115%);
+      transition: transform .55s ease;
+      pointer-events: none;
+    }
+    .btn-outline-lux .vip-gem {
+      color: #FFD966;
+      font-size: 15px;
+      text-shadow: 0 0 10px rgba(255, 217, 102, 0.75);
+    }
+    .btn-outline-lux:hover {
+      background: linear-gradient(180deg, #3268D4 0%, #1C47A3 52%, #113078 100%);
+      color: #FFF9DF;
+      border-color: #FFF0B3;
+      border-bottom-color: #D19B32;
+      box-shadow:
+        0 14px 30px rgba(4, 12, 34, 0.58),
+        0 0 24px rgba(248, 218, 128, 0.44),
+        inset 0 1.5px 0 rgba(255, 251, 232, 0.62);
+      transform: translateY(-2px);
+    }
+    .btn-outline-lux:hover::after { transform: translateX(115%); }
+    .btn-outline-lux:active {
+      transform: translateY(1px);
+      border-bottom-width: 1.5px;
+      box-shadow:
+        0 5px 14px rgba(4, 12, 34, 0.45),
+        inset 0 2px 4px rgba(5, 16, 44, 0.35);
+    }
 
     .btn-line {
       display: inline-flex;
@@ -1676,7 +1717,7 @@
           </p>
           <div class="hero-cta-row">
             <a href="#catalog" class="btn-gold">เลือกดูสินค้าตามกลุ่มเป้าหมาย →</a>
-            <a href="#referral" class="btn-outline-lux">✦ รับสิทธิ์พาร์ทเนอร์ &amp; การ์ด VIP</a>
+            <a href="#referral" class="btn-outline-lux"><span class="vip-gem">✦</span> รับสิทธิ์พาร์ทเนอร์ &amp; การ์ด VIP</a>
           </div>
 
           <!-- Real Award & Privilege Prestige Card -->
