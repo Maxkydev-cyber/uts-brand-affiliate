@@ -1,0 +1,2246 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>พอร์ทัลสมาชิก | UTS Brand Member & Affiliate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Prompt:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green-950: #071535;
+      --green-900: #0C2152;
+      --green-800: #14347D;
+      --green-700: #1C48A6;
+      --green-500: #3B82F6;
+      --green-100: #EBF2FF;
+      --green-50: #F4F8FF;
+      --mint: #93C5FD;
+      --gold-600: #b88728;
+      --gold-500: #d4a03a;
+      --gold-100: #fbf3e1;
+      --blue-600: #1d63b8;
+      --blue-100: #e8f1fc;
+      --red-600: #c53939;
+      --red-100: #fdeeee;
+      --line-green: #06c755;
+      --cream: #F6F8FC;
+      --white: #ffffff;
+      --ink-900: #13221a;
+      --ink-700: #33463b;
+      --ink-500: #5a6f63;
+      --border: #DCE5F4;
+      --shadow-sm: 0 4px 14px rgba(13, 66, 39, 0.06);
+      --shadow-md: 0 12px 32px rgba(13, 66, 39, 0.10);
+      --radius-md: 18px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--cream);
+      color: var(--ink-900);
+      line-height: 1.6;
+    }
+    h1, h2, h3, h4 { font-family: 'Prompt', 'Noto Sans Thai', sans-serif; margin: 0; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Auth Gate Screen */
+    #memberApp { display: none; }
+    #memberApp.unlocked { display: block; }
+
+    .auth-gate {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background:
+        radial-gradient(circle at 86% 14%, rgba(47, 176, 106, 0.22), transparent 38%),
+        radial-gradient(circle at 12% 88%, rgba(212, 160, 58, 0.16), transparent 36%),
+        linear-gradient(160deg, #062114 0%, #0C2152 55%, #072617 100%);
+    }
+    .auth-gate.hidden { display: none; }
+    .auth-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--white);
+      border-radius: 26px;
+      padding: 32px 28px;
+      box-shadow: 0 28px 68px rgba(0, 0, 0, 0.34);
+    }
+    .auth-logo {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--green-800), var(--green-500));
+      color: #fff;
+      font-size: 1.65rem;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 12px;
+      box-shadow: 0 12px 24px rgba(19, 90, 54, 0.25);
+    }
+    .auth-card h1 {
+      text-align: center;
+      font-size: 1.35rem;
+      color: var(--green-950);
+      margin-bottom: 4px;
+    }
+    .auth-sub {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--ink-500);
+      margin: 0 0 20px;
+    }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--green-50);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .auth-tab {
+      border: none;
+      background: transparent;
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-700);
+      cursor: pointer;
+    }
+    .auth-tab.active {
+      background: var(--green-800);
+      color: #fff;
+    }
+
+    .form-stack { display: grid; gap: 14px; }
+    .f-group label {
+      display: block;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-700);
+      margin-bottom: 5px;
+    }
+    .f-group input, .f-group select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      font-family: 'Noto Sans Thai', sans-serif;
+      font-size: 0.92rem;
+      color: var(--ink-900);
+      outline: none;
+    }
+    .f-group input:focus, .f-group select:focus {
+      border-color: var(--green-500);
+      box-shadow: 0 0 0 3px rgba(47, 176, 106, 0.16);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, var(--green-700), var(--green-500)); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, #d8a234, #b5821f); color: #fff; }
+    .btn-line { background: var(--line-green); color: #fff; }
+    .btn-outline { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.24); }
+    .btn-soft { background: var(--green-100); color: var(--green-900); }
+    .btn-danger-soft { background: var(--red-100); color: var(--red-600); }
+    .btn-sm { padding: 8px 14px; font-size: 0.82rem; }
+
+    .auth-error {
+      display: none;
+      background: var(--red-100);
+      border: 1px solid rgba(197, 57, 57, 0.35);
+      color: var(--red-600);
+      border-radius: 11px;
+      padding: 10px 13px;
+      font-size: 0.84rem;
+    }
+    .auth-error.show { display: block; }
+
+    .demo-quick-box {
+      margin-top: 18px;
+      padding: 12px 14px;
+      background: var(--gold-100);
+      border: 1px dashed rgba(184, 135, 40, 0.45);
+      border-radius: 14px;
+      font-size: 0.8rem;
+      color: #634308;
+    }
+    .demo-quick-box strong { display: block; font-family: 'Prompt', sans-serif; margin-bottom: 6px; }
+    .demo-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .demo-pill-btn {
+      background: #fff;
+      border: 1px solid rgba(184, 135, 40, 0.4);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #5c3d06;
+      cursor: pointer;
+    }
+    .demo-pill-btn:hover { background: #fff9eb; }
+
+    .auth-foot {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--ink-500);
+    }
+    .auth-foot a { color: var(--green-800); font-family: 'Prompt', sans-serif; font-weight: 600; }
+
+    /* Member App Topbar & Tabs */
+    .topbar {
+      background: var(--green-950);
+      color: #fff;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      box-shadow: 0 6px 20px rgba(8, 41, 25, 0.16);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--green-700), var(--green-500));
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      text-decoration: none;
+      color: #fff;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    a.avatar:hover {
+      transform: translateY(-1px) scale(1.04);
+      box-shadow: 0 4px 14px rgba(124, 230, 173, 0.32);
+    }
+    .user-chip h1 { font-size: 1.04rem; line-height: 1.25; }
+    .user-chip small { color: #a7d7bc; font-size: 0.78rem; display: block; }
+    .top-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 22px 18px 64px;
+    }
+
+    /* Portal Navigation Tabs */
+    .portal-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 4px;
+      margin-bottom: 18px;
+    }
+    .portal-tab {
+      white-space: nowrap;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--ink-700);
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .portal-tab.active {
+      background: var(--green-900);
+      color: #fff;
+      border-color: var(--green-900);
+      box-shadow: 0 6px 16px rgba(13, 66, 39, 0.2);
+    }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* KYC / Bank Alert Banner */
+    .status-banner {
+      background: var(--gold-100);
+      border: 1.5px solid rgba(184, 135, 40, 0.42);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: #5d3f07;
+    }
+    .status-banner.verified {
+      background: var(--green-100);
+      border-color: rgba(25, 116, 69, 0.32);
+      color: var(--green-950);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .kpi-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 14px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      text-align: left;
+      font-family: inherit;
+    }
+    button.kpi-card.kpi-clickable {
+      width: 100%;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+    }
+    button.kpi-card.kpi-clickable:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(13, 66, 39, 0.13);
+      border-color: var(--green-500);
+      background: #f6fcf8;
+    }
+    button.kpi-card.primary.kpi-clickable:hover {
+      background: linear-gradient(135deg, #0b3a22, #186b40);
+      border-color: #7ee2ab;
+      box-shadow: 0 12px 26px rgba(13, 66, 39, 0.28);
+    }
+    .kpi-card.primary {
+      background: linear-gradient(135deg, var(--green-900), var(--green-700));
+      color: #fff;
+      border-color: transparent;
+    }
+    .kpi-card small {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-500);
+      margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .kpi-card.primary small { color: #c7e7d4; }
+    .kpi-card strong {
+      display: block;
+      font-family: 'Prompt', sans-serif;
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--green-950);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .kpi-card.primary strong { color: #ffe396; }
+    .kpi-sub-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px 6px;
+      font-size: 0.73rem;
+      line-height: 1.4;
+      color: var(--ink-500);
+      margin-top: 2px;
+    }
+    .kpi-card.primary .kpi-sub-meta { color: #d6f1e2; }
+    .kpi-inline-tok { white-space: nowrap; }
+    .kpi-cta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-top: 4px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--green-800);
+      background: #eaf7ef;
+      padding: 2px 9px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .kpi-card.primary .kpi-cta-pill {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffe396;
+    }
+
+    /* Panels */
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .panel-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .panel-head h2 { font-size: 1.08rem; color: var(--green-950); }
+    .panel-head small { color: var(--ink-500); font-size: 0.8rem; display: block; }
+    .panel-body { padding: 20px; }
+
+    /* Share Card */
+    .share-card {
+      background: linear-gradient(135deg, #072617, #114e2f);
+      color: #fff;
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 22px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .share-card > * { min-width: 0; }
+    .voucher-preview-frame {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid rgba(244, 214, 138, 0.58);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.34);
+      background: #04190f;
+      margin-bottom: 12px;
+    }
+    .voucher-preview-frame canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .share-code-pill {
+      display: inline-block;
+      font-family: 'Prompt', monospace;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #ffe396;
+      background: rgba(255,255,255,0.1);
+      border: 1.5px dashed rgba(255,227,150,0.6);
+      padding: 6px 16px;
+      border-radius: 12px;
+      margin: 10px 0;
+    }
+    .share-link-box {
+      background: rgba(0,0,0,0.28);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 0.8rem;
+      word-break: break-all;
+      color: #dff5e8;
+      margin-bottom: 12px;
+    }
+
+    /* Order Tracking Card */
+    .order-card {
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+      background: #fff;
+    }
+    .order-card:last-child { margin-bottom: 0; }
+    .order-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .step-node {
+      text-align: center;
+      padding: 9px 8px;
+      border-radius: 12px;
+      background: #f1f5f2;
+      color: var(--ink-500);
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .step-node.done {
+      background: var(--green-100);
+      color: var(--green-900);
+      border: 1px solid rgba(25, 116, 69, 0.3);
+    }
+    .step-node.current {
+      background: var(--blue-100);
+      color: var(--blue-600);
+      border: 1.5px solid rgba(29, 99, 184, 0.45);
+    }
+    .track-highlight {
+      background: var(--green-50);
+      border: 1.5px solid rgba(25, 116, 69, 0.25);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+    .b-pending { background: var(--gold-100); color: #825c12; }
+    .b-shipped { background: var(--blue-100); color: var(--blue-600); }
+    .b-delivered, .b-verified, .b-approved { background: var(--green-100); color: var(--green-900); }
+    .b-paid { background: var(--blue-100); color: var(--blue-600); }
+    .b-cancelled, .b-rejected { background: var(--red-100); color: var(--red-600); }
+    .b-unverified { background: #eef1ef; color: var(--ink-500); }
+
+    /* Commission Pipeline & Table */
+    .pipe-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .pipe-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .pipe-box strong { font-family: 'Prompt', sans-serif; font-size: 1.25rem; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 620px; }
+    th {
+      background: var(--green-50);
+      color: var(--green-900);
+      font-family: 'Prompt', sans-serif;
+      font-weight: 600;
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    td { padding: 12px 14px; border-bottom: 1px solid var(--border); }
+    tr:last-child td { border-bottom: none; }
+
+    /* KYC & Bank Grid */
+    .kyc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .kyc-card {
+      background: var(--green-50);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: grid;
+      gap: 13px;
+      align-content: start;
+    }
+    .kyc-card h3 { font-size: 1.02rem; color: var(--green-950); }
+    .doc-preview-img {
+      max-height: 150px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: none;
+      margin-top: 8px;
+    }
+    .doc-preview-img.show { display: block; }
+
+    .empty-box {
+      text-align: center;
+      padding: 34px 18px;
+      color: var(--ink-500);
+      font-size: 0.92rem;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      background: var(--green-950);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 200;
+      max-width: 92vw;
+    }
+    .toast.show { opacity: 1; }
+
+    /* Member Payout Slip Modal & Failed Alert Banner */
+    .comm-failed-alert {
+      display: none;
+      margin-bottom: 16px;
+      padding: 15px 18px;
+      border-radius: 16px;
+      border: 1.5px solid #f87171;
+      background: linear-gradient(135deg, #fef2f2 0%, #fff1f2 100%);
+      color: #991b1b;
+    }
+    .comm-failed-alert.show { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .m-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 31, 20, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 220;
+    }
+    .m-modal-backdrop.open { display: flex; }
+    .m-modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      background: #ffffff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(11, 31, 20, 0.34);
+      border: 1px solid var(--border);
+    }
+    .m-modal-head {
+      background: linear-gradient(135deg, var(--green-950) 0%, var(--green-800) 100%);
+      color: #fff;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .m-modal-close {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* Loyalty Points Wallet, U-Stamp Card & Voucher Vault */
+    .pts-hero-card {
+      background: linear-gradient(135deg, #0b3d24 0%, #16653c 60%, #1c7c4a 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: center;
+      box-shadow: var(--shadow-md);
+    }
+    .pts-balance-big {
+      font-family: 'Prompt', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #ffe396;
+      line-height: 1.1;
+      margin: 6px 0;
+    }
+    .pts-rate-pill {
+      display: inline-block;
+      background: rgba(255, 227, 150, 0.18);
+      border: 1px solid rgba(255, 227, 150, 0.45);
+      color: #ffe396;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .pts-mini-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .pts-mini-box {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .pts-mini-box small { display: block; font-size: 0.74rem; color: #bfe5ce; }
+    .pts-mini-box strong { font-family: 'Prompt', sans-serif; font-size: 1.05rem; color: #fff; }
+
+    /* U-Stamp 10-Slot Card */
+    .stamp-card-box {
+      background: linear-gradient(180deg, #fffdf5 0%, #fff8e6 100%);
+      border: 2px solid #e6c36a;
+      border-radius: 20px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+    }
+    .stamp-slots-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .stamp-slot {
+      aspect-ratio: 1 / 1;
+      max-height: 82px;
+      border-radius: 50%;
+      border: 2px dashed #d6b668;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.72rem;
+      color: #a68b44;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 82px;
+      transition: transform 0.2s ease;
+    }
+    .stamp-slot.filled {
+      border: 2.5px solid #b88728;
+      background: linear-gradient(135deg, #1C48A6, #0e4a2b);
+      color: #ffe396;
+      box-shadow: 0 6px 14px rgba(13, 66, 39, 0.2);
+      transform: scale(1.03);
+    }
+    .stamp-slot .st-ico { font-size: 1.2rem; line-height: 1.1; }
+    .stamp-slot small { font-size: 0.64rem; opacity: 0.9; }
+
+    /* Redeem Catalog Grid */
+    .redeem-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .redeem-card {
+      background: var(--green-50);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: center;
+    }
+    .redeem-card.popular {
+      border-color: var(--gold-600);
+      background: linear-gradient(180deg, #fffdf4, #fef6df);
+    }
+    .redeem-val {
+      font-family: 'Prompt', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--green-900);
+      line-height: 1.1;
+    }
+    .redeem-cost {
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #92400e;
+    }
+
+    /* Voucher Cards Vault */
+    .voucher-vault-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .voucher-ticket {
+      border: 1.5px dashed var(--green-600);
+      background: linear-gradient(135deg, #F4F8FF, #ffffff);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .voucher-ticket.used {
+      border-color: #cbd5e1;
+      background: #f8fafc;
+      opacity: 0.72;
+    }
+    .voucher-code-pill {
+      display: inline-block;
+      font-family: 'Prompt', monospace;
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: 0.06em;
+      color: var(--green-950);
+      background: #e2f5e9;
+      padding: 4px 12px;
+      border-radius: 8px;
+    }
+    .custom-redeem-bar {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: #f8fbf9;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @media (max-width: 1020px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 860px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .share-card, .kyc-grid, .pipe-grid, .pts-hero-card, .voucher-vault-grid { grid-template-columns: 1fr; }
+      .redeem-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .topbar { position: static; }
+      .top-btns { width: 100%; }
+      .top-btns .btn { flex: 1 1 auto; text-align: center; justify-content: center; }
+    }
+    @media (max-width: 520px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .stepper { grid-template-columns: 1fr; }
+      .stamp-slots-grid { gap: 6px; }
+      .stamp-slot { max-width: 60px; max-height: 60px; font-size: 0.62rem; }
+      .stamp-slot .st-ico { font-size: 0.98rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Member Login / Register Gate -->
+  <section class="auth-gate" id="memberAuthGate" aria-label="เข้าสู่ระบบสมาชิก">
+    <div class="auth-card">
+      <div class="auth-logo">👤</div>
+      <h1>พอร์ทัลสมาชิก Synergy</h1>
+      <p class="auth-sub">เช็กประวัติสั่งซื้อ ติดตามเลขพัสดุ รายงานค่าคอมมิชชั่น และยืนยันตัวตน KYC</p>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-mode="login">เข้าสู่ระบบ</button>
+        <button type="button" class="auth-tab" data-auth-mode="register">สมัครสมาชิกใหม่</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="memberLoginForm" class="form-stack" novalidate>
+        <div class="f-group">
+          <label for="loginPhone">เบอร์โทรศัพท์ (กรอกตัวเลขติดกัน ไม่มีขีด)</label>
+          <input id="loginPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="เช่น 0891234567" required />
+        </div>
+        <div class="f-group">
+          <label for="loginPass">รหัสผ่าน</label>
+          <input id="loginPass" type="password" placeholder="กรอกรหัสผ่าน" required />
+        </div>
+        <div class="auth-error" id="loginErr"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%; padding:12px;">เข้าสู่ระบบสมาชิก →</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="memberRegisterForm" class="form-stack" style="display:none;" novalidate>
+        <div class="f-group">
+          <label for="regName">ชื่อ - นามสกุล หรือ ชื่อเล่น *</label>
+          <input id="regName" type="text" placeholder="เช่น คุณสมหญิง ใจดี" required />
+        </div>
+        <div class="f-group">
+          <label for="regPhone">เบอร์โทรศัพท์ (กรอกตัวเลขติดกัน ไม่มีขีด • เชื่อมประวัติสั่งซื้ออัตโนมัติ) *</label>
+          <input id="regPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="เช่น 0891234567" required />
+        </div>
+        <div class="f-group">
+          <label for="regPass">ตั้งรหัสผ่าน (อย่างน้อย 4 ตัวอักษร) *</label>
+          <input id="regPass" type="password" placeholder="ตั้งรหัสผ่านของคุณ" required />
+        </div>
+        <div class="auth-error" id="regErr"></div>
+        <button type="submit" class="btn btn-gold" style="width:100%; padding:12px;">สมัครสมาชิก & รับลิงก์แนะนำทันที →</button>
+      </form>
+
+      <!-- Demo Quick Login Helpers -->
+      <div class="demo-quick-box">
+        <strong>💡 บัญชีตัวอย่างสำหรับทดสอบ (รหัสผ่าน: 123456)</strong>
+        <div class="demo-pills">
+          <button type="button" class="demo-pill-btn" data-demo-phone="0891234567">👑 คุณนัท (ค่าคอม ฿700 + KYC ผ่าน)</button>
+          <button type="button" class="demo-pill-btn" data-demo-phone="0916667788">📦 คุณฟ้า (มีพัสดุ Flash Express)</button>
+          <button type="button" class="demo-pill-btn" data-demo-phone="0842223344">⏳ คุณเจ (ค่าคอม ฿400 + รอตรวจ KYC)</button>
+        </div>
+      </div>
+
+      <div class="auth-foot">
+        <a href="index.html">← กลับหน้าสั่งซื้อสินค้า</a>
+        <span id="memberModeBadge">🔒 Member Portal</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Authenticated Member Portal -->
+  <div id="memberApp">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="user-chip">
+          <a href="index.html" class="avatar" id="hdrLogoHomeLink" title="กลับหน้าเซลล์เพจ" aria-label="กลับหน้าเซลล์เพจ">🌿</a>
+          <div>
+            <h1 id="hdrMemberName">สวัสดี สมาชิก</h1>
+            <small id="hdrMemberMeta">เบอร์โทร • รหัสแนะนำ</small>
+          </div>
+        </div>
+        <div class="top-btns">
+          <a href="index.html" class="btn btn-outline btn-sm" id="backToSalesPageBtn">🏠 กลับหน้าเซลล์เพจ</a>
+          <a href="index.html#order" class="btn btn-primary btn-sm" id="memberShopMoreBtn">🛒 สั่งซื้อเพิ่ม</a>
+          <button type="button" class="btn btn-danger-soft btn-sm" id="memberLogoutBtn">🚪 ออกจากระบบ</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- KYC / Bank Status Banner -->
+      <div class="status-banner" id="kycTopBanner"></div>
+
+      <!-- Navigation Tabs -->
+      <nav class="portal-tabs" id="portalTabs" aria-label="เมนูสมาชิก">
+        <button type="button" class="portal-tab active" data-tab="overview">🏠 ภาพรวม & ลิงก์แชร์</button>
+        <button type="button" class="portal-tab" data-tab="points" id="tabPointsBtn">⭐ แต้ม & U-Stamp</button>
+        <button type="button" class="portal-tab" data-tab="orders" id="tabOrdersBtn">📦 ออเดอร์ & ติดตามพัสดุ</button>
+        <button type="button" class="portal-tab" data-tab="commissions" id="tabCommBtn">💰 รายงานค่าคอมมิชชั่น</button>
+        <button type="button" class="portal-tab" data-tab="kyc" id="tabKycBtn">🪪 ยืนยันตัวตน KYC & บัญชีรับเงิน</button>
+      </nav>
+
+      <!-- TAB 1: Overview & Share Link -->
+      <section class="tab-pane active" id="pane-overview">
+        <div class="kpi-grid" id="memberKpiGrid">
+          <button type="button" class="kpi-card primary kpi-clickable" data-jump-tab="commissions" title="คลิกดูรายงานค่าคอมมิชชั่นและสลิปโอนเงิน">
+            <div>
+              <small>💰 ค่าคอมมิชชั่นสะสมรวม</small>
+              <strong id="mKpiEarned">฿0</strong>
+              <div class="kpi-sub-meta" id="mKpiEarnedSub">โอนแล้ว ฿0 • พร้อมโอน ฿0 • รออนุมัติ ฿0</div>
+            </div>
+            <span class="kpi-cta-pill">ดูรายงาน & สลิป →</span>
+          </button>
+          <button type="button" class="kpi-card kpi-clickable" data-jump-tab="orders" title="คลิกดูประวัติการสั่งซื้อและติดตามเลขพัสดุ">
+            <div>
+              <small>📦 ประวัติการสั่งซื้อของฉัน</small>
+              <strong id="mKpiMyOrders">0 ออเดอร์</strong>
+              <div class="kpi-sub-meta" id="mKpiMyOrdersSub">รวม 0 ขวด • กำลังจัดส่ง 0</div>
+            </div>
+            <span class="kpi-cta-pill">ติดตามพัสดุ →</span>
+          </button>
+          <button type="button" class="kpi-card kpi-clickable" data-jump-tab="commissions" title="คลิกดูรายการเพื่อนที่สั่งซื้อผ่านลิงก์แนะนำของคุณ">
+            <div>
+              <small>🔗 คลิกลิงก์แนะนำ & ปิดขาย</small>
+              <strong id="mKpiClicks">0 คลิก</strong>
+              <div class="kpi-sub-meta" id="mKpiConv">เพื่อนสั่งซื้อ 0 ออเดอร์ (0%)</div>
+            </div>
+            <span class="kpi-cta-pill">ดูยอดเพื่อนสั่งซื้อ →</span>
+          </button>
+          <button type="button" class="kpi-card kpi-clickable" data-jump-tab="points" title="คลิกดูแต้มสะสม U-Stamp และแลกคูปองส่วนลด">
+            <div>
+              <small>⭐ แต้มสะสม & U-Stamp</small>
+              <strong id="mKpiPoints" style="color:#b45309;">0 แต้ม</strong>
+              <div class="kpi-sub-meta" id="mKpiPointsSub">มูลค่า ฿0</div>
+            </div>
+            <span class="kpi-cta-pill" style="background:#fef3c7; color:#92400e;">แลกคูปองเลย →</span>
+          </button>
+          <button type="button" class="kpi-card kpi-clickable" data-jump-tab="kyc" title="คลิกตรวจสอบหรือแก้ไขข้อมูล KYC และบัญชีธนาคารรับโอน">
+            <div>
+              <small>🪪 สถานะ KYC & บัญชีรับโอน</small>
+              <strong id="mKpiKyc">-</strong>
+              <div class="kpi-sub-meta" id="mKpiBank">ยังไม่ระบุบัญชีธนาคาร</div>
+            </div>
+            <span class="kpi-cta-pill">ดู/แก้ไขบัญชี →</span>
+          </button>
+        </div>
+
+        <!-- Personal Affiliate Share Box with Luxury VIP Gift Voucher Card -->
+        <div class="share-card">
+          <div>
+            <small style="color:#f4d88c; font-weight:700; letter-spacing:0.06em;">✦ VIP GIFT VOUCHER • ลิงก์แนะนำส่วนตัวแบบ Win-Win</small>
+            <h2 style="font-size:1.28rem; margin-top:4px;">แชร์ให้เพื่อนลดทันที <span id="mShareDisc">฿100</span>/ขวด • คุณรับ <span id="mShareComm">฿100</span>/ขวด</h2>
+            <div class="share-code-pill" id="mRefCodeBig">UTS-XXXX</div>
+            <p style="margin:0 0 12px; font-size:0.84rem; color:#cce7d7;">แชร์ลิงก์เข้า LINE จะขึ้นแบนเนอร์การ์ดเวาเชอร์สวยหรูอัตโนมัติ หรือกดบันทึกภาพการ์ดส่วนตัวที่มีชื่อและโค้ดของคุณส่งให้เพื่อนได้ทันที</p>
+            <div style="font-size:0.76rem; color:#a4d4b9; margin-bottom:5px;">ลิงก์แนะนำส่วนตัวของคุณ:</div>
+            <div class="share-link-box" id="mShareLinkText"></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-line btn-sm" id="mShareLineBtn">💬 แชร์การ์ด & ลิงก์เข้า LINE</button>
+              <button type="button" class="btn btn-gold btn-sm" id="mDownloadVoucherBtn">🖼️ บันทึกภาพการ์ดเวาเชอร์</button>
+              <button type="button" class="btn btn-primary btn-sm" id="mCopyShareBtn">📋 คัดลอกลิงก์</button>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:0.78rem; color:#f4d88c; font-weight:600; margin-bottom:6px;">✦ การ์ด VIP Gift Voucher ส่วนตัวของคุณ:</div>
+            <div class="voucher-preview-frame">
+              <canvas id="memberVoucherCanvas" aria-label="การ์ด VIP Gift Voucher ส่วนตัว"></canvas>
+            </div>
+            <div style="font-size:0.74rem; color:#b8dec8; text-align:center;">ภาพความละเอียดสูง HD (1200×675) พร้อมชื่อและรหัสคูปองของคุณ</div>
+          </div>
+        </div>
+
+        <!-- Quick Latest Order Preview -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>📦 ออเดอร์และการจัดส่งล่าสุดของคุณ</h2>
+              <small>ติดตามเลขพัสดุและสถานะขนส่งได้แบบเรียลไทม์</small>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm" data-jump-tab="orders">ดูทั้งหมด →</button>
+          </div>
+          <div class="panel-body" id="overviewLatestOrder"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Loyalty Points Wallet, U-Stamp Card & Voucher Redemption -->
+      <section class="tab-pane" id="pane-points">
+        <div class="pts-hero-card">
+          <div>
+            <span class="pts-rate-pill">⭐ LOYALTY POINTS • มาตรฐาน 20 แต้ม = 1 บาท</span>
+            <div class="pts-balance-big" id="ptWalletAvail">0 แต้ม</div>
+            <div style="font-size:0.95rem; color:#d5f2e1;">
+              มูลค่าแลกส่วนลดได้ทันที: <strong id="ptWalletBaht" style="color:#ffe396; font-family:'Prompt',sans-serif; font-size:1.15rem;">฿0.00</strong>
+            </div>
+            <div style="font-size:0.78rem; color:#a8d8bd; margin-top:6px;">
+              รับแต้มอัตโนมัติตามเรตแต่ละสินค้าเมื่อจัดส่งสำเร็จ • ใช้แลกคูปองส่วนลดเงินสด หรือสะสมแลกสิทธิพิเศษพาร์ตเนอร์ในอนาคต
+            </div>
+          </div>
+          <div class="pts-mini-stats">
+            <div class="pts-mini-box">
+              <small>⏳ แต้มรอปลดล็อก (รอส่งสำเร็จ)</small>
+              <strong id="ptWalletPending">+0 แต้ม</strong>
+            </div>
+            <div class="pts-mini-box">
+              <small>🎟️ คูปองพร้อมใช้งาน</small>
+              <strong id="ptWalletActiveVouchers">0 ใบ</strong>
+            </div>
+            <div class="pts-mini-box">
+              <small>📈 แต้มสะสมรวมตลอดชีพ</small>
+              <strong id="ptWalletEarned">0 แต้ม</strong>
+            </div>
+            <div class="pts-mini-box">
+              <small>🎁 แต้มที่แลกใช้ไปแล้ว</small>
+              <strong id="ptWalletRedeemed">0 แต้ม</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- U-Stamp 10-Slot Card -->
+        <div class="stamp-card-box">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+            <div>
+              <h2 style="font-size:1.12rem; color:#784d06;">🏅 บัตรสะสม U-Stamp</h2>
+              <small style="color:#7c5b1e;">ทุก 100 แต้ม = 1 ดวง U-Stamp • สะสมครบ <strong>10 ดวง (1,000 แต้ม)</strong> กดรับคูปองส่วนลดเงินสด <strong>฿50</strong> ทันที!</small>
+            </div>
+            <span class="badge b-pending" id="stampProgressBadge" style="font-size:0.84rem; padding:6px 14px;">0 / 10 ดวง</span>
+          </div>
+
+          <div class="stamp-slots-grid" id="stampSlotsGrid"></div>
+
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+            <small id="stampHintText" style="color:#7c5b1e; font-weight:500;">สะสมแต้มเพิ่มเพื่อปลดล็อกคูปองส่วนลด ฿50</small>
+            <button type="button" class="btn btn-gold btn-sm" id="stampRedeemBtn" disabled>🎁 แลก 10 U-Stamp → คูปอง ฿50</button>
+          </div>
+        </div>
+
+        <!-- Redeem Points into Cash Discount Vouchers -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>🎁 แลกแต้มเป็นคูปองส่วนลดเงินสด (เรต 20 แต้ม = 1 บาท)</h2>
+              <small>กดแลกรับรหัสคูปอง PTS-... ทันที แล้วนำไปใช้ลดราคาเพิ่มในหน้าสั่งซื้อสินค้าได้เลย</small>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="redeem-grid" id="redeemCatalogGrid">
+              <div class="redeem-card">
+                <div>
+                  <div class="redeem-val">฿20</div>
+                  <div class="redeem-cost">ใช้ 400 แต้ม</div>
+                  <small style="color:var(--ink-500); font-size:0.74rem;">คูปองส่วนลดเงินสด</small>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" data-redeem-pts="400">แลกเลย (400 แต้ม)</button>
+              </div>
+              <div class="redeem-card popular">
+                <div>
+                  <span class="badge b-pending" style="margin-bottom:4px;">⭐ ยอดนิยม • 10 U-Stamp</span>
+                  <div class="redeem-val">฿50</div>
+                  <div class="redeem-cost">ใช้ 1,000 แต้ม</div>
+                  <small style="color:var(--ink-500); font-size:0.74rem;">คูปองส่วนลดเงินสด</small>
+                </div>
+                <button type="button" class="btn btn-gold btn-sm" data-redeem-pts="1000">แลกเลย (1,000 แต้ม)</button>
+              </div>
+              <div class="redeem-card">
+                <div>
+                  <div class="redeem-val">฿100</div>
+                  <div class="redeem-cost">ใช้ 2,000 แต้ม</div>
+                  <small style="color:var(--ink-500); font-size:0.74rem;">คูปองส่วนลดเงินสด</small>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" data-redeem-pts="2000">แลกเลย (2,000 แต้ม)</button>
+              </div>
+              <div class="redeem-card">
+                <div>
+                  <div class="redeem-val">฿250</div>
+                  <div class="redeem-cost">ใช้ 5,000 แต้ม</div>
+                  <small style="color:var(--ink-500); font-size:0.74rem;">คูปองส่วนลดเงินสด VIP</small>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" data-redeem-pts="5000">แลกเลย (5,000 แต้ม)</button>
+              </div>
+            </div>
+
+            <form id="customRedeemForm" class="custom-redeem-bar">
+              <strong style="font-family:'Prompt',sans-serif; font-size:0.86rem; color:var(--green-950);">⚡ กำหนดแต้มแลกเอง:</strong>
+              <input id="customRedeemInput" type="number" min="200" step="20" value="200" style="width:130px; padding:8px 12px; border-radius:10px; border:1.5px solid var(--border); font-family:'Prompt',sans-serif; font-weight:700;" />
+              <span style="font-size:0.84rem; color:var(--ink-700);">แต้ม = คูปองลด <strong id="customRedeemBahtPreview" style="color:var(--green-800);">฿10</strong> <small style="color:var(--ink-500);">(ขั้นต่ำ 200 แต้ม • ทวีคูณของ 20)</small></span>
+              <button type="submit" class="btn btn-soft btn-sm" style="margin-left:auto;">🎟️ แลกคูปองตามจำนวนนี้</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- My Vouchers Vault -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>🎟️ คูปองส่วนลดของฉัน (My Points Vouchers)</h2>
+              <small>กด "ใช้คูปองสั่งซื้อทันที" เพื่อนำรหัสคูปองไปกรอกอัตโนมัติในหน้าสั่งซื้อสินค้า</small>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="voucher-vault-grid" id="myVouchersGrid"></div>
+          </div>
+        </div>
+
+        <!-- Points Transaction History -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>📋 ประวัติการรับและใช้แต้มสะสม</h2>
+              <small>ตรวจสอบทุกแต้มที่ได้รับจากคำสั่งซื้อ โบนัสแคมเปญ และการแลกคูปอง (20 แต้ม = 1 บาท)</small>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>วันที่ / เวลา</th>
+                  <th>รายการ / อ้างอิง</th>
+                  <th>แต้มรับ (+)</th>
+                  <th>แต้มใช้ (-)</th>
+                  <th>มูลค่าเทียบเท่า (฿)</th>
+                </tr>
+              </thead>
+              <tbody id="memberPointsHistoryBody"></tbody>
+              <tfoot id="memberPointsHistoryFoot" style="background:#ecf8f1; font-weight:700;"></tfoot>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: My Orders & Parcel Tracking -->
+      <section class="tab-pane" id="pane-orders">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>📦 ประวัติการสั่งซื้อ & ติดตามสถานะการจัดส่ง</h2>
+              <small>แสดงรายการสั่งซื้อทั้งหมดที่ผูกกับเบอร์โทรของคุณ พร้อมลิงก์เช็กพัสดุตรงกับบริษัทขนส่ง</small>
+            </div>
+            <a href="index.html#order" class="btn btn-primary btn-sm">＋ สั่งซื้อสินค้าเพิ่ม</a>
+          </div>
+          <div class="panel-body" id="myOrdersContainer"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: Commission Report & History -->
+      <section class="tab-pane" id="pane-commissions">
+        <div class="pipe-grid">
+          <div class="pipe-box">
+            <div>
+              <div style="font-size:0.8rem; color:var(--ink-500);">รออนุมัติ (รอเพื่อนรับสินค้า)</div>
+              <small style="color:var(--ink-500);">อนุมัติเมื่อจัดส่งสำเร็จ</small>
+            </div>
+            <strong id="cPipePending" style="color:var(--gold-600);">฿0</strong>
+          </div>
+          <div class="pipe-box">
+            <div>
+              <div style="font-size:0.8rem; color:var(--ink-500);">อนุมัติแล้ว (พร้อมโอน)</div>
+              <small style="color:var(--ink-500);">รอโอนเข้าบัญชีที่คุณผูกไว้</small>
+            </div>
+            <strong id="cPipeApproved" style="color:var(--green-700);">฿0</strong>
+          </div>
+          <div class="pipe-box">
+            <div>
+              <div style="font-size:0.8rem; color:var(--ink-500);">โอนค่าคอมมิชชั่นเรียบร้อยแล้ว</div>
+              <small style="color:var(--ink-500);">ยอดค่าคอมที่รับเรียบร้อย (ดูสลิป & วันที่โอนได้)</small>
+            </div>
+            <strong id="cPipePaid" style="color:var(--blue-600);">฿0</strong>
+          </div>
+        </div>
+
+        <div class="comm-failed-alert" id="memberCommFailedAlert" role="alert">
+          <div>
+            <div style="font-family:'Prompt',sans-serif; font-weight:700; font-size:0.96rem; margin-bottom:4px;">⚠️ แจ้งเตือน: พบรายการโอนค่าคอมมิชชั่นไม่สำเร็จ!</div>
+            <div id="memberCommFailedAlertText" style="font-size:0.84rem; line-height:1.5;"></div>
+          </div>
+          <button type="button" class="btn btn-sm" data-jump-tab="kyc" style="background:#dc2626; color:#fff;">🏦 แก้ไขเลขบัญชีรับเงินทันที →</button>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>💰 ประวัติการรับค่าคอมมิชชั่นจากเพื่อนที่สั่งซื้อ</h2>
+              <small>แสดงรายการสั่งซื้อที่ใช้ลิงก์/รหัสแนะนำของคุณ (ปกปิดนามสกุลลูกค้าเพื่อความเป็นส่วนตัว)</small>
+            </div>
+            <button type="button" class="btn btn-gold btn-sm" data-jump-tab="kyc">🪪 ตั้งค่าบัญชีรับโอน</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>วันที่ / ออเดอร์</th>
+                  <th>เพื่อนที่สั่งซื้อ</th>
+                  <th>แพ็กเกจ</th>
+                  <th>จำนวน</th>
+                  <th>ค่าคอมมิชชั่น</th>
+                  <th>สถานะจัดส่ง</th>
+                  <th>สถานะค่าคอม</th>
+                </tr>
+              </thead>
+              <tbody id="commHistoryBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: KYC & Payout Bank Account -->
+      <section class="tab-pane" id="pane-kyc">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>🪪 ยืนยันตัวตน (KYC) และบัญชีธนาคารสำหรับรับโอนค่าคอมมิชชั่น</h2>
+              <small>ชื่อ-นามสกุลบนบัตรประชาชนควรตรงกับชื่อบัญชีธนาคารเพื่อความปลอดภัยในการโอนค่าแนะนำ</small>
+            </div>
+            <span id="kycPanelBadge" class="badge b-unverified">ยังไม่ยืนยันตัวตน</span>
+          </div>
+
+          <form id="kycBankForm" class="panel-body">
+            <div class="kyc-grid">
+              <!-- Left: KYC Verification -->
+              <div class="kyc-card">
+                <h3>1. ข้อมูลยืนยันตัวตน (KYC)</h3>
+                <div class="f-group">
+                  <label for="kycFullName">ชื่อ - นามสกุลจริง (ตามบัตรประชาชน) *</label>
+                  <input id="kycFullName" type="text" placeholder="เช่น นายสมชาย ใจดี" required />
+                </div>
+                <div class="f-group">
+                  <label for="kycIdCard">เลขบัตรประจำตัวประชาชน 13 หลัก (กรอกตัวเลขติดกัน ไม่มีขีด • เก็บแบบปิดบังเลข)</label>
+                  <input id="kycIdCard" type="text" inputmode="numeric" maxlength="13" placeholder="เช่น 1100800123456 (กรอก 13 หลักติดกัน)" />
+                  <small id="kycIdMaskedHint" style="color:var(--green-800); font-size:0.76rem;"></small>
+                </div>
+                <div class="f-group">
+                  <label for="kycDobDay">วัน / เดือน / ปีเกิด (พ.ศ. / ค.ศ.)</label>
+                  <input id="kycDob" type="hidden" />
+                  <div style="display:grid; grid-template-columns:0.85fr 1.25fr 1.35fr; gap:8px;">
+                    <select id="kycDobDay" aria-label="วันเกิด">
+                      <option value="">วัน</option>
+                    </select>
+                    <select id="kycDobMonth" aria-label="เดือนเกิด">
+                      <option value="">เดือน</option>
+                      <option value="01">มกราคม</option>
+                      <option value="02">กุมภาพันธ์</option>
+                      <option value="03">มีนาคม</option>
+                      <option value="04">เมษายน</option>
+                      <option value="05">พฤษภาคม</option>
+                      <option value="06">มิถุนายน</option>
+                      <option value="07">กรกฎาคม</option>
+                      <option value="08">สิงหาคม</option>
+                      <option value="09">กันยายน</option>
+                      <option value="10">ตุลาคม</option>
+                      <option value="11">พฤศจิกายน</option>
+                      <option value="12">ธันวาคม</option>
+                    </select>
+                    <select id="kycDobYear" aria-label="ปีเกิด พ.ศ.">
+                      <option value="">ปี พ.ศ.</option>
+                    </select>
+                  </div>
+                  <small id="kycDobPreviewHint" style="color:var(--green-800); font-size:0.75rem; margin-top:3px;">เลือกปีเกิดเป็น พ.ศ. ได้เลยครับ ระบบแปลงเป็นมาตรฐานให้อัตโนมัติ</small>
+                </div>
+                <div class="f-group">
+                  <label for="kycDocFile">แนบรูปถ่ายบัตรประชาชน / เซลฟี่คู่บัตร (JPG/PNG)</label>
+                  <input id="kycDocFile" type="file" accept="image/*" />
+                  <small id="kycDocNameHint" style="color:var(--ink-500); font-size:0.76rem;"></small>
+                  <img id="kycDocPreview" class="doc-preview-img" alt="ตัวอย่างเอกสาร KYC" />
+                </div>
+              </div>
+
+              <!-- Right: Bank Account for Commission Payout -->
+              <div class="kyc-card">
+                <h3>2. บัญชีธนาคาร / พร้อมเพย์ รับโอนค่าคอม</h3>
+                <div class="f-group">
+                  <label for="bankName">ธนาคาร *</label>
+                  <select id="bankName" required>
+                    <option value="">-- เลือกธนาคาร --</option>
+                    <option value="ธนาคารกสิกรไทย (KBANK)">ธนาคารกสิกรไทย (KBANK)</option>
+                    <option value="ธนาคารไทยพาณิชย์ (SCB)">ธนาคารไทยพาณิชย์ (SCB)</option>
+                    <option value="ธนาคารกรุงเทพ (BBL)">ธนาคารกรุงเทพ (BBL)</option>
+                    <option value="ธนาคารกรุงไทย (KTB)">ธนาคารกรุงไทย (KTB)</option>
+                    <option value="ธนาคารกรุงศรีอยุธยา (BAY)">ธนาคารกรุงศรีอยุธยา (BAY)</option>
+                    <option value="ธนาคารทหารไทยธนชาต (TTB)">ธนาคารทหารไทยธนชาต (TTB)</option>
+                    <option value="ธนาคารออมสิน (GSB)">ธนาคารออมสิน (GSB)</option>
+                    <option value="พร้อมเพย์ (PromptPay)">พร้อมเพย์ (PromptPay)</option>
+                  </select>
+                </div>
+                <div class="f-group">
+                  <label for="bankAccountName">ชื่อบัญชี (ต้องตรงกับชื่อ-นามสกุล KYC) *</label>
+                  <input id="bankAccountName" type="text" placeholder="เช่น นายสมชาย ใจดี" required />
+                </div>
+                <div class="f-group">
+                  <label for="bankAccountNumber">เลขที่บัญชีธนาคาร (กรอกตัวเลขติดกัน ไม่มีขีด) *</label>
+                  <input id="bankAccountNumber" type="text" inputmode="numeric" maxlength="16" placeholder="เช่น 0982445671" required />
+                </div>
+                <div class="f-group">
+                  <label for="promptpayInput">เบอร์โทรศัพท์ / เลขพร้อมเพย์ (กรอกตัวเลขติดกัน ไม่มีขีด)</label>
+                  <input id="promptpayInput" type="text" inputmode="numeric" maxlength="13" placeholder="เช่น 0891234567" />
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top:20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+              <small style="color:var(--ink-500);">🔒 ข้อมูลเลขบัตรประชาชนถูกจัดเก็บแบบ Mask เพื่อความปลอดภัย ใช้สำหรับตรวจสอบสิทธิ์โอนค่าคอมมิชชั่นเท่านั้น</small>
+              <button type="submit" class="btn btn-primary" style="padding:12px 26px;">💾 บันทึกข้อมูล KYC & บัญชีรับเงิน</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Member Commission Payout Slip Viewer Modal -->
+  <div class="m-modal-backdrop" id="memberPayoutSlipModal" role="dialog" aria-modal="true" aria-label="สลิปโอนค่าคอมมิชชั่น">
+    <div class="m-modal-sheet">
+      <div class="m-modal-head">
+        <div>
+          <h3 id="mpsTitle" style="font-size:1.02rem; margin:0;">🧾 สลิปโอนค่าคอมมิชชั่น</h3>
+          <small id="mpsSub" style="opacity:0.88; font-size:0.78rem;">หลักฐานการโอนเงินจากทางร้าน</small>
+        </div>
+        <button type="button" class="m-modal-close" id="closeMpsBtn" aria-label="ปิดหน้าต่าง">×</button>
+      </div>
+      <div style="padding:18px 20px; display:grid; gap:14px;">
+        <div id="mpsMeta" style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:12px; padding:12px 14px; font-size:0.84rem; display:grid; gap:4px;"></div>
+        <div style="background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:12px; text-align:center;">
+          <img id="mpsImg" src="" alt="สลิปโอนค่าคอมมิชชั่น" style="max-height:380px; max-width:100%; border-radius:8px; box-shadow:0 4px 14px rgba(15,23,42,0.1);" />
+        </div>
+        <div style="display:flex; justify-content:flex-end;">
+          <button type="button" class="btn btn-primary btn-sm" id="closeMpsBtn2">ปิดหน้าต่าง</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="demo-store.js"></script>
+  <script src="theme-engine.js"></script>
+  <script src="voucher-card.js"></script>
+  <script>
+    let memberServerAvailable = false;
+    let memberPayload = null;
+    let uploadedKycFileName = '';
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3400);
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function fmtBaht(n) {
+      return '฿' + Number(n || 0).toLocaleString('th-TH');
+    }
+
+    function kycBadgeHtml(status) {
+      const map = {
+        verified: ['✓ ยืนยันตัวตน KYC แล้ว', 'b-verified'],
+        pending: ['⏳ รอแอดมินตรวจสอบ KYC', 'b-pending'],
+        rejected: ['✕ ไม่ผ่าน KYC (ส่งใหม่)', 'b-rejected'],
+        unverified: ['ยังไม่ยืนยันตัวตน KYC', 'b-unverified']
+      };
+      const [label, cls] = map[status] || map.unverified;
+      return `<span class="badge ${cls}">${label}</span>`;
+    }
+
+    function orderStatusLabel(status) {
+      const map = {
+        pending: ['⏳ เตรียมจัดส่ง', 'b-pending'],
+        shipped: ['🚚 กำลังจัดส่ง', 'b-shipped'],
+        delivered: ['✓ จัดส่งสำเร็จ', 'b-delivered'],
+        cancelled: ['ยกเลิก', 'b-cancelled']
+      };
+      const [label, cls] = map[status] || [status, 'b-unverified'];
+      return `<span class="badge ${cls}">${label}</span>`;
+    }
+
+    function commStatusLabel(status) {
+      const map = {
+        pending: ['รออนุมัติ', 'b-pending'],
+        approved: ['อนุมัติแล้ว (พร้อมโอน)', 'b-approved'],
+        failed: ['⚠️ โอนไม่สำเร็จ', 'b-cancelled'],
+        paid: ['✓ โอนค่าคอมมิชชั่นเรียบร้อยแล้ว', 'b-paid'],
+        cancelled: ['ยกเลิก', 'b-cancelled']
+      };
+      const [label, cls] = map[status] || [status, 'b-unverified'];
+      return `<span class="badge ${cls}">${label}</span>`;
+    }
+
+    // --- Switch Login / Register Tab ---
+    const loginForm = document.getElementById('memberLoginForm');
+    const regForm = document.getElementById('memberRegisterForm');
+    document.querySelectorAll('.auth-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.auth-tab').forEach((t) => t.classList.toggle('active', t === tab));
+        const mode = tab.dataset.authMode;
+        loginForm.style.display = mode === 'login' ? 'grid' : 'none';
+        regForm.style.display = mode === 'register' ? 'grid' : 'none';
+        document.getElementById('loginErr').classList.remove('show');
+        document.getElementById('regErr').classList.remove('show');
+      });
+    });
+
+    // Quick Demo Login buttons
+    document.querySelectorAll('.demo-pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelector('.auth-tab[data-auth-mode="login"]').click();
+        document.getElementById('loginPhone').value = btn.dataset.demoPhone;
+        document.getElementById('loginPass').value = '123456';
+        loginForm.requestSubmit();
+      });
+    });
+
+    // --- Switch Dashboard Tabs ---
+    const VALID_PORTAL_TABS = new Set(['overview', 'points', 'orders', 'commissions', 'kyc']);
+    function switchPortalTab(tabId, syncHash = true) {
+      if (!VALID_PORTAL_TABS.has(tabId)) return;
+      document.querySelectorAll('.portal-tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === tabId));
+      document.querySelectorAll('.tab-pane').forEach((p) => p.classList.toggle('active', p.id === `pane-${tabId}`));
+      if (syncHash && window.location.hash !== `#${tabId}`) {
+        try { history.replaceState(null, '', `#${tabId}`); } catch { /* ignore */ }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function applyHashPortalTab() {
+      const h = (window.location.hash || '').replace(/^#/, '').trim().toLowerCase();
+      if (VALID_PORTAL_TABS.has(h)) switchPortalTab(h, false);
+    }
+    window.addEventListener('hashchange', applyHashPortalTab);
+
+    document.getElementById('portalTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-tab]');
+      if (btn) switchPortalTab(btn.dataset.tab);
+    });
+    document.addEventListener('click', (e) => {
+      const jump = e.target.closest('[data-jump-tab]');
+      if (jump) { switchPortalTab(jump.dataset.jumpTab); return; }
+      const slipBtn = e.target.closest('button[data-member-view-slip]');
+      if (slipBtn && memberPayload) {
+        const oid = slipBtn.dataset.memberViewSlip;
+        const c = (memberPayload.commissions || []).find((x) => x.orderId === oid);
+        if (c && c.payoutSlipData) {
+          document.getElementById('mpsTitle').textContent = `🧾 สลิปโอนค่าคอมมิชชั่น • ${c.orderId}`;
+          document.getElementById('mpsSub').textContent = `ออเดอร์จากเพื่อน: ${c.friendName}`;
+          document.getElementById('mpsMeta').innerHTML = `
+            <div><strong>สถานะ:</strong> <span class="badge b-paid">✓ โอนค่าคอมมิชชั่นเรียบร้อยแล้ว</span></div>
+            <div><strong>จำนวนเงินที่โอนเข้าบัญชี:</strong> <strong style="color:var(--green-800); font-size:1.05rem;">${fmtBaht(c.commissionBaht)}</strong></div>
+            <div><strong>วัน-เวลาที่โอน:</strong> <strong>${esc(c.payoutPaidAt || c.createdAt || '-')}</strong></div>
+            ${c.payoutNote ? `<div><strong>หมายเหตุจากร้าน:</strong> ${esc(c.payoutNote)}</div>` : ''}
+          `;
+          document.getElementById('mpsImg').src = c.payoutSlipData;
+          document.getElementById('memberPayoutSlipModal').classList.add('open');
+        }
+      }
+    });
+    document.getElementById('closeMpsBtn').addEventListener('click', () => document.getElementById('memberPayoutSlipModal').classList.remove('open'));
+    document.getElementById('closeMpsBtn2').addEventListener('click', () => document.getElementById('memberPayoutSlipModal').classList.remove('open'));
+    document.getElementById('memberPayoutSlipModal').addEventListener('click', (e) => {
+      if (e.target.id === 'memberPayoutSlipModal') document.getElementById('memberPayoutSlipModal').classList.remove('open');
+    });
+
+    // --- Member 8-Hour Idle Session Timeout Watchdog ---
+    const MEMBER_IDLE_TIMEOUT_MS = 8 * 60 * 60 * 1000; // 8 hours
+    let memberIdleTimer = null;
+    let lastMemberActivityMark = 0;
+
+    function clearMemberIdleTimer() {
+      if (memberIdleTimer) {
+        clearTimeout(memberIdleTimer);
+        memberIdleTimer = null;
+      }
+    }
+
+    function resetMemberIdleTimer() {
+      if (!memberPayload) return;
+      const now = Date.now();
+      if (memberIdleTimer && (now - lastMemberActivityMark) < 30000) return;
+      lastMemberActivityMark = now;
+      clearMemberIdleTimer();
+      memberIdleTimer = setTimeout(async () => {
+        if (!memberPayload) return;
+        if (memberServerAvailable) {
+          await fetch('/api/member/logout', { method: 'POST' }).catch(() => {});
+        }
+        if (window.SynergyDemoStore) window.SynergyDemoStore.memberLogout();
+            loadMemberState();
+        showToast('🔒 หมดเวลาใช้งานอัตโนมัติ (ครบ 8 ชั่วโมง) กรุณาเข้าสู่ระบบสมาชิกใหม่ครับ');
+      }, MEMBER_IDLE_TIMEOUT_MS);
+    }
+
+    ['click', 'keydown', 'mousemove', 'touchstart', 'scroll'].forEach((evt) => {
+      window.addEventListener(evt, resetMemberIdleTimer, { passive: true });
+    });
+
+    // --- Load Member Session & Dashboard Data ---
+    async function loadMemberState() {
+      let data = null;
+      try {
+        const res = await fetch('/api/member/me', { cache: 'no-store' });
+        if (res.ok) {
+          const json = await res.json();
+          if (json && json.ok) {
+            memberServerAvailable = true;
+            document.getElementById('memberModeBadge').textContent = '🔒 SQLite Member • Timeout 8 ชม.';
+            data = json;
+          }
+        }
+      } catch {
+        memberServerAvailable = false;
+      }
+
+      if (!data && window.SynergyDemoStore) {
+        document.getElementById('memberModeBadge').textContent = '🔒 Demo Member • Timeout 8 ชม.';
+        data = window.SynergyDemoStore.getMemberMe();
+      }
+
+      if (data && data.authenticated && data.member) {
+        memberPayload = data;
+        document.getElementById('memberAuthGate').classList.add('hidden');
+        document.getElementById('memberApp').classList.add('unlocked');
+        lastMemberActivityMark = 0;
+        resetMemberIdleTimer();
+        renderMemberDashboard();
+        applyHashPortalTab();
+      } else {
+        clearMemberIdleTimer();
+        memberPayload = null;
+        document.getElementById('memberApp').classList.remove('unlocked');
+        document.getElementById('memberAuthGate').classList.remove('hidden');
+        // Pre-fill register phone if redirected from storefront order confirmation (?phone=...)
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('phone')) {
+          document.getElementById('loginPhone').value = params.get('phone');
+          document.getElementById('regPhone').value = params.get('phone');
+        }
+        if (params.get('name')) {
+          document.getElementById('regName').value = params.get('name');
+        }
+        if (params.get('mode') === 'register') {
+          document.querySelector('.auth-tab[data-auth-mode="register"]').click();
+        }
+      }
+    }
+
+    function buildMyShareUrl(code, name) {
+      const base = new URL('index.html', window.location.href);
+      base.searchParams.set('ref', code);
+      if (name) base.searchParams.set('by', name);
+      return base.toString();
+    }
+
+    function buildOrderCardHtml(o) {
+      const s = o.order_status;
+      const step1 = s !== 'cancelled' ? 'done' : '';
+      const step2 = s === 'delivered' ? 'done' : (s === 'shipped' ? 'current' : '');
+      const step3 = s === 'delivered' ? 'done' : '';
+
+      return `
+        <article class="order-card">
+          <div class="order-top">
+            <div>
+              <strong style="font-family:'Prompt',sans-serif; font-size:1rem; color:var(--green-950);">${esc(o.order_id)}</strong>
+              <span style="color:var(--ink-500); font-size:0.8rem; margin-left:8px;">${esc(o.created_at)}</span>
+              <div style="font-size:0.86rem; color:var(--ink-700); margin-top:2px;">${esc(o.package_name)} • <strong>${o.bottles} ขวด</strong></div>
+            </div>
+            <div style="text-align:right;">
+              ${orderStatusLabel(o.order_status)}
+              <div style="font-family:'Prompt',sans-serif; font-weight:700; color:var(--green-900); margin-top:4px;">
+                ยอดสุทธิ ${fmtBaht(o.net_baht)}
+                ${o.coupon_discount_baht > 0 ? `<small style="color:var(--gold-600); font-weight:500;">(ลดคูปอง -${fmtBaht(o.coupon_discount_baht)})</small>` : ''}
+              </div>
+            </div>
+          </div>
+
+          ${s !== 'cancelled' ? `
+            <div class="stepper">
+              <div class="step-node ${step1}">1. ✓ รับออเดอร์แล้ว</div>
+              <div class="step-node ${step2}">2. 🚚 กำลังจัดส่ง</div>
+              <div class="step-node ${step3}">3. 📦 จัดส่งสำเร็จ</div>
+            </div>
+          ` : ''}
+
+          ${o.tracking_number ? `
+            <div class="track-highlight">
+              <div>
+                <div style="font-size:0.78rem; color:var(--ink-500);">ข้อมูลพัสดุ & ขนส่ง</div>
+                <strong style="font-family:'Prompt',sans-serif; color:var(--green-950);">${esc(o.shipping_carrier || 'ขนส่ง')}: ${esc(o.tracking_number)}</strong>
+              </div>
+              ${o.tracking_url ? `<a href="${esc(o.tracking_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">🔗 เช็กสถานะพัสดุ →</a>` : ''}
+            </div>
+          ` : `<div style="font-size:0.82rem; color:var(--ink-500); margin-bottom:10px;">⏳ อยู่ระหว่างเตรียมแพ็กสินค้า เมื่อร้านอัปเดตเลขพัสดุจะแสดงลิงก์ติดตามที่นี่ทันทีครับ</div>`}
+
+          <div style="font-size:0.82rem; color:var(--ink-500);">
+            <strong>ที่อยู่จัดส่ง:</strong> ${esc(o.customer_address)} • <strong>วิธีชำระเงิน:</strong> ${esc(o.payment_method)}
+            ${o.payment_slip_data ? ` • <span style="display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:999px; font-size:0.74rem; font-weight:700; ${o.payment_verified ? 'background:#e2f8ec; color:#0b5d33;' : 'background:#fef3c7; color:#92400e;'}">${o.payment_verified ? '🧾 ยืนยันสลิปโอนแล้ว ✓' : '🧾 แนบสลิปแล้ว (รอแอดมินตรวจยอด)'}</span>` : ''}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderMemberDashboard() {
+      const m = memberPayload.member;
+      const s = memberPayload.summary;
+      const myOrders = memberPayload.myOrders || [];
+      const comms = memberPayload.commissions || [];
+
+      document.getElementById('hdrMemberName').textContent = `สวัสดี ${m.name}`;
+      document.getElementById('hdrMemberMeta').textContent = `เบอร์ ${m.phone} • รหัสแนะนำ ${m.referralCode}`;
+
+      // Top KYC/Bank status banner
+      const banner = document.getElementById('kycTopBanner');
+      const hasBank = Boolean(m.bankName && m.bankAccountNumber);
+      if (m.kycStatus === 'verified' && hasBank) {
+        banner.className = 'status-banner verified';
+        banner.innerHTML = `
+          <div>✓ <strong>บัญชีของคุณยืนยันตัวตน KYC และผูกบัญชีรับโอนเรียบร้อยแล้ว</strong> (${esc(m.bankName)} ${esc(m.bankAccountNumber)}) พร้อมรับโอนค่าคอมมิชชั่นทุกรอบ</div>
+          <button type="button" class="btn btn-soft btn-sm" data-jump-tab="kyc">ดูข้อมูลบัญชี</button>
+        `;
+      } else if (m.kycStatus === 'pending') {
+        banner.className = 'status-banner';
+        banner.innerHTML = `
+          <div>⏳ <strong>ได้รับข้อมูล KYC ของคุณแล้ว อยู่ระหว่างรอแอดมินตรวจสอบอนุมัติ</strong> • บัญชีรับโอน: ${hasBank ? `${esc(m.bankName)} ${esc(m.bankAccountNumber)}` : 'ยังไม่ระบุ'}</div>
+          <button type="button" class="btn btn-gold btn-sm" data-jump-tab="kyc">แก้ไขข้อมูล KYC/บัญชี</button>
+        `;
+      } else {
+        banner.className = 'status-banner';
+        banner.innerHTML = `
+          <div>⚠️ <strong>ยังไม่ได้ยืนยันตัวตน (KYC) หรือใส่เลขบัญชีรับโอนค่าคอมมิชชั่น</strong> — กรอกข้อมูลให้ครบเพื่อให้ทีมงานโอนค่าแนะนำให้คุณได้ทันทีครับ</div>
+          <button type="button" class="btn btn-gold btn-sm" data-jump-tab="kyc">🪪 ยืนยัน KYC & ใส่เลขบัญชีเลย →</button>
+        `;
+      }
+
+      // KPI Cards
+      document.getElementById('mKpiEarned').textContent = fmtBaht(s.totalEarnedBaht);
+      document.getElementById('mKpiEarnedSub').innerHTML = [
+        `<span class="kpi-inline-tok">โอนแล้ว ${fmtBaht(s.paidCommBaht)}</span>`,
+        `<span class="kpi-inline-tok">• พร้อมโอน ${fmtBaht(s.approvedCommBaht)}</span>`,
+        `<span class="kpi-inline-tok">• รออนุมัติ ${fmtBaht(s.pendingCommBaht)}</span>`
+      ].join(' ');
+      document.getElementById('mKpiMyOrders').textContent = `${s.myOrdersCount} ออเดอร์`;
+      document.getElementById('mKpiMyOrdersSub').innerHTML = `<span class="kpi-inline-tok">รวม ${s.myTotalBottles} ขวด</span> <span class="kpi-inline-tok">• กำลังส่ง ${s.myShippingCount}</span>`;
+      document.getElementById('mKpiClicks').textContent = `${s.refClicks} คลิก`;
+      document.getElementById('mKpiConv').innerHTML = `<span class="kpi-inline-tok">เพื่อนสั่ง ${s.refOrdersCount} ออเดอร์</span> <span class="kpi-inline-tok">(Conv ${s.conversionRate}%)</span>`;
+
+      const kycShort = { verified: 'ผ่าน KYC ✓', pending: 'รอตรวจสอบ', rejected: 'ส่งใหม่', unverified: 'ยังไม่ยืนยัน' };
+      document.getElementById('mKpiKyc').textContent = kycShort[m.kycStatus] || 'ยังไม่ยืนยัน';
+      document.getElementById('mKpiBank').innerHTML = hasBank
+        ? `<span class="kpi-inline-tok">${esc(m.bankName)}</span><span class="kpi-inline-tok" style="font-weight:700; color:var(--green-900);">${esc(m.bankAccountNumber)}</span>`
+        : '<span class="kpi-inline-tok">ยังไม่ระบุบัญชีรับโอน</span>';
+
+      // Share card & Personalized Luxury VIP Gift Voucher Canvas
+      document.getElementById('mShareDisc').textContent = fmtBaht(s.discountPerBottle || 100);
+      document.getElementById('mShareComm').textContent = fmtBaht(s.commissionPerBottle || 100);
+      document.getElementById('mRefCodeBig').textContent = m.referralCode;
+      document.getElementById('mShareLinkText').textContent = buildMyShareUrl(m.referralCode, m.name);
+      const mVoucherCanvas = document.getElementById('memberVoucherCanvas');
+      if (mVoucherCanvas && window.SynergyVoucherCard) {
+        window.SynergyVoucherCard.renderToCanvas(mVoucherCanvas, {
+          owner: m.name,
+          code: m.referralCode,
+          discountPerBottle: s.discountPerBottle || 100
+        });
+      }
+
+      // Overview latest order & Full orders tab
+      const ps = memberPayload.pointsSummary || { availablePoints: 0, availableBaht: 0, pendingPoints: 0, totalEarnedPoints: 0, totalRedeemedPoints: 0, stampCount: 0, stampTarget: 10, stampUnitPoints: 100 };
+      const ptTxs = memberPayload.pointTransactions || [];
+      const vouchers = memberPayload.vouchers || [];
+      const activeVCount = vouchers.filter((v) => v.status === 'active').length;
+
+      document.getElementById('mKpiPoints').textContent = `${Number(ps.availablePoints || 0).toLocaleString('th-TH')} แต้ม`;
+      document.getElementById('mKpiPointsSub').innerHTML = `<span class="kpi-inline-tok">มูลค่า ฿${Number(ps.availableBaht || 0).toLocaleString('th-TH', { maximumFractionDigits: 2 })}</span> <span class="kpi-inline-tok">• สะสม ${Math.min(10, Number(ps.stampCount || 0))}/10 U-Stamp</span>`;
+      document.getElementById('tabPointsBtn').textContent = `⭐ แต้ม & U-Stamp (${Number(ps.availablePoints || 0).toLocaleString('th-TH')})`;
+      document.getElementById('tabOrdersBtn').textContent = `📦 ออเดอร์ & ติดตามพัสดุ (${myOrders.length})`;
+      document.getElementById('tabCommBtn').textContent = `💰 รายงานค่าคอมมิชชั่น (${comms.length})`;
+
+      // Render Points Wallet & U-Stamp Card Tab
+      document.getElementById('ptWalletAvail').textContent = `${Number(ps.availablePoints || 0).toLocaleString('th-TH')} แต้ม`;
+      document.getElementById('ptWalletBaht').textContent = `฿${Number(ps.availableBaht || 0).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      document.getElementById('ptWalletPending').textContent = `+${Number(ps.pendingPoints || 0).toLocaleString('th-TH')} แต้ม`;
+      document.getElementById('ptWalletActiveVouchers').textContent = `${activeVCount} ใบ`;
+      document.getElementById('ptWalletEarned').textContent = `${Number(ps.totalEarnedPoints || 0).toLocaleString('th-TH')} แต้ม`;
+      document.getElementById('ptWalletRedeemed').textContent = `${Number(ps.totalRedeemedPoints || 0).toLocaleString('th-TH')} แต้ม`;
+
+      const stCount = Math.min(10, Number(ps.stampCount || 0));
+      document.getElementById('stampProgressBadge').textContent = `${stCount} / 10 ดวง`;
+      const slotsHtml = [];
+      for (let i = 1; i <= 10; i++) {
+        const filled = i <= stCount;
+        slotsHtml.push(`
+          <div class="stamp-slot ${filled ? 'filled' : ''}">
+            <div class="st-ico">${filled ? '🌿✓' : `#${i}`}</div>
+            <small>${filled ? '100 แต้ม' : 'ว่าง'}</small>
+          </div>
+        `);
+      }
+      document.getElementById('stampSlotsGrid').innerHTML = slotsHtml.join('');
+      const stampBtn = document.getElementById('stampRedeemBtn');
+      const canStampRedeem = Number(ps.availablePoints || 0) >= 1000;
+      stampBtn.disabled = !canStampRedeem;
+      stampBtn.style.opacity = canStampRedeem ? '1' : '0.5';
+      document.getElementById('stampHintText').textContent = canStampRedeem
+        ? `🎉 ยินดีด้วย! คุณสะสมครบ 10 U-Stamp แล้ว (มี ${Number(ps.availablePoints).toLocaleString('th-TH')} แต้ม) กดแลกคูปอง ฿50 ได้ทันที!`
+        : `สะสมอีก ${(1000 - Number(ps.availablePoints || 0)).toLocaleString('th-TH')} แต้ม เพื่อครบ 10 U-Stamp และรับคูปองส่วนลด ฿50`;
+
+      // Disable catalog buttons if insufficient points
+      document.querySelectorAll('#redeemCatalogGrid button[data-redeem-pts]').forEach((b) => {
+        const cost = Number(b.dataset.redeemPts || 0);
+        const ok = Number(ps.availablePoints || 0) >= cost;
+        b.disabled = !ok;
+        b.style.opacity = ok ? '1' : '0.45';
+      });
+
+      // Render My Vouchers Vault
+      const vGrid = document.getElementById('myVouchersGrid');
+      if (!vouchers.length) {
+        vGrid.innerHTML = '<div class="empty-box" style="grid-column:1/-1;">ยังไม่มีคูปองส่วนลด ลองใช้แต้มสะสมกดแลกคูปองด้านบนได้เลยครับ!</div>';
+      } else {
+        vGrid.innerHTML = vouchers.map((v) => {
+          const isUsed = v.status === 'used';
+          const shopUrl = `index.html?voucher=${encodeURIComponent(v.voucher_code)}#order`;
+          return `
+            <div class="voucher-ticket ${isUsed ? 'used' : ''}">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <span class="voucher-code-pill">${esc(v.voucher_code)}</span>
+                <span class="badge ${isUsed ? 'b-paid' : 'b-delivered'}">${isUsed ? `ใช้แล้ว (${esc(v.used_order_id || '-')})` : '✓ พร้อมใช้'}</span>
+              </div>
+              <div style="font-family:'Prompt',sans-serif; font-weight:700; color:var(--green-950); font-size:0.95rem;">
+                ลดเพิ่มทันที ${fmtBaht(v.discount_baht)} <small style="color:var(--ink-500); font-weight:500;">(ใช้ ${Number(v.points_cost || 0).toLocaleString('th-TH')} แต้ม)</small>
+              </div>
+              <div style="font-size:0.76rem; color:var(--ink-500);">ออกคูปองเมื่อ ${esc(v.created_at || '-')}</div>
+              ${!isUsed ? `
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+                  <a href="${shopUrl}" class="btn btn-primary btn-sm">🛒 ใช้คูปองนี้สั่งซื้อเลย →</a>
+                  <button type="button" class="btn btn-soft btn-sm" data-copy-vcode="${esc(v.voucher_code)}">📋 คัดลอกโค้ด</button>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Render Member Points History Table + Footer Totals
+      const pBody = document.getElementById('memberPointsHistoryBody');
+      const pFoot = document.getElementById('memberPointsHistoryFoot');
+      if (!ptTxs.length) {
+        pBody.innerHTML = '<tr><td colspan="5" class="empty-box">ยังไม่มีประวัติแต้มสะสม สั่งซื้อสินค้าเพื่อรับแต้มได้เลยครับ!</td></tr>';
+        pFoot.innerHTML = '';
+      } else {
+        let sumIn = 0, sumOut = 0;
+        pBody.innerHTML = ptTxs.map((t) => {
+          const pts = Number(t.points || 0);
+          const pIn = pts > 0 ? pts : 0;
+          const pOut = pts < 0 ? Math.abs(pts) : 0;
+          sumIn += pIn;
+          sumOut += pOut;
+          const bVal = Math.round((Math.abs(pts) / 20) * 100) / 100;
+          return `
+            <tr>
+              <td style="font-size:0.78rem; color:var(--ink-500); white-space:nowrap;">${esc(t.created_at || '-')}</td>
+              <td><strong>${esc(t.note || t.ref_id || '-')}</strong></td>
+              <td style="color:var(--green-700); font-weight:700;">${pIn > 0 ? `+${pIn.toLocaleString('th-TH')}` : '-'}</td>
+              <td style="color:var(--blue-600); font-weight:700;">${pOut > 0 ? `-${pOut.toLocaleString('th-TH')}` : '-'}</td>
+              <td><strong>฿${bVal.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong></td>
+            </tr>
+          `;
+        }).join('');
+        const net = sumIn - sumOut;
+        pFoot.innerHTML = `
+          <tr>
+            <td colspan="2">รวมประวัติแต้มทั้งหมด (${ptTxs.length} รายการ)</td>
+            <td>+${sumIn.toLocaleString('th-TH')} แต้ม</td>
+            <td>-${sumOut.toLocaleString('th-TH')} แต้ม</td>
+            <td>คงเหลือ ${net.toLocaleString('th-TH')} แต้ม (฿${(net / 20).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })})</td>
+          </tr>
+        `;
+      }
+
+      const latestBox = document.getElementById('overviewLatestOrder');
+      const allOrdersBox = document.getElementById('myOrdersContainer');
+      if (!myOrders.length) {
+        const empty = '<div class="empty-box">ยังไม่มีประวัติการสั่งซื้อด้วยเบอร์โทรนี้ <br/><br/><a href="index.html#order" class="btn btn-primary btn-sm">ไปเลือกสั่งซื้อสินค้า →</a></div>';
+        latestBox.innerHTML = empty;
+        allOrdersBox.innerHTML = empty;
+      } else {
+        latestBox.innerHTML = buildOrderCardHtml(myOrders[0]);
+        allOrdersBox.innerHTML = myOrders.map(buildOrderCardHtml).join('');
+      }
+
+      // Commissions Tab
+      document.getElementById('cPipePending').textContent = fmtBaht(s.pendingCommBaht);
+      document.getElementById('cPipeApproved').textContent = fmtBaht(s.approvedCommBaht);
+      document.getElementById('cPipePaid').textContent = fmtBaht(s.paidCommBaht);
+
+      const failedComms = comms.filter((c) => c.commissionStatus === 'failed');
+      const failAlertEl = document.getElementById('memberCommFailedAlert');
+      if (failAlertEl) {
+        if (failedComms.length > 0) {
+          const totalFail = failedComms.reduce((sum, c) => sum + Number(c.commissionBaht || 0), 0);
+          const reasons = Array.from(new Set(failedComms.map((c) => c.payoutFailedReason).filter(Boolean))).join(' • ');
+          document.getElementById('memberCommFailedAlertText').innerHTML =
+            `พบรายการโอนไม่สำเร็จ <strong>${failedComms.length} รายการ (รวม ${fmtBaht(totalFail)})</strong>` +
+            (reasons ? ` — สาเหตุ: <strong>${esc(reasons)}</strong>` : '') +
+            ` กรุณาตรวจสอบและแก้ไขเลขบัญชีธนาคารให้ถูกต้อง เพื่อให้แอดมินดำเนินการโอนซ้ำครับ`;
+          failAlertEl.classList.add('show');
+        } else {
+          failAlertEl.classList.remove('show');
+        }
+      }
+
+      const commBody = document.getElementById('commHistoryBody');
+      if (!comms.length) {
+        commBody.innerHTML = '<tr><td colspan="7" class="empty-box">ยังไม่มีรายการค่าคอมมิชชั่น ลองแชร์ลิงก์ส่วนตัวให้เพื่อนรับคูปองส่วนลดได้เลยครับ!</td></tr>';
+      } else {
+        commBody.innerHTML = comms.map((c) => {
+          let extraStatusHtml = '';
+          if (c.commissionStatus === 'paid') {
+            const paidDt = c.payoutPaidAt || c.createdAt || '';
+            extraStatusHtml = `
+              ${paidDt ? `<div style="font-size:0.72rem; color:var(--ink-500); margin-top:4px;">📅 โอนเมื่อ: <strong>${esc(paidDt)}</strong></div>` : ''}
+              ${c.payoutSlipData ? `<button type="button" class="btn btn-soft btn-sm" style="margin-top:5px; padding:4px 10px; font-size:0.74rem;" data-member-view-slip="${esc(c.orderId)}">🧾 ดูสลิปโอนค่าคอม</button>` : ''}
+            `;
+          } else if (c.commissionStatus === 'failed') {
+            extraStatusHtml = `
+              <div style="font-size:0.74rem; color:#dc2626; margin-top:4px;">สาเหตุ: ${esc(c.payoutFailedReason || 'กรุณาตรวจสอบเลขบัญชีธนาคาร')}</div>
+              <button type="button" class="btn btn-sm" data-jump-tab="kyc" style="margin-top:5px; padding:4px 10px; font-size:0.74rem; background:#dc2626; color:#fff;">🏦 แก้ไขบัญชี →</button>
+            `;
+          }
+          return `
+            <tr>
+              <td><strong>${esc(c.orderId)}</strong><div style="font-size:0.74rem; color:var(--ink-500);">${esc(c.createdAt)}</div></td>
+              <td>${esc(c.friendName)}</td>
+              <td style="font-size:0.8rem;">${esc(c.packageName)}</td>
+              <td>${c.bottles} ขวด</td>
+              <td><strong style="color:var(--green-800);">+${fmtBaht(c.commissionBaht)}</strong></td>
+              <td>${orderStatusLabel(c.orderStatus)}</td>
+              <td>
+                ${commStatusLabel(c.commissionStatus)}
+                ${extraStatusHtml}
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // KYC & Bank Form
+      document.getElementById('kycPanelBadge').outerHTML = kycBadgeHtml(m.kycStatus).replace('<span ', '<span id="kycPanelBadge" ');
+      document.getElementById('kycFullName').value = m.kycFullName || m.name || '';
+      document.getElementById('kycIdCard').value = '';
+      document.getElementById('kycIdMaskedHint').textContent = m.kycIdMasked ? `เลขบัตรที่บันทึกไว้แล้ว: ${m.kycIdMasked}` : '';
+      setThaiDobValue(m.kycDob || '');
+      document.getElementById('kycDocNameHint').textContent = m.kycDocName ? `ไฟล์เอกสารที่แนบไว้: ${m.kycDocName}` : '';
+      document.getElementById('bankName').value = m.bankName || '';
+      document.getElementById('bankAccountName').value = m.bankAccountName || m.kycFullName || '';
+      document.getElementById('bankAccountNumber').value = String(m.bankAccountNumber || '').replace(/\D+/g, '');
+      document.getElementById('promptpayInput').value = String(m.promptpay || m.phone || '').replace(/\D+/g, '');
+    }
+
+    // --- Auth Submit Handlers ---
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = document.getElementById('loginErr');
+      err.classList.remove('show');
+      const phone = document.getElementById('loginPhone').value.trim();
+      const password = document.getElementById('loginPass').value;
+
+      let res = null;
+      if (memberServerAvailable) {
+        const r = await fetch('/api/member/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ phone, password })
+        });
+        res = await r.json();
+      } else if (window.SynergyDemoStore) {
+        res = await window.SynergyDemoStore.memberLogin(phone, password);
+      }
+      if (res && res.ok) {
+        showToast(`ยินดีต้อนรับ ${res.name} เข้าสู่พอร์ทัลสมาชิกครับ`);
+                loadMemberState();
+      } else {
+        err.textContent = (res && res.error) || 'เบอร์โทรศัพท์หรือรหัสผ่านไม่ถูกต้อง';
+        err.classList.add('show');
+      }
+    });
+
+    regForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = document.getElementById('regErr');
+      err.classList.remove('show');
+      const name = document.getElementById('regName').value.trim();
+      const phone = document.getElementById('regPhone').value.trim();
+      const password = document.getElementById('regPass').value;
+
+      let res = null;
+      if (memberServerAvailable) {
+        const r = await fetch('/api/member/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, phone, password })
+        });
+        res = await r.json();
+      } else if (window.SynergyDemoStore) {
+        res = await window.SynergyDemoStore.memberRegister(name, phone, password);
+      }
+      if (res && res.ok) {
+        showToast(`สมัครสมาชิกสำเร็จ! รหัสแนะนำของคุณคือ ${res.referralCode}`);
+                loadMemberState();
+      } else {
+        err.textContent = (res && res.error) || 'ไม่สามารถสมัครสมาชิกได้ กรุณาตรวจสอบข้อมูล';
+        err.classList.add('show');
+      }
+    });
+
+    document.getElementById('memberLogoutBtn').addEventListener('click', async () => {
+      if (memberServerAvailable) {
+        await fetch('/api/member/logout', { method: 'POST' }).catch(() => {});
+      }
+      if (window.SynergyDemoStore) window.SynergyDemoStore.memberLogout();
+              loadMemberState();
+      showToast('ออกจากระบบสมาชิกเรียบร้อยแล้ว');
+    });
+
+    // --- Share Buttons ---
+    function getShareText() {
+      if (!memberPayload) return '';
+      const m = memberPayload.member;
+      const s = memberPayload.summary;
+      const link = buildMyShareUrl(m.referralCode, m.name);
+      return `แนะนำเลยครับ! คลอโรฟิลล์ พลัส Synergy กดลิงก์นี้รับคูปองส่วนลดทันที ฿${s.discountPerBottle || 100}/ขวด (รหัส ${m.referralCode}) 👉 ${link}`;
+    }
+
+    document.getElementById('mCopyShareBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(getShareText());
+        showToast('คัดลอกลิงก์และข้อความชวนเพื่อนแล้ว ✓');
+      } catch {
+        showToast('กรุณาคัดลอกลิงก์จากกล่องด้านบนครับ');
+      }
+    });
+
+    document.getElementById('mShareLineBtn').addEventListener('click', () => {
+      const mVoucherCanvas = document.getElementById('memberVoucherCanvas');
+      const code = memberPayload && memberPayload.member ? memberPayload.member.referralCode : 'SYNERGY';
+      if (window.SynergyVoucherCard) {
+        window.SynergyVoucherCard.shareCardToLine(mVoucherCanvas, {
+          code,
+          message: getShareText(),
+          onToast: showToast
+        });
+        return;
+      }
+      window.open(`https://line.me/R/msg/text/?${encodeURIComponent(getShareText())}`, '_blank', 'noopener,noreferrer');
+    });
+
+    document.getElementById('mDownloadVoucherBtn').addEventListener('click', () => {
+      const mVoucherCanvas = document.getElementById('memberVoucherCanvas');
+      const code = memberPayload && memberPayload.member ? memberPayload.member.referralCode : 'SYNERGY';
+      if (window.SynergyVoucherCard && window.SynergyVoucherCard.downloadCanvas(mVoucherCanvas, code)) {
+        showToast(`บันทึกภาพการ์ด VIP Voucher (${code}) เรียบร้อย! ส่งให้เพื่อนใน LINE ได้เลยครับ`);
+      }
+    });
+
+    // --- KYC File Preview & Save ---
+    document.getElementById('kycDocFile').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      uploadedKycFileName = file.name;
+      document.getElementById('kycDocNameHint').textContent = `เลือกไฟล์แล้ว: ${file.name}`;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = document.getElementById('kycDocPreview');
+        img.src = ev.target.result;
+        img.classList.add('show');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('kycBankForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        kycFullName: document.getElementById('kycFullName').value.trim(),
+        kycIdCard: document.getElementById('kycIdCard').value.replace(/\D+/g, ''),
+        kycDob: document.getElementById('kycDob').value,
+        kycDocName: uploadedKycFileName,
+        bankName: document.getElementById('bankName').value,
+        bankAccountName: document.getElementById('bankAccountName').value.trim(),
+        bankAccountNumber: document.getElementById('bankAccountNumber').value.replace(/\D+/g, ''),
+        promptpay: document.getElementById('promptpayInput').value.replace(/\D+/g, '')
+      };
+
+      if (!payload.kycFullName || !payload.bankName || !payload.bankAccountName || !payload.bankAccountNumber) {
+        showToast('กรุณากรอกชื่อ-นามสกุล KYC และข้อมูลบัญชีธนาคารให้ครบถ้วนครับ');
+        return;
+      }
+
+      let res = null;
+      if (memberServerAvailable) {
+        const r = await fetch('/api/member/kyc-bank', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        res = await r.json();
+      } else if (window.SynergyDemoStore) {
+        res = window.SynergyDemoStore.memberSaveKycBank(payload);
+      }
+
+      if (res && res.ok) {
+        showToast('บันทึกข้อมูล KYC และบัญชีธนาคารรับค่าคอมเรียบร้อยแล้ว ✓');
+                loadMemberState();
+      } else {
+        showToast((res && res.error) || 'ไม่สามารถบันทึกได้ กรุณาลองใหม่');
+      }
+    });
+
+    // --- Thai Buddhist Era (พ.ศ. / ค.ศ.) Birth Date 3-Dropdown Picker ---
+    const THAI_MONTH_FULL = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+    const dobDaySel = document.getElementById('kycDobDay');
+    const dobMonthSel = document.getElementById('kycDobMonth');
+    const dobYearSel = document.getElementById('kycDobYear');
+    const dobHiddenInput = document.getElementById('kycDob');
+    const dobHintEl = document.getElementById('kycDobPreviewHint');
+
+    (function initThaiDobOptions() {
+      if (!dobDaySel || !dobYearSel) return;
+      for (let d = 1; d <= 31; d++) {
+        const v = String(d).padStart(2, '0');
+        dobDaySel.insertAdjacentHTML('beforeend', `<option value="${v}">${d}</option>`);
+      }
+      const maxCE = new Date().getFullYear() - 12;
+      for (let y = maxCE; y >= 1927; y--) {
+        const be = y + 543;
+        dobYearSel.insertAdjacentHTML('beforeend', `<option value="${y}">พ.ศ. ${be} (${y})</option>`);
+      }
+    })();
+
+    function syncThaiDobHidden() {
+      const y = dobYearSel.value;
+      const m = dobMonthSel.value;
+      let d = dobDaySel.value;
+      if (y && m && d) {
+        const maxDay = new Date(Number(y), Number(m), 0).getDate();
+        if (Number(d) > maxDay) {
+          d = String(maxDay).padStart(2, '0');
+          dobDaySel.value = d;
+        }
+        dobHiddenInput.value = `${y}-${m}-${d}`;
+        const mName = THAI_MONTH_FULL[Number(m) - 1] || m;
+        const age = Math.max(0, new Date().getFullYear() - Number(y));
+        if (dobHintEl) {
+          dobHintEl.textContent = `✓ วันเกิดที่เลือก: ${Number(d)} ${mName} พ.ศ. ${Number(y) + 543} (ค.ศ. ${y}) • อายุ ~${age} ปี`;
+        }
+      } else {
+        dobHiddenInput.value = '';
+        if (dobHintEl) dobHintEl.textContent = 'เลือกวัน / เดือน / ปีเกิด (พ.ศ.) ได้เลยครับ ระบบแปลงเป็นมาตรฐานให้อัตโนมัติ';
+      }
+    }
+
+    function setThaiDobValue(isoStr) {
+      const clean = String(isoStr || '').trim();
+      const match = clean.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!match) {
+        dobDaySel.value = '';
+        dobMonthSel.value = '';
+        dobYearSel.value = '';
+        syncThaiDobHidden();
+        return;
+      }
+      let yNum = Number(match[1]);
+      if (yNum > 2400) yNum -= 543; // Auto-normalize if a BE year was stored previously
+      dobYearSel.value = String(yNum);
+      dobMonthSel.value = match[2];
+      dobDaySel.value = match[3];
+      syncThaiDobHidden();
+    }
+
+    [dobDaySel, dobMonthSel, dobYearSel].forEach((el) => {
+      if (el) el.addEventListener('change', syncThaiDobHidden);
+    });
+
+    // Auto-strip dashes & non-digits on Phone, ID Card, Bank Account Number & PromptPay (digits-only standard)
+    ['loginPhone', 'regPhone', 'kycIdCard', 'bankAccountNumber', 'promptpayInput'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', () => {
+        const clean = el.value.replace(/\D+/g, '');
+        if (el.value !== clean) el.value = clean;
+      });
+    });
+
+    // --- Points Redemption Handlers (20 แต้ม = 1 บาท) ---
+    let isRedeemingPoints = false;
+    async function executePointRedeem(pointsCost, titleOverride) {
+      if (isRedeemingPoints) return;
+      const pts = Math.round(Number(pointsCost) || 0);
+      if (pts < 200 || pts % 20 !== 0) {
+        showToast('กรุณาระบุแต้มขั้นต่ำ 200 แต้ม และเป็นทวีคูณของ 20 แต้ม (20 แต้ม = 1 บาท)');
+        return;
+      }
+      isRedeemingPoints = true;
+      let res = null;
+      try {
+      if (memberServerAvailable) {
+        const r = await fetch('/api/member/redeem-points', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pointsCost: pts, title: titleOverride || '' })
+        });
+        res = await r.json();
+      } else if (window.SynergyDemoStore) {
+        res = window.SynergyDemoStore.memberRedeemPoints(pts, titleOverride);
+      }
+      if (res && res.ok && res.voucher) {
+        showToast(`🎉 แลกสำเร็จ! ได้รับคูปอง ${res.voucher.voucher_code} ลดทันที ฿${res.voucher.discount_baht} ✓`);
+            loadMemberState();
+      } else {
+        showToast((res && res.error) || 'ไม่สามารถแลกแต้มได้ในขณะนี้');
+      }
+      } finally {
+        isRedeemingPoints = false;
+      }
+    }
+
+    document.getElementById('stampRedeemBtn').addEventListener('click', () => {
+      executePointRedeem(1000, 'คูปองสะสมครบ 10 U-Stamp ส่วนลดเงินสด ฿50');
+    });
+
+    document.getElementById('redeemCatalogGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-redeem-pts]');
+      if (!btn) return;
+      executePointRedeem(Number(btn.dataset.redeemPts));
+    });
+
+    document.getElementById('customRedeemInput').addEventListener('input', (e) => {
+      const v = Math.max(0, Number(e.target.value) || 0);
+      document.getElementById('customRedeemBahtPreview').textContent = `฿${Math.floor(v / 20).toLocaleString('th-TH')}`;
+    });
+
+    document.getElementById('customRedeemForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      executePointRedeem(Number(document.getElementById('customRedeemInput').value));
+    });
+
+    document.getElementById('myVouchersGrid').addEventListener('click', async (e) => {
+      const btn = e.target.closest('button[data-copy-vcode]');
+      if (!btn) return;
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copyVcode);
+        showToast(`คัดลอกรหัสคูปอง ${btn.dataset.copyVcode} แล้ว ✓`);
+      } catch {
+        showToast(`รหัสคูปองของคุณคือ ${btn.dataset.copyVcode}`);
+      }
+    });
+
+    async function syncMemberTheme() {
+      let st = null;
+      try {
+        const res = await fetch('/api/settings', { cache: 'no-store' });
+        if (res.ok) {
+          const j = await res.json();
+          if (j && j.ok) st = j.settings;
+        }
+      } catch { /* fallback */ }
+      if (!st && window.SynergyDemoStore) st = window.SynergyDemoStore.getSettings();
+      if (st && st.theme && window.SynergyThemeEngine) {
+        window.SynergyThemeEngine.applyTheme(st.theme, true);
+      }
+    }
+
+    syncMemberTheme();
+    loadMemberState();
+  </script>
+</body>
+</html>

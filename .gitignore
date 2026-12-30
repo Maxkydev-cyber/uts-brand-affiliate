@@ -1,0 +1,8 @@
+.DS_Store
+__pycache__/
+*.pyc
+referral_data.db
+referral_data.db-*
+Pic/
+assets/images/lifestyle/
+*.log
