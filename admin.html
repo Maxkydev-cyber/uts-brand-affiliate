@@ -1257,7 +1257,7 @@
       align-items: center;
     }
     .donut-card {
-      background: linear-gradient(155deg, #072817, #114c2e);
+      background: linear-gradient(155deg, #071535, #14347D);
       color: #fff;
       border-radius: 18px;
       padding: 20px;
@@ -1265,6 +1265,7 @@
       flex-direction: column;
       align-items: center;
       gap: 14px;
+      box-shadow: 0 12px 28px rgba(7, 21, 53, 0.18);
     }
     .donut-svg-wrap {
       position: relative;
@@ -1278,9 +1279,9 @@
       text-align: center;
       pointer-events: none;
     }
-    .donut-center small { display: block; font-size: 0.72rem; color: #b7e4ca; }
+    .donut-center small { display: block; font-size: 0.72rem; color: #bfdbfe; }
     .donut-center strong { display: block; font-family: 'Prompt', sans-serif; font-size: 1.32rem; color: #ffe394; line-height: 1.2; }
-    .donut-center span { display: block; font-size: 0.72rem; color: #8fe3b6; margin-top: 2px; }
+    .donut-center span { display: block; font-size: 0.72rem; color: #93c5fd; margin-top: 2px; }
     .donut-legend {
       width: 100%;
       display: grid;
@@ -1334,7 +1335,7 @@
       display: flex;
     }
     .seg-paid { background: #2563eb; }
-    .seg-approved { background: #1C48A6; }
+    .seg-approved { background: #16a34a; }
     .seg-pending { background: #d4a03a; }
 
     /* Inventory & Low-Stock Alert Panel */
@@ -2272,7 +2273,7 @@
             <h3>📊 สัดส่วนโบนัสแยกตามผู้แนะนำ (จ่ายแล้ว / ค้างจ่ายพร้อมโอน / รอปลดล็อก)</h3>
             <div style="display:flex; gap:10px; font-size:0.74rem; color:var(--ink-700);">
               <span><span class="legend-dot" style="background:#2563eb;"></span>จ่ายแล้ว</span>
-              <span><span class="legend-dot" style="background:#1C48A6;"></span>ค้างจ่าย (พร้อมโอน)</span>
+              <span><span class="legend-dot" style="background:#16a34a;"></span>ค้างจ่าย (พร้อมโอน)</span>
               <span><span class="legend-dot" style="background:#d4a03a;"></span>รอปลดล็อก</span>
             </div>
           </div>
@@ -4523,7 +4524,7 @@
         <svg viewBox="0 0 180 180" width="176" height="176" style="transform:rotate(-90deg);">
           <circle cx="90" cy="90" r="${r}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="20"></circle>
           ${lenPaid > 0 ? `<circle cx="90" cy="90" r="${r}" fill="none" stroke="#3b82f6" stroke-width="20" stroke-dasharray="${lenPaid} ${C}" stroke-dashoffset="0"></circle>` : ''}
-          ${lenApproved > 0 ? `<circle cx="90" cy="90" r="${r}" fill="none" stroke="#3B82F6" stroke-width="20" stroke-dasharray="${lenApproved} ${C}" stroke-dashoffset="${-lenPaid}"></circle>` : ''}
+          ${lenApproved > 0 ? `<circle cx="90" cy="90" r="${r}" fill="none" stroke="#22c55e" stroke-width="20" stroke-dasharray="${lenApproved} ${C}" stroke-dashoffset="${-lenPaid}"></circle>` : ''}
           ${lenPending > 0 ? `<circle cx="90" cy="90" r="${r}" fill="none" stroke="#eab308" stroke-width="20" stroke-dasharray="${lenPending} ${C}" stroke-dashoffset="${-(lenPaid + lenApproved)}"></circle>` : ''}
         </svg>
         <div class="donut-center">
@@ -4536,11 +4537,11 @@
       document.getElementById('bonusDonutLegend').innerHTML = `
         <div class="donut-legend-row">
           <span><span class="legend-dot" style="background:#eab308;"></span>รอปลดล็อก (รอส่งสำเร็จ)</span>
-          <strong>${fmtBaht(pending)} (${total > 0 ? Math.round(pctPending * 100) : 0}%)</strong>
+          <strong style="color:#fde047;">${fmtBaht(pending)} (${total > 0 ? Math.round(pctPending * 100) : 0}%)</strong>
         </div>
         <div class="donut-legend-row">
-          <span><span class="legend-dot" style="background:#3B82F6;"></span>ค้างจ่าย (พร้อมโอน)</span>
-          <strong style="color:#8cf0b8;">${fmtBaht(approved)} (${total > 0 ? Math.round(pctApproved * 100) : 0}%)</strong>
+          <span><span class="legend-dot" style="background:#22c55e;"></span>ค้างจ่าย (พร้อมโอน)</span>
+          <strong style="color:#86efac;">${fmtBaht(approved)} (${total > 0 ? Math.round(pctApproved * 100) : 0}%)</strong>
         </div>
         <div class="donut-legend-row">
           <span><span class="legend-dot" style="background:#3b82f6;"></span>โบนัสจ่ายแล้ว</span>
@@ -4614,7 +4615,7 @@
                 : '<div style="font-size:0.75rem; color:var(--red-600); margin-top:4px;">⚠️ ยังไม่ผูกบัญชีรับโอน</div>'}
             </td>
             <td style="color:var(--gold-600); font-weight:700;">${fmtBaht(item.pendingBaht)}</td>
-            <td style="color:var(--green-700); font-weight:800;">${fmtBaht(item.approvedBaht)}</td>
+            <td style="color:#15803d; font-weight:800;">${fmtBaht(item.approvedBaht)}</td>
             <td style="color:var(--blue-600); font-weight:700;">${fmtBaht(item.paidBaht)}</td>
             <td><strong>${fmtBaht(item.totalEarnedBaht)}</strong></td>
             <td>
@@ -4636,7 +4637,7 @@
         topStrip.innerHTML = `
           <span class="summary-chip">แสดง <strong>${filtered.length} บัญชี</strong></span>
           <span class="summary-chip gold">รอปลดล็อก <strong>${fmtBaht(sPen)}</strong></span>
-          <span class="summary-chip accent">พร้อมโอน <strong>${fmtBaht(sApp)}</strong></span>
+          <span class="summary-chip" style="color:#15803d;background:#ecfdf5;border-color:#a7f3d0;">พร้อมโอน <strong>${fmtBaht(sApp)}</strong></span>
           <span class="summary-chip blue">จ่ายแล้ว <strong>${fmtBaht(sPaid)}</strong></span>
           <span class="summary-chip">รวมสะสม <strong>${fmtBaht(sTot)}</strong></span>
         `;
