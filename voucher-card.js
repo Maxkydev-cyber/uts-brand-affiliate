@@ -254,13 +254,118 @@ window.SynergyVoucherCard = (function () {
     });
   }
 
+  function isInAppBrowser() {
+    const ua = navigator.userAgent || '';
+    return /Line\/|LIFF|FBAN|FBAV|Instagram|MicroMessenger|Messenger/i.test(ua);
+  }
+
+  function buildExternalBrowserUrl() {
+    try {
+      const u = new URL(window.location.href);
+      u.searchParams.set('openExternalBrowser', '1');
+      return u.toString();
+    } catch {
+      const sep = window.location.href.includes('?') ? '&' : '?';
+      return window.location.href + sep + 'openExternalBrowser=1';
+    }
+  }
+
+  function openInAppSaveModal(dataUrl, code, canvas) {
+    let modal = document.getElementById('utsVoucherSaveModal');
+    if (modal) modal.remove();
+
+    modal = document.createElement('div');
+    modal.id = 'utsVoucherSaveModal';
+    modal.style.cssText = 'position:fixed;inset:0;z-index:310;background:rgba(7,21,53,0.78);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto;';
+
+    const safeCode = String(code || 'UTSBRAND').toUpperCase();
+    const extUrl = buildExternalBrowserUrl();
+    const inLine = /Line\/|LIFF/i.test(navigator.userAgent || '');
+
+    modal.innerHTML = `
+      <div style="background:#ffffff;width:100%;max-width:540px;border-radius:22px;overflow:hidden;box-shadow:0 24px 64px rgba(3,10,26,0.48);border:1.5px solid #D9AE4E;font-family:'Prompt','Noto Sans Thai',sans-serif;">
+        <div style="background:linear-gradient(135deg,#071535 0%,#14347D 100%);color:#ffffff;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <strong style="font-size:15px;">🖼️ บันทึกภาพการ์ด VIP (${safeCode})</strong>
+          <button type="button" id="utsCloseSaveModal" aria-label="ปิด" style="width:32px;height:32px;border-radius:999px;border:1px solid rgba(255,255,255,0.35);background:rgba(255,255,255,0.12);color:#fff;font-size:20px;line-height:1;cursor:pointer;">×</button>
+        </div>
+        <div style="padding:16px;text-align:center;">
+          <div style="background:#EBF2FF;border:1px solid #BFDBFE;border-radius:14px;padding:10px 12px;margin-bottom:12px;font-size:13px;color:#0C2152;line-height:1.55;text-align:left;">
+            <strong>📱 วิธีบันทึกภาพในแอป LINE / โซเชียล:</strong><br/>
+            แตะค้างที่รูปการ์ดด้านล่างประมาณ <strong>2 วินาที</strong> แล้วเลือก <strong>"บันทึกรูปภาพ"</strong> หรือ <strong>"ดาวน์โหลดรูปภาพ"</strong>
+          </div>
+          <img id="utsSaveableImg" src="${dataUrl}" alt="UTS VIP Gift Voucher ${safeCode}" style="width:100%;height:auto;border-radius:14px;border:1px solid #DCE5F4;box-shadow:0 10px 26px rgba(7,21,53,0.16);-webkit-touch-callout:default;user-select:auto;" />
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px;">
+            <button type="button" id="utsNativeShareImgBtn" style="display:none;width:100%;padding:11px 16px;border-radius:999px;border:none;background:linear-gradient(135deg,#06C755,#05A948);color:#fff;font-family:'Prompt',sans-serif;font-weight:700;font-size:13.5px;cursor:pointer;">
+              📤 แชร์ / บันทึกภาพผ่านเมนูเครื่อง
+            </button>
+            <a href="${extUrl}" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:10px 16px;border-radius:999px;border:1.5px solid #D9AE4E;background:#FDF8EB;color:#071535;font-family:'Prompt',sans-serif;font-weight:700;font-size:13px;text-decoration:none;box-sizing:border-box;">
+              🌐 ${inLine ? 'เปิดในเบราว์เซอร์หลัก (Chrome / Safari) เพื่อดาวน์โหลดตรง' : 'เปิดลิงก์ในเบราว์เซอร์หลัก'}
+            </a>
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.body.appendChild(modal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.remove(); });
+    modal.querySelector('#utsCloseSaveModal').addEventListener('click', () => modal.remove());
+
+    // Show native file-share button if supported by the mobile WebView/OS
+    if (canvas && navigator.share && navigator.canShare) {
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        const file = new File([blob], `UTS-VIP-Voucher-${safeCode}.png`, { type: 'image/png' });
+        try {
+          if (navigator.canShare({ files: [file] })) {
+            const shareBtn = modal.querySelector('#utsNativeShareImgBtn');
+            if (shareBtn) {
+              shareBtn.style.display = 'block';
+              shareBtn.addEventListener('click', async () => {
+                try {
+                  await navigator.share({ title: `UTS VIP Voucher (${safeCode})`, files: [file] });
+                } catch { /* ignore cancel */ }
+              });
+            }
+          }
+        } catch { /* ignore */ }
+      }, 'image/png');
+    }
+  }
+
   function downloadCanvas(canvas, code) {
     if (!canvas) return false;
     try {
-      const url = canvas.toDataURL('image/png');
+      const safeCode = String(code || 'UTSBRAND').toUpperCase();
+      const dataUrl = canvas.toDataURL('image/png');
+
+      // LINE / Facebook / Instagram In-App Browsers block <a download="data:..."> and show "ดาวน์โหลดรูปไม่ได้"
+      if (isInAppBrowser()) {
+        openInAppSaveModal(dataUrl, safeCode, canvas);
+        return true;
+      }
+
+      // Standard browsers (Chrome / Safari / Edge / Firefox): prefer Blob URL download for high reliability
+      if (canvas.toBlob) {
+        canvas.toBlob((blob) => {
+          if (!blob) {
+            openInAppSaveModal(dataUrl, safeCode, canvas);
+            return;
+          }
+          const blobUrl = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = blobUrl;
+          a.download = `UTS-VIP-Voucher-${safeCode}.png`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
+        }, 'image/png');
+        return true;
+      }
+
       const a = document.createElement('a');
-      a.href = url;
-      a.download = `UTS-VIP-Voucher-${String(code || 'UTSBRAND').toUpperCase()}.png`;
+      a.href = dataUrl;
+      a.download = `UTS-VIP-Voucher-${safeCode}.png`;
       document.body.appendChild(a);
       a.click();
       a.remove();
