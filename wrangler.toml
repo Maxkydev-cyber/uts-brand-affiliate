@@ -1,0 +1,14 @@
+name = "uts-brand-affiliate"
+compatibility_date = "2025-12-01"
+pages_build_output_dir = "."
+
+# Cloudflare D1 SQLite Database Binding
+# 1) Create D1 database in Cloudflare Dashboard -> Storage & Databases -> D1 SQL Database
+#    Name: uts-brand-db
+# 2) Bind it in Pages -> Settings -> Bindings -> Variable name: DB -> Select: uts-brand-db
+# 3) Or via CLI: npx wrangler d1 create uts-brand-db (then paste database_id below)
+[[d1_databases]]
+binding = "DB"
+database_name = "uts-brand-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"

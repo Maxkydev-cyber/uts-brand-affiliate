@@ -1,0 +1,12 @@
+{
+  "name": "uts-brand-affiliate",
+  "version": "1.0.0",
+  "private": true,
+  "description": "UTS Brand Dual-Mode Web Affiliate & U-Stamp Loyalty Platform (Cloudflare Pages + D1 SQLite)",
+  "scripts": {
+    "dev:cf": "npx wrangler pages dev . --d1=DB",
+    "d1:migrate:local": "npx wrangler d1 migrations apply uts-brand-db --local",
+    "d1:migrate:remote": "npx wrangler d1 migrations apply uts-brand-db --remote",
+    "deploy:cf": "npx wrangler pages deploy ."
+  }
+}
