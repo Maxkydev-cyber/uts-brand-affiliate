@@ -3826,6 +3826,15 @@
   </div>
 
   <!-- LINE API Modular Jigsaw Plugin Config Studio & Setup Guide Modal -->
+  <style>
+    @media (max-width: 640px) {
+      #linePluginModal .lp-field-grid { grid-template-columns: 1fr !important; }
+      #linePluginModal .modal-header { padding: 12px 14px !important; }
+      #linePluginModal .lp-tab-bar { padding: 8px 14px 6px !important; gap: 6px !important; }
+      #linePluginModal .lp-tab-bar .btn { padding: 7px 12px !important; font-size: 0.76rem !important; border-radius: 999px !important; }
+      #linePluginModal .modal-body { padding: 14px !important; max-height: 76vh !important; }
+    }
+  </style>
   <div class="modal-backdrop" id="linePluginModal" role="dialog" aria-modal="true" aria-label="ตั้งค่าปลั๊กอิน LINE API" style="z-index:155;">
     <div class="modal-sheet" style="max-width:880px; width:100%; background:#ffffff;">
       <div class="modal-header" style="background:linear-gradient(135deg,#071535 0%,#0E3A2A 60%,#058A3C 100%); color:#ffffff; padding:16px 22px; display:flex; align-items:center; justify-content:space-between; gap:12px;">
@@ -3836,7 +3845,7 @@
         <button type="button" class="modal-close" id="closeLinePluginBtn" aria-label="ปิดหน้าต่าง" style="width:34px;height:34px;border-radius:999px;border:1px solid rgba(255,255,255,0.35);background:rgba(255,255,255,0.14);color:#fff;font-size:1.25rem;cursor:pointer;">×</button>
       </div>
 
-      <div style="padding:12px 22px 0; background:#f8fafc; border-bottom:1px solid var(--border); display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+      <div class="lp-tab-bar" style="padding:12px 22px 0; background:#f8fafc; border-bottom:1px solid var(--border); display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="btn btn-sm" id="lpTabConfigBtn" style="background:var(--green-900); color:#fff; border-radius:999px 999px 0 0; padding:9px 18px; font-weight:700;">⚙️ ตั้งค่าปลั๊กอิน (4 โมดูล)</button>
           <button type="button" class="btn btn-sm" id="lpTabGuideBtn" style="background:#ffffff; color:var(--green-900); border:1px solid var(--border); border-bottom:none; border-radius:999px 999px 0 0; padding:9px 18px; font-weight:700;">📖 คู่มือวิธีตั้งค่า LINE API (จับมือทำ)</button>
@@ -3861,7 +3870,7 @@
                 <input type="checkbox" id="lpOaEnabled" checked style="width:17px;height:17px;accent-color:#06c755;" /> เปิดใช้งาน
               </label>
             </div>
-            <div style="display:grid; grid-template-columns:1fr 2fr; gap:10px;">
+            <div class="lp-field-grid" style="display:grid; grid-template-columns:1fr 2fr; gap:10px;">
               <div>
                 <label style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:4px;">LINE OA ID (ใส่ @ นำหน้า)</label>
                 <input type="text" id="lpOaId" placeholder="@kwd9624f" style="width:100%; padding:9px 11px; border:1px solid var(--border); border-radius:10px; font-size:0.86rem;" />
@@ -3884,7 +3893,7 @@
                 <input type="checkbox" id="lpLoginEnabled" checked style="width:17px;height:17px;accent-color:#06c755;" /> เปิดใช้งาน
               </label>
             </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:8px;">
+            <div class="lp-field-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:8px;">
               <div>
                 <label style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:4px;">LINE Login Channel ID</label>
                 <input type="text" id="lpLoginChannelId" placeholder="เช่น 2006123456 (เว้นว่างไว้เพื่อใช้ Sandbox)" style="width:100%; padding:9px 11px; border:1px solid var(--border); border-radius:10px; font-size:0.85rem;" />
@@ -3915,7 +3924,7 @@
                 <input type="checkbox" id="lpLiffEnabled" style="width:17px;height:17px;accent-color:#06c755;" /> เปิดใช้งาน
               </label>
             </div>
-            <div style="display:grid; grid-template-columns:1.4fr 1fr; gap:10px; align-items:center;">
+            <div class="lp-field-grid" style="display:grid; grid-template-columns:1.4fr 1fr; gap:10px; align-items:center;">
               <div>
                 <label style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:4px;">LIFF ID</label>
                 <input type="text" id="lpLiffId" placeholder="เช่น 2006123456-AbCdEfGh" style="width:100%; padding:9px 11px; border:1px solid var(--border); border-radius:10px; font-size:0.85rem;" />
@@ -3937,7 +3946,7 @@
                 <input type="checkbox" id="lpMsgEnabled" style="width:17px;height:17px;accent-color:#06c755;" /> เปิดใช้งาน
               </label>
             </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+            <div class="lp-field-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
               <div>
                 <label style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:4px;">Channel Access Token (Long-lived) <span id="lpTokenHint" style="color:#047857; font-weight:500;"></span></label>
                 <input type="password" id="lpMsgToken" autocomplete="off" placeholder="วาง Channel Access Token จาก LINE Developers" style="width:100%; padding:9px 11px; border:1px solid var(--border); border-radius:10px; font-size:0.85rem;" />
