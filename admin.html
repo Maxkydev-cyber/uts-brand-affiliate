@@ -4042,7 +4042,7 @@
     </div>
   </div>
 
-  <script src="demo-store.js"></script>
+  <script src="demo-store.js?v=20261231a"></script>
   <script src="theme-engine.js"></script>
   <script src="line-plugin.js"></script>
   <script src="promptpay-qr.js"></script>
@@ -4727,8 +4727,8 @@
       a.download = 'uts_brand_commission_payout_report.csv';
       document.body.appendChild(a);
       a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
+      setTimeout(() => a.remove(), 200);
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
       showToast('ดาวน์โหลดรายงานสรุปการโอนโบนัส (.CSV) แล้ว ✓');
     });
 
@@ -4997,11 +4997,11 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'synergy_stock_report.csv';
+      a.download = 'uts_brand_stock_report.csv';
       document.body.appendChild(a);
       a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
+      setTimeout(() => a.remove(), 200);
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
       showToast('ดาวน์โหลดรายงานสต็อกสินค้า (.CSV) แล้ว ✓');
     });
 
@@ -5337,11 +5337,11 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'synergy_inventory_template.csv';
+        a.download = 'uts_brand_inventory_template.csv';
         document.body.appendChild(a);
         a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
+        setTimeout(() => a.remove(), 200);
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
         showToast('ดาวน์โหลดเทมเพลต CSV แล้ว ✓');
       }
     });
@@ -7698,8 +7698,8 @@
       a.download = `store-config-${draftThemeState.themeId}.json`;
       document.body.appendChild(a);
       a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
+      setTimeout(() => a.remove(), 200);
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
       showToast('ดาวน์โหลดไฟล์ตั้งค่าร้านค้า (.JSON) เรียบร้อยแล้ว ✓');
     });
 
@@ -8495,11 +8495,11 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'synergy_payment_reconciliation.csv';
+      a.download = 'uts_brand_payment_reconciliation.csv';
       document.body.appendChild(a);
       a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
+      setTimeout(() => a.remove(), 200);
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
       showToast('ดาวน์โหลดรายงานกระทบยอดการชำระเงิน (.CSV) แล้ว ✓');
     });
 

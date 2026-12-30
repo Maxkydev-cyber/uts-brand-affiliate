@@ -2249,11 +2249,11 @@ window.SynergyDemoStore = (function () {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'synergy_referral_orders.csv';
+    a.download = 'uts_brand_orders.csv';
     document.body.appendChild(a);
     a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
+    setTimeout(() => a.remove(), 200);
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
   }
 
   function adminBulkImportProducts(items, stockMode = 'replace') {

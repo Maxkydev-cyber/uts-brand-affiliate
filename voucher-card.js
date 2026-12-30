@@ -357,8 +357,8 @@ window.SynergyVoucherCard = (function () {
           a.download = `UTS-VIP-Voucher-${safeCode}.png`;
           document.body.appendChild(a);
           a.click();
-          a.remove();
-          setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
+          setTimeout(() => a.remove(), 200);
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
         }, 'image/png');
         return true;
       }
