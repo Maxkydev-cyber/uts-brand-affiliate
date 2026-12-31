@@ -393,7 +393,9 @@
     }
     .btn-line:hover { filter: brightness(1.05); transform: translateY(-1px); }
 
-    #catalog, #referral, #trust, #faq { scroll-margin-top: 84px; }
+    #catalog, #bundles, #referral, #order, #trust, #faq { scroll-margin-top: 84px; }
+    .sticky-mobile-bar { transition: transform .22s ease, opacity .22s ease; }
+    .sticky-mobile-bar.hide-in-checkout { transform: translateY(120%); opacity: 0; pointer-events: none; }
     /* ===== 3. LUXURY CLINICAL SAPPHIRE HERO (FLAGSHIP EDITION) ===== */
     .hero {
       position: relative;
@@ -1978,7 +1980,7 @@
       <div class="sec-head">
         <span class="sec-kicker">Secure Direct Checkout</span>
         <h2>สั่งซื้อผลิตภัณฑ์ UTS Brand พร้อมยืนยันสลิปอัตโนมัติ</h2>
-        <p>รองรับ PromptPay QR คำนวณยอดสุทธิอัตโนมัติ ระบบตรวจสอบสลิป Anti-Fake-Slip 2 ระดับ เก็บเงินปลายทาง (COD) หรือปรึกษาสั่งซื้อทาง LINE</p>
+        <p>รองรับ PromptPay QR คำนวณยอดสุทธิอัตโนมัติ ระบบตรวจสอบสลิป Anti-Fake-Slip 2 ระดับ และเก็บเงินปลายทาง (COD)</p>
       </div>
 
       <div class="checkout-grid">
@@ -2274,9 +2276,9 @@
   </footer>
 
   <!-- 12. STICKY MOBILE BAR -->
-  <div class="sticky-mobile-bar">
+  <div class="sticky-mobile-bar" id="stickyMobileBar">
     <a id="mobileLineBtn" href="https://line.me/ti/p/@kwd9624f" target="_blank" rel="noopener noreferrer" class="btn-line" style="padding:10px 12px;font-size:13px;">💬 ปรึกษาทาง LINE</a>
-    <a href="#order" class="btn-gold" style="padding:10px 12px;font-size:13px;">🛒 ดูเซตโปรโมชัน</a>
+    <a href="#bundles" class="btn-gold" style="padding:10px 12px;font-size:13px;">🛒 ดูเซตโปรโมชัน</a>
   </div>
 
   <!-- PRODUCT LABEL / POSTER DETAIL MODAL (SOLID WHITE .modal-sheet) -->
@@ -2637,7 +2639,7 @@
       function populateCheckoutSelect() {
         const sel = document.getElementById('orderSkuSelect');
         if (!sel) return;
-        sel.innerHTML = products.map((p) => `<option value="${p.id}">${p.nameTh || p.name} (${p.nameEn || p.sku}) — อย. ${p.fdaNumber || ''}</option>`).join('');
+        sel.innerHTML = products.map((p) => `<option value="${p.id}">${p.nameTh || p.name} (${p.nameEn || p.sku})</option>`).join('');
       }
 
       function getCurrentCheckoutState() {
@@ -2934,13 +2936,41 @@
         ];
         const copySummaryText = summaryLines.join('\n');
 
+        const isRegisteredPartner = Boolean(res.isRegisteredPartner);
+        const partnerLoggedIn = Boolean(res.partnerLoggedIn);
+        const partnerCardHtml = isRegisteredPartner
+          ? (partnerLoggedIn
+              ? `<div style="background:linear-gradient(135deg,#EFF6FF 0%,#DBEAFE 100%);border:1px solid #93C5FD;border-radius:14px;padding:13px 15px;text-align:center;font-size:13px;line-height:1.55;color:#0C2152;margin-bottom:14px;">
+                   🎉 <strong>ขอบคุณพาร์ทเนอร์ ${escHtml(res.memberName || customerName)}!</strong> ออเดอร์และแต้ม U-Stamp ถูกผูกเข้าบัญชีของคุณเรียบร้อยแล้ว
+                 </div>
+                 <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:10px;">
+                   <a href="member.html#orders" class="btn-primary" style="flex:1 1 220px;text-align:center;">👤 ดูสถานะออเดอร์ &amp; แชร์ลิงก์ต่อ →</a>
+                 </div>`
+              : `<div style="background:linear-gradient(135deg,#EFF6FF 0%,#DBEAFE 100%);border:1px solid #93C5FD;border-radius:14px;padding:13px 15px;text-align:center;font-size:13px;line-height:1.55;color:#0C2152;margin-bottom:14px;">
+                   👤 เบอร์ <strong>${escHtml(customerPhone)}</strong> เป็นพาร์ทเนอร์ UTS Brand อยู่แล้ว — กดเข้าสู่ระบบเพื่อเช็กสถานะพัสดุและรับลิงก์แนะนำได้เลย
+                 </div>
+                 <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:10px;">
+                   <a href="member.html?${memberQs}#orders" class="btn-primary" style="flex:1 1 220px;text-align:center;">🔑 เข้าสู่ระบบพาร์ทเนอร์ &amp; ดูสถานะออเดอร์ →</a>
+                 </div>`)
+          : `<form id="quickPartnerRegForm" style="background:linear-gradient(135deg,#FDF8EB 0%,#F9EFD4 100%);border:1.5px solid #E2BE66;border-radius:16px;padding:14px 16px;margin-bottom:14px;">
+               <div style="text-align:center;font-size:13.5px;line-height:1.55;color:#5C4310;margin-bottom:10px;">
+                 🎉 <strong>อยากได้ค่าแนะนำคืนบ้างไหม? เปิดสิทธิ์พาร์ทเนอร์ทันทีใน 1 ขั้นตอน!</strong><br />
+                 <span style="font-size:12.5px;color:#735516;">ระบบใช้ชื่อ <strong>${escHtml(customerName)}</strong> และเบอร์ <strong>${escHtml(customerPhone)}</strong> ให้แล้ว แค่ตั้งรหัสผ่านก็รับลิงก์แนะนำ + การ์ด VIP ทันที</span>
+               </div>
+               <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;">
+                 <input type="password" id="quickPartnerPass" minlength="4" required placeholder="ตั้งรหัสผ่าน (4 ตัวขึ้นไป)" autocomplete="new-password" style="flex:1 1 170px;padding:10px 13px;border-radius:999px;border:1.5px solid #D9AE4E;background:#FFFFFF;font-family:'Prompt',sans-serif;font-size:13.5px;color:#0B162C;outline:none;" />
+                 <button type="submit" id="quickPartnerRegBtn" class="btn-gold" style="flex:1 1 190px;padding:10px 16px;font-size:13.5px;">✦ เปิดบัญชีพาร์ทเนอร์ &amp; รับลิงก์เลย →</button>
+               </div>
+               <div id="quickPartnerRegErr" style="display:none;margin-top:8px;font-size:12.5px;color:#B91C1C;text-align:center;font-weight:600;"></div>
+             </form>`;
+
         document.getElementById('orderSuccessBody').innerHTML = `
           <div style="text-align:center;margin-bottom:14px;">
             <div style="width:54px;height:54px;border-radius:999px;background:var(--health-green-soft);color:var(--health-green);display:grid;place-items:center;font-size:26px;font-weight:700;margin:0 auto 10px;">✓</div>
             <h4 style="margin:0;font-family:'Prompt',sans-serif;font-size:20px;color:var(--green-950);">บันทึกคำสั่งซื้อเรียบร้อยแล้ว!</h4>
             <p style="margin:6px 0 0;font-size:13px;color:var(--ink-soft);line-height:1.55;">ระบบแนบข้อมูลคูปองและรหัสผู้แนะนำไว้ในคำสั่งซื้อแล้ว ทีมงานจะยืนยันยอดและรอบจัดส่งให้ทันทีครับ</p>
           </div>
-          <div style="background:var(--cream);border:1px solid var(--border);border-radius:14px;padding:14px 16px;font-size:13.5px;line-height:1.72;color:var(--ink);margin-bottom:14px;max-height:230px;overflow-y:auto;">
+          <div style="background:var(--cream);border:1px solid var(--border);border-radius:14px;padding:14px 16px;font-size:13.5px;line-height:1.72;color:var(--ink);margin-bottom:14px;max-height:210px;overflow-y:auto;">
             <div><strong>เลขที่คำสั่งซื้อ:</strong> <span style="color:var(--green-800);font-weight:700;">${escHtml(createdId)}</span></div>
             <div><strong>สินค้า:</strong> ${escHtml(payload.product)}</div>
             <div><strong>แพ็กเกจ:</strong> ${escHtml(payload.packageName)}</div>
@@ -2952,18 +2982,51 @@
             <div style="margin-top:4px;padding-top:6px;border-top:1px dashed var(--border);"><strong>ยอดชำระสุทธิ:</strong> <span style="color:var(--green-900);font-weight:800;font-size:15px;">฿${finalNet.toLocaleString('th-TH')}</span>${ptsEarned > 0 ? ` <span style="color:var(--gold-600);font-size:12.5px;font-weight:600;">(รับ +${ptsEarned.toLocaleString('th-TH')} แต้ม U-Stamp หลังส่งสำเร็จ)</span>` : ''}</div>
             ${isSelfRefBlocked ? `<div style="color:#B91C1C;margin-top:6px;font-size:12.5px;">⚠️ ตรวจพบการใช้โค้ดแนะนำของตนเอง ระบบจึงงดส่วนลดและค่าคอมมิชชั่นตามเงื่อนไข</div>` : ''}
           </div>
-          <div style="background:linear-gradient(135deg,#FDF8EB 0%,#F9EFD4 100%);border:1px solid #E7CB82;border-radius:14px;padding:12px 14px;text-align:center;font-size:13px;line-height:1.55;color:#5C4310;margin-bottom:16px;">
-            🎉 <strong>อยากได้ค่าแนะนำคืนบ้างไหม?</strong> กดปุ่มด้านล่างเพื่อสมัครพาร์ทเนอร์สร้างลิงก์แนะนำจากชื่อของคุณ แล้วส่งต่อให้เพื่อนรับส่วนลดได้เลย!
-          </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:10px;">
-            <a href="member.html?${memberQs}#orders" class="btn-primary" style="flex:1 1 200px;text-align:center;">👤 ดูสถานะออเดอร์ &amp; หน้าพาร์ทเนอร์ →</a>
-            <a href="member.html?mode=register&amp;${memberQs}" class="btn-gold" style="flex:1 1 170px;text-align:center;">✦ สร้างลิงก์ชวนเพื่อน</a>
-          </div>
+          ${partnerCardHtml}
           <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
             <button type="button" id="copyOrderSummaryBtn" class="btn-detail" style="padding:9px 18px;border-radius:999px;font-weight:600;border-color:#CBD5E1;color:var(--green-950);">📋 คัดลอกสรุปออเดอร์</button>
             <button type="button" id="closeOrderSummaryBtn" class="btn-detail" style="padding:9px 22px;border-radius:999px;font-weight:600;border-color:#CBD5E1;color:var(--ink-soft);">ปิด</button>
           </div>
         `;
+        const quickRegForm = document.getElementById('quickPartnerRegForm');
+        if (quickRegForm) {
+          quickRegForm.addEventListener('submit', async (ev) => {
+            ev.preventDefault();
+            const pw = (document.getElementById('quickPartnerPass').value || '').trim();
+            const errEl = document.getElementById('quickPartnerRegErr');
+            const submitBtn = document.getElementById('quickPartnerRegBtn');
+            errEl.style.display = 'none';
+            if (pw.length < 4) {
+              errEl.textContent = 'กรุณาตั้งรหัสผ่านอย่างน้อย 4 ตัวอักษรครับ';
+              errEl.style.display = 'block';
+              return;
+            }
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'กำลังเปิดบัญชีพาร์ทเนอร์...';
+            let regRes = null;
+            try {
+              const r = await fetch('/api/member/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name: customerName, phone: customerPhone, password: pw })
+              });
+              regRes = await r.json();
+            } catch {
+              if (window.SynergyDemoStore && window.SynergyDemoStore.memberRegister) {
+                regRes = await window.SynergyDemoStore.memberRegister(customerName, customerPhone, pw);
+              }
+            }
+            if (regRes && regRes.ok) {
+              showToast(`เปิดบัญชีพาร์ทเนอร์สำเร็จ! รหัสแนะนำของคุณคือ ${regRes.referralCode} ✓`);
+              setTimeout(() => { window.location.href = 'member.html'; }, 550);
+            } else {
+              submitBtn.disabled = false;
+              submitBtn.textContent = '✦ เปิดบัญชีพาร์ทเนอร์ & รับลิงก์เลย →';
+              errEl.textContent = (regRes && regRes.error) || 'ไม่สามารถสมัครพาร์ทเนอร์ได้ กรุณาลองอีกครั้ง';
+              errEl.style.display = 'block';
+            }
+          });
+        }
         document.getElementById('copyOrderSummaryBtn').addEventListener('click', async () => {
           try {
             await navigator.clipboard.writeText(copySummaryText);
@@ -3010,8 +3073,21 @@
       });
 
       document.getElementById('quickLineConsultBtn').addEventListener('click', () => {
-        document.getElementById('lineHandoffBtn').click();
+        const mb = document.getElementById('mobileLineBtn');
+        const href = (mb && mb.href) || 'https://line.me/ti/p/@kwd9624f';
+        window.open(href, '_blank', 'noopener,noreferrer');
       });
+
+      // Auto-hide mobile sticky bar when customer is focused inside the Checkout section (#order)
+      const orderSecEl = document.getElementById('order');
+      const stickyBarEl = document.getElementById('stickyMobileBar');
+      if (orderSecEl && stickyBarEl && 'IntersectionObserver' in window) {
+        const orderObs = new IntersectionObserver((entries) => {
+          const inOrder = entries.some((en) => en.isIntersecting);
+          stickyBarEl.classList.toggle('hide-in-checkout', inOrder);
+        }, { threshold: 0.12 });
+        orderObs.observe(orderSecEl);
+      }
 
       document.getElementById('fdaSearchInput').addEventListener('input', (e) => renderFdaTable(e.target.value));
 

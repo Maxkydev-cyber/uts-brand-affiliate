@@ -2900,6 +2900,12 @@ class ReferralHandler(SimpleHTTPRequestHandler):
                 """,
                 (json.dumps(settings, ensure_ascii=False), now_iso()),
             )
+        existing_partner = current_member
+        if not existing_partner and customer_digits:
+            existing_partner = conn.execute(
+                "SELECT name, referral_code FROM members WHERE phone_digits = ? LIMIT 1",
+                (customer_digits,),
+            ).fetchone()
         conn.commit()
         conn.close()
 
@@ -2918,7 +2924,9 @@ class ReferralHandler(SimpleHTTPRequestHandler):
                 "voucherCodeUsed": voucher_code,
                 "pointsDiscountBaht": points_discount,
                 "memberPhoneDigits": member_owner_digits,
-                "memberName": current_member["name"] if current_member else None,
+                "memberName": current_member["name"] if current_member else (existing_partner["name"] if existing_partner else None),
+                "isRegisteredPartner": bool(existing_partner),
+                "partnerLoggedIn": bool(current_member),
                 "hasPaymentSlip": bool(payment_slip_data),
                 "paymentSlipName": payment_slip_name,
                 "paymentVerified": bool(payment_verified),

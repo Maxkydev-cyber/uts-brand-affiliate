@@ -970,6 +970,12 @@ export async function onRequest(context) {
         context.waitUntil(sendLinePushMessage(settings.linePlugin, pushMsg));
       }
 
+      // Check whether the customer's phone is already a registered partner (for 1-step post-checkout partner activation)
+      let existingPartner = currentMember || null;
+      if (!existingPartner && customerDigits) {
+        existingPartner = await db.prepare(`SELECT name, referral_code FROM members WHERE phone_digits = ? LIMIT 1`).bind(customerDigits).first();
+      }
+
       return jsonResponse({
         ok: true,
         orderId,
@@ -984,7 +990,9 @@ export async function onRequest(context) {
         voucherCodeUsed: voucherCode,
         pointsDiscountBaht: pointsDiscount,
         memberPhoneDigits: memberOwnerDigits,
-        memberName: currentMember ? currentMember.name : null,
+        memberName: currentMember ? currentMember.name : (existingPartner ? existingPartner.name : null),
+        isRegisteredPartner: Boolean(existingPartner),
+        partnerLoggedIn: Boolean(currentMember),
         hasPaymentSlip: Boolean(paymentSlipData),
         paymentSlipName,
         paymentVerified: Boolean(paymentVerified),

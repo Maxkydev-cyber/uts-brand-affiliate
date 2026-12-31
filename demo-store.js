@@ -1337,6 +1337,7 @@ window.SynergyDemoStore = (function () {
         saveSettings(st);
       }
     }
+    const existingPartner = ownerMember || (db.members || []).find((m) => m.phone_digits === custDigits) || null;
     return {
       ok: true,
       orderId,
@@ -1351,7 +1352,9 @@ window.SynergyDemoStore = (function () {
       voucherCodeUsed: voucherCode,
       pointsDiscountBaht: pointsDiscount,
       memberPhoneDigits: memberOwnerDigits,
-      memberName: ownerMember ? ownerMember.name : null,
+      memberName: ownerMember ? ownerMember.name : (existingPartner ? existingPartner.name : null),
+      isRegisteredPartner: Boolean(existingPartner),
+      partnerLoggedIn: Boolean(ownerMember),
       hasPaymentSlip: Boolean(slipData),
       paymentSlipName: slipName,
       slipRiskLevel,
