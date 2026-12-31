@@ -52,8 +52,10 @@ function buildPriceMap(settings) {
 }
 
 async function readJson(request) {
+  const raw = await request.text();
+  if (!raw || !raw.trim()) return {};
   try {
-    return await request.json();
+    return JSON.parse(raw);
   } catch {
     return null;
   }
