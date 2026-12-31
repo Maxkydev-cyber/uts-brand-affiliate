@@ -85,6 +85,13 @@
       padding: 9px 16px;
       position: relative;
       z-index: 60;
+      transition: background .25s ease, border-color .25s ease;
+    }
+    .affiliate-topbar.ref-active {
+      background: linear-gradient(90deg, #0A1E4E 0%, #173F96 48%, #0E2B6C 100%);
+      border-bottom: 2px solid #F2D27A;
+      box-shadow: 0 6px 22px rgba(7, 21, 53, 0.32);
+      padding: 11px 16px;
     }
     .affiliate-topbar-inner {
       max-width: 1220px;
@@ -108,18 +115,47 @@
       font-weight: 600;
       font-size: 12px;
     }
-    .aff-meta { color: #CBD5E1; font-size: 12.5px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .aff-demo-btn {
-      background: rgba(255, 255, 255, 0.1);
-      color: #E2E8F0;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 999px;
-      padding: 3px 10px;
-      font-size: 11.5px;
-      cursor: pointer;
-      transition: all .2s;
+    .affiliate-topbar.ref-active .aff-pill {
+      background: linear-gradient(135deg, rgba(246, 216, 134, 0.24) 0%, rgba(201, 155, 59, 0.18) 100%);
+      border: 1.5px solid #F7DC91;
+      color: #FFF6D6;
+      padding: 6px 15px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 0 18px rgba(242, 210, 122, 0.28);
     }
-    .aff-demo-btn:hover { background: rgba(231, 203, 130, 0.22); border-color: #E7CB82; color: #FFF; }
+    .aff-meta { color: #CBD5E1; font-size: 12.5px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .aff-verified-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #DBEAFE;
+      border: 1px solid rgba(147, 197, 253, 0.34);
+      border-radius: 999px;
+      padding: 3px 11px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .aff-claim-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #FFF0B8 0%, #E7BE55 55%, #C69328 100%);
+      color: #071535;
+      border: 1px solid #FFF8DC;
+      border-bottom: 2.5px solid #8F6514;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(231, 190, 85, 0.36);
+      transition: transform .15s ease, filter .15s ease;
+      white-space: nowrap;
+    }
+    .aff-claim-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
 
     /* ===== 2. LUXURY STICKY NAVBAR ===== */
     .navbar {
@@ -1677,12 +1713,12 @@
   <div class="affiliate-topbar" id="affiliateTopBar">
     <div class="affiliate-topbar-inner">
       <div class="aff-pill" id="affActivePill">
-        <span>✦</span>
+        <span id="affBarIcon">✦</span>
         <span id="affBarMessage">UTS Brand Official • พัฒนาสูตรโดยทีมเภสัชกร • มาตรฐาน GHPs / HACCP</span>
       </div>
-      <div class="aff-meta">
+      <div class="aff-meta" id="affMetaRight">
         <span>บจก. ยูทีเอส โปรดัก อินเตอร์ กรุ๊ป (ทุนจดทะเบียน 5 ล้านบาท)</span>
-        <button type="button" class="aff-demo-btn" id="toggleDemoRefBtn">ทดลองลิงก์พาร์ทเนอร์ (?ref=UTS-SOMCHAI)</button>
+        <span class="aff-verified-chip">✓ ของแท้ 100% ส่งตรงจากบริษัท</span>
       </div>
     </div>
   </div>
@@ -2366,12 +2402,16 @@
         if (foundRef) {
           activeRefCode = foundRef;
           localStorage.setItem('uts_ref_code', foundRef);
+          const storedOwner = localStorage.getItem('uts_ref_owner') || '';
           const refRec = window.SynergyDemoStore.lookupReferrer ? window.SynergyDemoStore.lookupReferrer(foundRef) : null;
-          activeRefOwner = qBy || (refRec && refRec.name) || (foundRef === 'UTS-SOMCHAI' ? 'คุณสมชาย ใจดี' : `พาร์ทเนอร์ ${foundRef}`);
-          // Also resolve latest partner name from live backend when running on server.py
+          activeRefOwner = qBy || (refRec && refRec.name) || storedOwner || `พาร์ทเนอร์ ${foundRef}`;
+          if (qBy) localStorage.setItem('uts_ref_owner', qBy);
+          // Resolve latest partner name from live Cloudflare D1 / backend
           fetch(`/api/referrers/${encodeURIComponent(foundRef)}`).then((r) => r.ok ? r.json() : null).then((d) => {
-            if (d && d.ok && d.referrer && d.referrer.name) {
-              activeRefOwner = d.referrer.name;
+            const resolvedName = d && d.ok ? (d.name || (d.referrer && d.referrer.name) || '') : '';
+            if (resolvedName) {
+              activeRefOwner = resolvedName;
+              localStorage.setItem('uts_ref_owner', resolvedName);
               renderTopAffiliateBar();
             }
           }).catch(() => {});
@@ -2384,16 +2424,26 @@
       }
 
       function renderTopAffiliateBar() {
+        const barEl = document.getElementById('affiliateTopBar');
+        const iconEl = document.getElementById('affBarIcon');
         const msgEl = document.getElementById('affBarMessage');
+        const metaEl = document.getElementById('affMetaRight');
         const refInput = document.getElementById('referralCodeInput');
-        const toggleBtn = document.getElementById('toggleDemoRefBtn');
         if (activeRefCode) {
-          msgEl.textContent = `🎁 รับสิทธิ์พิเศษจากผู้แนะนำ: ${activeRefOwner} (${activeRefCode}) • ลดเพิ่มทันทีทุกสูตร`;
+          if (barEl) barEl.classList.add('ref-active');
+          if (iconEl) iconEl.textContent = '🎁';
+          msgEl.textContent = `คุณได้รับสิทธิ์คูปองส่วนลดจากพาร์ทเนอร์: ${activeRefOwner} (${activeRefCode}) • ลดเพิ่ม ฿50/กล่อง (เซต 3 กล่อง ลดสูงสุด ฿150)`;
           if (refInput && !refInput.value) refInput.value = activeRefCode;
-          if (toggleBtn) toggleBtn.textContent = `ล้างรหัสแนะนำ (${activeRefCode})`;
+          if (metaEl) {
+            metaEl.innerHTML = `<a href="#order" class="aff-claim-btn">ใช้สิทธิ์ส่วนลดที่ตะกร้า ↓</a>`;
+          }
         } else {
+          if (barEl) barEl.classList.remove('ref-active');
+          if (iconEl) iconEl.textContent = '✦';
           msgEl.textContent = 'UTS Brand Official • พัฒนาสูตรโดยทีมเภสัชกร • มาตรฐาน GHPs / HACCP';
-          if (toggleBtn) toggleBtn.textContent = 'ทดลองลิงก์พาร์ทเนอร์ (?ref=UTS-SOMCHAI)';
+          if (metaEl) {
+            metaEl.innerHTML = `<span>บจก. ยูทีเอส โปรดัก อินเตอร์ กรุ๊ป (ทุนจดทะเบียน 5 ล้านบาท)</span><span class="aff-verified-chip">✓ ของแท้ 100% ส่งตรงจากบริษัท</span>`;
+          }
         }
       }
 
@@ -2753,24 +2803,6 @@
       }
 
       // Event Bindings
-      document.getElementById('toggleDemoRefBtn').addEventListener('click', () => {
-        if (activeRefCode) {
-          activeRefCode = '';
-          activeRefOwner = '';
-          localStorage.removeItem('uts_ref_code');
-          document.getElementById('referralCodeInput').value = '';
-          showToast('ล้างรหัสผู้แนะนำแล้ว');
-        } else {
-          activeRefCode = 'UTS-SOMCHAI';
-          activeRefOwner = 'คุณสมชาย ใจดี';
-          localStorage.setItem('uts_ref_code', activeRefCode);
-          document.getElementById('referralCodeInput').value = activeRefCode;
-          showToast('เปิดโหมดสิทธิ์พาร์ทเนอร์ UTS-SOMCHAI แล้ว (ลดเพิ่มทันทีในหน้าสั่งซื้อ)');
-        }
-        renderTopAffiliateBar();
-        recalcCheckout();
-      });
-
       ['orderSkuSelect', 'orderBundleSelect', 'orderQtyInput', 'referralCodeInput'].forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.addEventListener('change', recalcCheckout);
