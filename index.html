@@ -2880,23 +2880,68 @@
         const ord = res.order || {};
         const createdId = res.orderId || ord.order_id || ord.orderId || 'UTS-NEW';
         const isSelfRefBlocked = Boolean(res.selfReferralBlocked || ord.self_referral_blocked);
+        const refDisc = Number(res.couponDiscountBaht ?? ord.coupon_discount_baht ?? st.refDiscount ?? 0);
+        const ptsDisc = Number(res.pointsDiscountBaht ?? ord.points_discount_baht ?? 0);
+        const ptsEarned = Number(res.pointsEarned ?? ord.points_earned ?? st.points ?? 0);
+        const refOwner = res.referrerName || ord.referrer_name || activeRefOwner || '';
+        const refCodeUsed = res.referralCode || ord.referral_code || st.refCode || '';
+        const finalNet = Math.max(0, st.subtotal - (isSelfRefBlocked ? 0 : refDisc) - ptsDisc);
+        const escHtml = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        const memberQs = `phone=${encodeURIComponent(customerPhone)}&name=${encodeURIComponent(customerName)}`;
+        const summaryLines = [
+          `เลขที่คำสั่งซื้อ: ${createdId}`,
+          `สินค้า: ${payload.product}`,
+          `แพ็กเกจ: ${payload.packageName}`,
+          `ผู้รับพัสดุ: ${customerName} (${customerPhone})`,
+          `ที่อยู่จัดส่ง: ${customerAddress}`,
+          `วิธีชำระเงิน: ${payload.paymentMethod}`,
+          ...(refCodeUsed && !isSelfRefBlocked && refDisc > 0 ? [`คูปองส่วนลดพาร์ทเนอร์: ${refCodeUsed}${refOwner ? ` (จาก ${refOwner})` : ''} -> ลดทันที ฿${refDisc.toLocaleString('th-TH')}`] : []),
+          ...(payload.voucherCode && ptsDisc > 0 ? [`คูปองแต้ม U-Stamp: ${payload.voucherCode} -> ลดเพิ่ม ฿${ptsDisc.toLocaleString('th-TH')}`] : []),
+          `ยอดชำระสุทธิ: ฿${finalNet.toLocaleString('th-TH')}`
+        ];
+        const copySummaryText = summaryLines.join('\n');
+
         document.getElementById('orderSuccessBody').innerHTML = `
-          <div style="text-align:center;margin-bottom:16px;">
-            <div style="width:56px;height:56px;border-radius:999px;background:var(--health-green-soft);color:var(--health-green);display:grid;place-items:center;font-size:28px;margin:0 auto 10px;">✓</div>
-            <h4 style="margin:0;font-family:'Prompt',sans-serif;font-size:19px;color:var(--green-950);">เลขที่คำสั่งซื้อ ${createdId}</h4>
-            <p style="margin:4px 0 0;font-size:13.5px;color:var(--ink-soft);">บันทึกข้อมูลเข้าสู่ระบบ UTS Affiliate เรียบร้อยแล้ว</p>
+          <div style="text-align:center;margin-bottom:14px;">
+            <div style="width:54px;height:54px;border-radius:999px;background:var(--health-green-soft);color:var(--health-green);display:grid;place-items:center;font-size:26px;font-weight:700;margin:0 auto 10px;">✓</div>
+            <h4 style="margin:0;font-family:'Prompt',sans-serif;font-size:20px;color:var(--green-950);">บันทึกคำสั่งซื้อเรียบร้อยแล้ว!</h4>
+            <p style="margin:6px 0 0;font-size:13px;color:var(--ink-soft);line-height:1.55;">ระบบแนบข้อมูลคูปองและรหัสผู้แนะนำไว้ในคำสั่งซื้อแล้ว ทีมงานจะยืนยันยอดและรอบจัดส่งให้ทันทีครับ</p>
           </div>
-          <div style="background:var(--cream);border:1px solid var(--border);border-radius:14px;padding:14px;font-size:13.5px;margin-bottom:16px;">
-            <div><strong>สินค้า:</strong> ${payload.packageName}</div>
-            <div><strong>ผู้รับ:</strong> ${customerName} (${customerPhone})</div>
-            <div><strong>ยอดสุทธิ:</strong> ฿${st.netTotal.toLocaleString('th-TH')} (${payload.paymentMethod})</div>
-            ${isSelfRefBlocked ? `<div style="color:#B91C1C;margin-top:6px;">⚠️ ตรวจพบการใช้โค้ดแนะนำของตนเอง ระบบจึงงดส่วนลดและค่าคอมมิชชั่นตามเงื่อนไข</div>` : ''}
+          <div style="background:var(--cream);border:1px solid var(--border);border-radius:14px;padding:14px 16px;font-size:13.5px;line-height:1.72;color:var(--ink);margin-bottom:14px;max-height:230px;overflow-y:auto;">
+            <div><strong>เลขที่คำสั่งซื้อ:</strong> <span style="color:var(--green-800);font-weight:700;">${escHtml(createdId)}</span></div>
+            <div><strong>สินค้า:</strong> ${escHtml(payload.product)}</div>
+            <div><strong>แพ็กเกจ:</strong> ${escHtml(payload.packageName)}</div>
+            <div><strong>ผู้รับพัสดุ:</strong> ${escHtml(customerName)} (${escHtml(customerPhone)})</div>
+            <div><strong>ที่อยู่จัดส่ง:</strong> ${escHtml(customerAddress)}</div>
+            <div><strong>วิธีชำระเงิน:</strong> ${escHtml(payload.paymentMethod)}</div>
+            ${refCodeUsed && !isSelfRefBlocked && refDisc > 0 ? `<div style="color:#0F766E;font-weight:600;"><strong>คูปองส่วนลดพาร์ทเนอร์:</strong> ${escHtml(refCodeUsed)}${refOwner ? ` (จาก ${escHtml(refOwner)})` : ''} → ลดทันที ฿${refDisc.toLocaleString('th-TH')}</div>` : ''}
+            ${payload.voucherCode && ptsDisc > 0 ? `<div style="color:#0F766E;font-weight:600;"><strong>คูปองแต้ม U-Stamp:</strong> ${escHtml(payload.voucherCode)} → ลดเพิ่ม ฿${ptsDisc.toLocaleString('th-TH')}</div>` : ''}
+            <div style="margin-top:4px;padding-top:6px;border-top:1px dashed var(--border);"><strong>ยอดชำระสุทธิ:</strong> <span style="color:var(--green-900);font-weight:800;font-size:15px;">฿${finalNet.toLocaleString('th-TH')}</span>${ptsEarned > 0 ? ` <span style="color:var(--gold-600);font-size:12.5px;font-weight:600;">(รับ +${ptsEarned.toLocaleString('th-TH')} แต้ม U-Stamp หลังส่งสำเร็จ)</span>` : ''}</div>
+            ${isSelfRefBlocked ? `<div style="color:#B91C1C;margin-top:6px;font-size:12.5px;">⚠️ ตรวจพบการใช้โค้ดแนะนำของตนเอง ระบบจึงงดส่วนลดและค่าคอมมิชชั่นตามเงื่อนไข</div>` : ''}
           </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <a href="member.html#orders" class="btn-primary" style="flex:1;">ดูสถานะออเดอร์ในพอร์ทัลสมาชิก</a>
-            <a href="admin.html" class="btn-detail" style="flex:1;text-align:center;">ดูออเดอร์ในหน้าหลังบ้าน</a>
+          <div style="background:linear-gradient(135deg,#FDF8EB 0%,#F9EFD4 100%);border:1px solid #E7CB82;border-radius:14px;padding:12px 14px;text-align:center;font-size:13px;line-height:1.55;color:#5C4310;margin-bottom:16px;">
+            🎉 <strong>อยากได้ค่าแนะนำคืนบ้างไหม?</strong> กดปุ่มด้านล่างเพื่อสมัครพาร์ทเนอร์สร้างลิงก์แนะนำจากชื่อของคุณ แล้วส่งต่อให้เพื่อนรับส่วนลดได้เลย!
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:10px;">
+            <a href="member.html?${memberQs}#orders" class="btn-primary" style="flex:1 1 200px;text-align:center;">👤 ดูสถานะออเดอร์ &amp; หน้าพาร์ทเนอร์ →</a>
+            <a href="member.html?mode=register&amp;${memberQs}" class="btn-gold" style="flex:1 1 170px;text-align:center;">✦ สร้างลิงก์ชวนเพื่อน</a>
+          </div>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <button type="button" id="copyOrderSummaryBtn" class="btn-detail" style="padding:9px 18px;border-radius:999px;font-weight:600;border-color:#CBD5E1;color:var(--green-950);">📋 คัดลอกสรุปออเดอร์</button>
+            <button type="button" id="closeOrderSummaryBtn" class="btn-detail" style="padding:9px 22px;border-radius:999px;font-weight:600;border-color:#CBD5E1;color:var(--ink-soft);">ปิด</button>
           </div>
         `;
+        document.getElementById('copyOrderSummaryBtn').addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(copySummaryText);
+            showToast('คัดลอกสรุปคำสั่งซื้อเรียบร้อยแล้ว ✓');
+          } catch {
+            showToast('ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาคัดลอกจากกล่องสรุป');
+          }
+        });
+        document.getElementById('closeOrderSummaryBtn').addEventListener('click', () => {
+          document.getElementById('orderSuccessModal').classList.remove('open');
+        });
         document.getElementById('orderSuccessModal').classList.add('open');
       });
 
